@@ -3,6 +3,9 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 
+// Each FAQ card gets its own flat pastel.
+const PASTELS = ["bg-nb-lavender", "bg-nb-lime", "bg-nb-pink", "bg-nb-mint", "bg-nb-peach"];
+
 // GradualSpacing component for heading animation
 function GradualSpacing({ text = "Ask Us Anything?" }: { text: string }) {
     const ref = useRef(null);
@@ -19,7 +22,7 @@ function GradualSpacing({ text = "Ask Us Anything?" }: { text: string }) {
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
                         exit="hidden"
                         transition={{ duration: 0.3, delay: i * 0.05 }}
-                            className="text-5xl font-jakarta font-normal text-gray-900 leading-tight max-md:text-2xl"
+                            className="nb-display text-[2.1rem] sm:text-5xl max-md:text-3xl"
                     >
                         {char === " " ? <span>&nbsp;</span> : char}
                     </motion.span>
@@ -57,10 +60,10 @@ const FAQSection: React.FC<FAQSectionProps> = ({ service }) => {
     };
 
     return (
-        <div className="max-w-6xl relative flex flex-col items-center justify-center  w-full p-6 max-md:px-5 rounded-2xl mx-auto">
+        <div className="max-w-6xl relative flex flex-col items-center justify-center w-full px-5 py-10 sm:px-6 sm:py-16 mx-auto">
             <div className="flex flex-col items-center justify-start gap-11 max-w-6xl w-full mx-auto">
                 
-                <div className="grid sm:grid-cols-2 gap-3 w-full" style={{ alignItems: 'start', gridAutoRows: 'max-content' }}>
+                <div className="grid sm:grid-cols-2 gap-5 w-full" style={{ alignItems: 'start', gridAutoRows: 'max-content' }}>
                     {service.faqs.map((faq, index) => (
                         <motion.div
                             key={faq.id}
@@ -72,18 +75,18 @@ const FAQSection: React.FC<FAQSectionProps> = ({ service }) => {
                                 ease: "easeOut",
                             }}
                             viewport={{ once: true }}
-                            className="w-full bg-neutral-800 rounded-lg cursor-pointer overflow-hidden"
+                            className={`nb-card nb-lift w-full cursor-pointer overflow-hidden rounded-2xl ${PASTELS[index % PASTELS.length]}`}
                             onClick={() => toggleFAQ(index)}
                         >
-                            <div className="flex items-center justify-between gap-2.5 px-4 py-3">
-                                <p className="flex-1 text-[10px] md:text-base font-inter font-normal text-white text-left leading-relaxed">
+                            <div className="flex items-center justify-between gap-3 px-5 py-4">
+                                <p className="flex-1 text-left text-sm font-bold leading-snug text-nb-ink md:text-base">
                                     {faq.question}
                                 </p>
-                                <div className="w-5 h-5 flex-shrink-0">
+                                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border-2.5 border-nb-ink bg-nb-paper shadow-nb-xs">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         viewBox="0 0 256 256"
-                                        className={`w-full h-full fill-white transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""
+                                        className={`h-4 w-4 fill-nb-ink transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""
                                             }`}
                                     >
                                         <g>
@@ -100,7 +103,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ service }) => {
                                         animate={{ opacity: 1, height: "auto" }}
                                         exit={{ opacity: 0, height: 0 }}
                                         transition={{ duration: 0.3 }}
-                                        className="px-4 pb-4 text-[10px] md:text-sm font-inter font-normal text-white leading-relaxed"
+                                        className="mx-5 mb-4 border-t-2.5 border-dashed border-nb-ink pt-3 text-sm font-medium leading-relaxed text-nb-ink/90 md:text-base"
                                     >
                                         {faq.answer}
                                     </motion.div>

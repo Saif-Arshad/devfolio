@@ -17,7 +17,7 @@ import {
   Variant,
 } from 'motion/react';
 import { createPortal } from 'react-dom';
-import { XIcon } from 'lucide-react';
+import { XIcon } from '@/app/_components/ui/icons';
 import { cn } from '@/app/_lib/utils';
 import useClickOutside from '../hooks/useClickOutside';
 
@@ -208,7 +208,7 @@ function MorphingDialogContent({
     <motion.div
       ref={containerRef}
       layoutId={`dialog-${uniqueId}`}
-      className={cn('overflow-hidden', className)}
+      className={cn('overflow-hidden rounded-[var(--nb-radius-card)] border-3 border-nb-ink bg-nb-bg text-nb-ink shadow-nb-lg', className)}
       style={style}
       role='dialog'
       aria-modal='true'
@@ -243,7 +243,7 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
         <>
           <motion.div
             key={`backdrop-${uniqueId}`}
-            className='fixed inset-0 h-full w-full bg-white/40 backdrop-blur-sm dark:bg-black/40'
+            className='fixed inset-0 h-full w-full bg-nb-ink/50'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -399,7 +399,7 @@ function MorphingDialogClose({
       type='button'
       aria-label='Close dialog'
       key={`dialog-close-${uniqueId}`}
-      className={cn('absolute right-6 top-6', className)}
+      className={cn('nb-icon-btn absolute right-6 top-6', className)}
       initial='initial'
       animate='animate'
       exit='exit'

@@ -1,10 +1,29 @@
 "use client"; // Required in Next.js (App Router) for client-side interactions like fetch, useState, etc.
 
 import React, { useEffect, useRef, useState } from "react";
-import { BsGithub, BsLinkedin } from "react-icons/bs";
-import { FaWhatsapp } from "react-icons/fa";
-import { BriefcaseBusinessIcon, Clock, Mail, Phone, Send } from "lucide-react";
+import { Github, Linkedin, Whatsapp } from "@/app/_components/ui/icons";
+import { BriefcaseBusinessIcon, Mail, Phone, Send } from "@/app/_components/ui/icons";
 import { SiGmail } from "react-icons/si";
+import { Doodle } from "@/app/_components/neo/Doodles";
+import { LetterReveal } from "@/app/_components/neo/LetterReveal";
+import { Reveal } from "@/app/_components/neo/Reveal";
+import { Hl, Sticker } from "@/app/_components/neo/SectionHeading";
+import { BrandMark } from "@/app/_components/neo/BrandMark";
+
+const SOCIAL_BG = ["bg-nb-lavender", "bg-nb-lime", "bg-nb-mint", "bg-nb-pink"];
+const INFO_BG = ["bg-nb-mint", "bg-nb-pink", "bg-nb-lime"];
+const FIELD = "nb-input mt-1 block";
+const LABEL = "mb-2 block font-display text-sm font-bold uppercase tracking-wider text-nb-ink";
+const TILE_TITLE = "font-display text-xl font-bold uppercase tracking-wide text-nb-ink";
+
+/** Bordered white square that holds a contact-method icon. */
+function IconTile({ children }: { children: React.ReactNode }) {
+    return (
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-3 border-nb-ink bg-nb-paper shadow-nb-xs">
+            {children}
+        </span>
+    );
+}
 
 export default function Page({ searchParams }: any) {
     const params = searchParams
@@ -15,21 +34,21 @@ export default function Page({ searchParams }: any) {
             link: "https://www.linkedin.com/in/saif-rehman-professional/",
             bgColor: "#0077B5",
             textColor: "#FFFFFF",
-            icon: <BsLinkedin className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake" />,
+            icon: <Linkedin className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake" />,
         },
         {
             name: "GitHub",
             link: "https://github.com/Saif-Arshad",
             bgColor: "#181717",
             textColor: "#FFFFFF",
-            icon: <BsGithub className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake" />,
+            icon: <Github className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake" />,
         },
         {
             name: "WhatsApp",
             link: "https://wa.me/+923267146133",
             bgColor: "#108e3e",
             textColor: "#FFFFFF",
-            icon: <FaWhatsapp className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake" />,
+            icon: <Whatsapp className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake" />,
         },
         // {
         //     name: "Fiverr",
@@ -131,193 +150,188 @@ export default function Page({ searchParams }: any) {
     }, [service])
 
     return (
-        <div className="flex items-center flex-col px-4 lg:px-10 xl:px-20 my-7 w-full">
-            <div className="border-b w-full border-white border-dashed mb-5 pb-7">
-                <h1 className="text-4xl font-bold text-start mb-1">Contact Us</h1>
-                <p>Get in touch with me via social media or send me an email.</p>
-
-                {/* Social Links */}
-                <div className="flex items-center gap-5 mt-8 flex-wrap">
-                    {socials.map((social) => (
-                        <a
-                            key={social.name}
-                            href={social.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 group px-3 text-sm sm:text-base sm:px-4 py-2 rounded-md   duration-500"
-                            style={{
-                                backgroundColor: social.bgColor,
-                                color: social.textColor,
-                            }}
-                        >
-                            {social.name === "Fiverr" ? (
-                                <svg
-                                    fill={social.textColor}
-                                    viewBox="-2.5 -2 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    preserveAspectRatio="xMinYMin"
-                                    className="sm:h-5 sm:w-5 h-4 w-4 group-hover:animate-shake group-hover:animate-shake"
-                                >
-                                    <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
-                                    <g
-                                        id="SVGRepo_tracerCarrier"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    ></g>
-                                    <g id="SVGRepo_iconCarrier">
-                                        <path d="M16.25 16.25v-10h-10v-.625c0-1.034.841-1.875 1.875-1.875H10V0H8.125A5.632 5.632 0 0 0 2.5 5.625v.625H0V10h2.5v6.25H0V20h8.75v-3.75h-2.5V10h6.285v6.25H10V20h8.75v-3.75h-2.5z"></path>
-                                        <circle cx="14.375" cy="1.875" r="1.875"></circle>
-                                    </g>
-                                </svg>
-                            ) : (
-                                social.icon
-                            )}
-                            <span>{social.name}</span>
-                        </a>
-                    ))}
+        <div className="my-7 w-full px-4 lg:px-10 xl:px-20">
+            {/* ── Header ───────────────────────────────────────── */}
+            <header className="relative mx-auto max-w-7xl pb-4">
+                <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <Doodle kind="sparkle" className="right-2 top-2 w-12 sm:right-10 sm:w-16" color="text-nb-pink" rotate={-8} />
+                    <Doodle kind="squiggle" className="right-[30%] top-12 hidden w-20 md:block" color="text-nb-primary" delay={1} />
+                    <Doodle kind="star" className="bottom-2 right-[12%] hidden w-10 lg:block" color="text-nb-green" rotate={14} delay={0.6} />
                 </div>
-            </div>
-            <div className="w-full my-5">
-                <div className="max-w-7xl mx-auto">
-                    <div className=" border bg-neutral-900 rounded-xl p-6  grid md:grid-cols-3 gap-12   border-neutral-700">
-                        <div className="md:col-span-2">
-                            <h1 className="text-3xl font-medium text-start mb-1">Send me a message</h1>
-                            <p className="text-gray-400 mb-6">
-                                My inbox is always open. Whether you have a question or just want to
-                                talk more about your projects! Feel free to mail me about any relevant
-                                job updates.
-                            </p>
+                <Sticker tilt={-2}>Say hello</Sticker>
+                <LetterReveal
+                    as="h1"
+                    text="Contact Us"
+                    wordClassName={{ 1: "nb-hl-green" }}
+                    className="nb-display relative z-10 mb-4 mt-5 text-[4rem] sm:text-8xl lg:text-9xl"
+                />
+                <p className="relative z-10 max-w-xl text-lg font-medium text-nb-ink/80">Get in touch with me via social media or send me an email.</p>
+            </header>
 
-                            <form onSubmit={handleSubmit} className="space-y-4"
-                            >
-                                <div
-                                    ref={contactRef}
-                                    className="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block text-sm mb-2 font-medium text-primaryColor">
-                                            First Name *
-                                        </label>
-                                        <input
-                                            type="text"
-                                            placeholder="First Name"
-                                            className="mt-1 block w-full px-4 py-2 border border-neutral-600 bg-neutral-800 text-white rounded-md shadow-sm focus:ring-primaryColor focus:border-primaryColor outline-none"
-                                            value={firstName}
-                                            onChange={(e) => setFirstName(e.target.value)}
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm mb-2 font-medium text-primaryColor">
-                                            Last Name
-                                        </label>
-                                        <input
-                                            type="text"
-                                            placeholder="Last Name"
-                                            className="mt-1 block w-full px-4 py-2 border border-neutral-600 bg-neutral-800 text-white rounded-md shadow-sm focus:ring-primaryColor focus:border-primaryColor outline-none"
-                                            value={lastName}
-                                            onChange={(e) => setLastName(e.target.value)}
-                                        />
-                                    </div>
-                                </div>
+            {/* ── Postcard + contact tiles ─────────────────────── */}
+            <div className="mx-auto mt-10 grid max-w-7xl items-start gap-8 pb-2 pr-2 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
+                {/* Postcard form */}
+                <Reveal>
+                    <div className="nb-card relative bg-nb-lavender p-5 sm:p-8">
+                        {/* Stamp */}
+                        <div
+                            aria-hidden
+                            className="absolute right-4 top-4 rotate-6 rounded-lg border-3 border-dashed border-nb-ink bg-nb-pink p-2 shadow-nb-xs sm:right-6 sm:top-6"
+                        >
+                            <BrandMark animate="hover" className="h-11 w-11 sm:h-14 sm:w-14" />
+                        </div>
+
+                        <h2 className="nb-display mb-3 pr-20 text-3xl sm:pr-24 sm:text-5xl">Send me a <Hl tone="purple">message</Hl></h2>
+                        <p className="max-w-xl pr-2 font-medium text-nb-ink/80">
+                            My inbox is always open. Whether you have a question or just want to
+                            talk more about your projects! Feel free to mail me about any relevant
+                            job updates.
+                        </p>
+
+                        <div aria-hidden className="my-6 border-t-3 border-dashed border-nb-ink" />
+
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div ref={contactRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                                 <div>
-                                    <label className="block text-sm mb-2 font-medium text-primaryColor">
-                                        Email *
+                                    <label htmlFor="contact-first-name" className={LABEL}>
+                                        First Name *
                                     </label>
                                     <input
-                                        type="email"
-                                        placeholder="Email"
-                                        className="mt-1 block w-full px-4 py-2 border border-neutral-600 bg-neutral-800 text-white rounded-md shadow-sm focus:ring-primaryColor focus:border-primaryColor outline-none"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
+                                        type="text"
+                                        id="contact-first-name"
+                                        placeholder="First Name"
+                                        className={FIELD}
+                                        value={firstName}
+                                        onChange={(e) => setFirstName(e.target.value)}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block mb-2 text-sm font-medium text-primaryColor">
-                                        Message *
+                                    <label htmlFor="contact-last-name" className={LABEL}>
+                                        Last Name
                                     </label>
-                                    <textarea
-                                        placeholder="Message"
-                                        rows={5}
-                                        className="mt-1 block w-full px-4 py-2 border border-neutral-600 bg-neutral-800 text-white rounded-md shadow-sm focus:ring-primaryColor focus:border-primaryColor outline-none"
-                                        value={userMessage}
-                                        onChange={(e) => setUserMessage(e.target.value)}
-                                    ></textarea>
+                                    <input
+                                        type="text"
+                                        id="contact-last-name"
+                                        placeholder="Last Name"
+                                        className={FIELD}
+                                        value={lastName}
+                                        onChange={(e) => setLastName(e.target.value)}
+                                    />
                                 </div>
+                            </div>
+                            <div>
+                                <label htmlFor="contact-email" className={LABEL}>
+                                    Email *
+                                </label>
+                                <input
+                                    type="email"
+                                    id="contact-email"
+                                    placeholder="Email"
+                                    className={FIELD}
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                />
+                            </div>
+                            <div>
+                                <label htmlFor="contact-message" className={LABEL}>
+                                    Message *
+                                </label>
+                                <textarea
+                                    id="contact-message"
+                                    placeholder="Message"
+                                    rows={6}
+                                    className={`${FIELD} resize-y`}
+                                    value={userMessage}
+                                    onChange={(e) => setUserMessage(e.target.value)}
+                                ></textarea>
+                            </div>
 
-                                <p className="flex items-center gap-x-1 text-xs text-gray-400">
-                                    <Clock className="h-3.5 w-3.5" />
-                                    Avg. response: 1-2 Hours (Working Hours, GMT+7)
-                                </p>
-
-
-
-                                <div className="my-10 w-full flex justify-end">
-                                    <button
-                                        type="submit"
-                                        disabled={loading}
-                                        className=" bg-emerald-700 group w-[120px] text-white flex items-center justify-center gap-x-2 px-4 py-2 rounded-full hover:bg-emerald-800 transition-colors disabled:opacity-50"
-                                    >
-                                        {loading ? (
-
-                                            <>
-                                                <Send className="h-5 w-5 animate-spin" />
-                                                Send
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Send className="h-5 w-5 group-hover:animate-shake" />
-                                                Send
-                                            </>
-                                        )}
-                                    </button>
-                                </div>
-                                {errorMessage && (
-                                    <p className="text-red-500 text-sm font-medium">{errorMessage}</p>
-                                )}
-                                {successMessage && (
-                                    <p className="text-green-500 text-sm font-medium">{successMessage}</p>
-                                )}
-                            </form>
-                        </div>
-
-                        <div className=" flex flex-col gap-y-6">
-                            <a
-                                href="tel:+92491797803"
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="nb-btn nb-btn-primary group mt-2 w-full py-3.5 text-lg disabled:pointer-events-none disabled:opacity-60"
                             >
-                                <div className="bg-neutral-800 border group border-neutral-700  text-white p-4 rounded-xl">
-                                    <h3 className="text-lg font-medium text-primaryColor flex   items-center gap-x-2">
-                                        <Phone className="h-5 w-5 group-hover:animate-shake" />
-                                        Contact</h3>
-                                    <p className="mb-3">Talk to us and see how we can work</p>
-                                    +92-3491797803
-                                </div>
-                            </a>
+                                {loading ? (
+                                    <>
+                                        <Send className="h-5 w-5 animate-spin" />
+                                        Send
+                                    </>
+                                ) : (
+                                    <>
+                                        <Send className="h-5 w-5 group-hover:animate-shake" />
+                                        Send
+                                    </>
+                                )}
+                            </button>
 
-                            <a
-                                href="mailto:Saifarshad3344@gmail.com"
-                            >
-                                <div className="bg-neutral-800 border group border-neutral-700  text-white p-4 rounded-xl">
+                            {errorMessage && (
+                                <p role="alert" className="rounded-xl border-2.5 border-nb-ink bg-nb-pink px-4 py-2 text-sm font-semibold text-nb-ink shadow-nb-xs">{errorMessage}</p>
+                            )}
+                            {successMessage && (
+                                <p role="status" className="rounded-xl border-2.5 border-nb-ink bg-nb-lime px-4 py-2 text-sm font-semibold text-nb-ink shadow-nb-xs">{successMessage}</p>
+                            )}
+                        </form>
+                    </div>
+                </Reveal>
 
-                                    <h3 className="text-lg font-medium text-primaryColor flex  items-center gap-x-2">
-                                        <Mail className="h-5 w-5 group-hover:animate-shake" />
-                                        Email</h3>
-                                    <p className="mb-3">We're usually replying within 1-2 Hours</p>
-                                    Saifarshad3344@gmail.com
-                                </div>
-                            </a>
+                {/* Contact method tiles */}
+                <div className="flex flex-col gap-6">
+                    <Reveal index={1}>
+                        <a href="tel:+92491797803" className={`nb-card nb-lift group flex gap-4 p-5 text-nb-ink ${INFO_BG[0]}`}>
+                            <IconTile><Phone className="h-5 w-5 group-hover:animate-shake" /></IconTile>
+                            <div className="min-w-0">
+                                <h3 className={TILE_TITLE}>Contact</h3>
+                                <p className="mt-1 text-sm font-medium text-nb-ink/75">Talk to us and see how we can work</p>
+                                <p className="mt-2 break-words font-bold">+92-3491797803</p>
+                            </div>
+                        </a>
+                    </Reveal>
 
-                            <div className="bg-neutral-800 border group border-neutral-700  text-white p-4 rounded-xl">
-                                <h3 className="text-lg font-medium text-primaryColor flex  items-center gap-x-2">
-                                    <BriefcaseBusinessIcon className="h-5 w-5 group-hover:animate-shake" />
-                                    Working Hours
-                                </h3>
-                                <p>
+                    <Reveal index={2}>
+                        <a href="mailto:Saifarshad3344@gmail.com" className={`nb-card nb-lift group flex gap-4 p-5 text-nb-ink ${INFO_BG[1]}`}>
+                            <IconTile><Mail className="h-5 w-5 group-hover:animate-shake" /></IconTile>
+                            <div className="min-w-0">
+                                <h3 className={TILE_TITLE}>Email</h3>
+                                <p className="mt-1 text-sm font-medium text-nb-ink/75">We&apos;re usually replying within 1-2 Hours</p>
+                                <p className="mt-2 break-all font-bold">Saifarshad3344@gmail.com</p>
+                            </div>
+                        </a>
+                    </Reveal>
+
+                    <Reveal index={3}>
+                        <div className={`nb-card group flex gap-4 p-5 text-nb-ink ${INFO_BG[2]}`}>
+                            <IconTile><BriefcaseBusinessIcon className="h-5 w-5 group-hover:animate-shake" /></IconTile>
+                            <div className="min-w-0">
+                                <h3 className={TILE_TITLE}>Working Hours</h3>
+                                <p className="mt-2 font-semibold">
                                     Mon to Sat - 12 am to 12 pm
                                     <br />
                                     Sunday - 11 am to 5 pm
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </Reveal>
+
+                    {/* Social links */}
+                    <Reveal index={4}>
+                        <div className="nb-card bg-nb-peach p-5">
+                            <ul className="grid grid-cols-1 gap-3 xs:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                                {socials.map((social, i) => (
+                                    <li key={social.name}>
+                                        <a
+                                            href={social.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={`nb-btn group w-full px-3 py-2 text-sm text-nb-ink ${SOCIAL_BG[i % SOCIAL_BG.length]}`}
+                                        >
+                                            {social.icon}
+                                            <span>{social.name}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </Reveal>
                 </div>
             </div>
         </div>

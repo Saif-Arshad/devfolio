@@ -1,23 +1,19 @@
 "use client";
 
 import { createClient } from '@/utils/supabase/client';
-import { ArrowRight, CircleArrowOutUpRightIcon } from 'lucide-react';
-import Image from 'next/image';
+import { CircleArrowOutUpRightIcon } from '@/app/_components/ui/icons';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
+import { Doodle } from '../neo/Doodles';
+import { Hl, Sticker } from '../neo/SectionHeading';
+import { Reveal } from '../neo/Reveal';
+import { ArticleCard, ArticleCardSkeleton, ARTICLE_CARD_BGS } from '../neo/ArticleCard';
+
 
 function LatestPost() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [allArticles, setAllArticles] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
-    const formatDate = (date: string) => {
-        return new Intl.DateTimeFormat("en-US", {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-        }).format(new Date(date));
-    };
 
     const fetchArticles = async () => {
         setLoading(true);
@@ -42,114 +38,48 @@ function LatestPost() {
         fetchArticles();
     }, []);
     return (
-        <div className='flex items-center flex-col w-full mt-10 px-4 lg:px-10 xl:px-20'>
+        <section className='relative flex items-center flex-col w-full overflow-hidden py-12 sm:py-20 px-4 lg:px-10 xl:px-20'>
+            <Doodle kind="sparkle" className="right-[3%] top-6 hidden w-10 md:block" color="text-nb-pop" rotate={-12} />
 
-            <div className='flex  flex-col-reverse sm:flex-row justify-between w-full  border-b border-neutral-500 border-dashed pb-4'>
-                <h3 className="text-xl sm:text-2xl font-semibold text-gray-200">
-                    Recent posts.
-                    <span className="block text-sm text-primaryColor font-normal">
+            <Reveal className='relative z-10 flex flex-col-reverse sm:flex-row justify-between sm:items-end gap-4 w-full border-b-3 border-dashed border-nb-ink pb-6'>
+                <div>
+                <Sticker tilt={-3}>Blog</Sticker>
+                <h3 className="nb-display mt-5 text-3xl sm:text-6xl">
+                    Recent <Hl tone="purple">posts.</Hl>
+                    <span className="mt-3 block font-body text-base font-medium normal-case tracking-normal text-nb-ink/80">
                         Stories and perspectives worth exploring.
                     </span>
                 </h3>
+                </div>
 
-                <Link href={`/articles`}>
-                    <button className='sm:bg-emerald-700 sm:hover:bg-emerald-800 items-center flex text-primaryColor sm:text-white sm:p-2 sm:rounded-full mb-5 sm:mb-0 sm:px-5 group'>
-                        <CircleArrowOutUpRightIcon className='h-4 me-2 w-4 sm:hidden' />
+                <Link href={`/articles`} className='hidden sm:block sm:self-auto'>
+                    <button className='nb-btn nb-btn-primary group'>
+                        <CircleArrowOutUpRightIcon className='h-4 w-4 sm:hidden' />
 
                         View All
                     </button>
                 </Link>
+            </Reveal>
+
+            <div className='relative z-10 mt-10 sm:mt-14 grid w-full grid-cols-1 gap-8 pb-2 pr-2 md:grid-cols-2 xl:grid-cols-3'>
+                {loading
+                    ? [0, 1, 2].map((i) => (
+                        <ArticleCardSkeleton key={i} bg={ARTICLE_CARD_BGS[i % ARTICLE_CARD_BGS.length]} />
+                    ))
+                    : allArticles.map((article, index) => (
+                        <Reveal key={article.slug} index={index} className='h-full'>
+                            <ArticleCard
+                                href={`/articles/${article.slug}`}
+                                title={article.title}
+                                image={article?.banner_image}
+                                tags={article.tags}
+                                date={article.created_at}
+                                bg={ARTICLE_CARD_BGS[index % ARTICLE_CARD_BGS.length]}
+                            />
+                        </Reveal>
+                    ))}
             </div>
-
-            <div className='w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-14'>
-                {
-                    loading ?
-
-
-                        [1, 2, 3].map((item) => (
-
-                            <div key={item} className="w-full lg:pr-8">
-                                <div
-                                    role="status"
-                                    className="flex w-full h-[250px] items-center justify-center bg-gray-300 rounded-lg animate-pulse dark:bg-[#151515]"
-                                >
-                                    <svg
-                                        className="w-10 h-10 text-gray-200 dark:text-gray-600"
-                                        aria-hidden="true"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="currentColor"
-                                        viewBox="0 0 16 20"
-                                    >
-                                        <path d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z" />
-                                        <path d="M14.066 0H7v5a2 2 0 0 1-2 2H0v11a1.97 1.97 0 0 0 1.934 2h12.132A1.97 1.97 0 0 0 16 18V2a1.97 1.97 0 0 0-1.934-2ZM9 13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2Zm4 .382a1 1 0 0 1-1.447.894L10 13v-2l1.553-1.276a1 1 0 0 1 1.447.894v2.764Z" />
-                                    </svg>
-                                    <span className="sr-only">Loading...</span>
-                                </div>
-                            </div>
-
-                        ))
-                        :
-                        allArticles.map((article) => {
-                            const downloadURL = article?.banner_image;
-
-                            return(
-                            <Link href={`/articles/${article.slug}`} key={article.slug}>
-                                <div className="p-4 flex flex-col justify-between cursor-pointer group border rounded-2xl mb-3 h-full bg-neutral-800 w-full">
-                                <div >
-                                    <div className="relative h-[200px] rounded-xl overflow-hidden">
-                                        <Image
-                                            alt={article.title}
-                                                    src={downloadURL}
-                                            fill
-                                            className="group-hover:scale-110 transition-transform duration-700 object-cover"
-                                        />
-                                    </div>
-                                    <div className="flex items-center justify-between mt-3">
-                                        <div className="flex items-center gap-2">
-                                            {article.tags.map((tag: string) => (
-                                                <span
-                                                    key={tag}
-                                                    className="bg-neutral-600 capitalize text-white px-2 py-1 rounded-full text-xs"
-                                                >
-                                                    {tag}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className="mt-3">
-                                        <h3 className="text-lg font-semibold capitalize">
-                                            {article.title}
-                                        </h3>
-
-                                    </div>
-                                    </div>
-                                    <div className="mt-6 flex items-center">
-                                        <Image
-                                            src="/images/icon.jpg"
-                                            alt="Author Avatar"
-                                            height={100}
-                                            width={100}
-                                            className="w-8 h-8 rounded-full object-cover"
-                                        />
-                                        <div className="ml-1">
-                                            <p className="text-[13px] font-medium text-gray-900 dark:text-white">
-                                                Saif Ur Rehman
-                                            </p>
-                                            <p className="text-[10px] text-gray-400">
-                                                {article.created_at && formatDate(article.created_at)}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Link>
-                          )})
-                }
-            </div>
-
-
-
-
-        </div>
+        </section>
     )
 }
 

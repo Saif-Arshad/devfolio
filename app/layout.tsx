@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from 'next/font/google';
+import { Oswald, Poppins, Work_Sans } from 'next/font/google';
 import "./globals.css";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
@@ -8,6 +8,20 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
   variable: '--font-poppins',
+});
+
+const oswald = Oswald({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-oswald',
+  display: 'swap',
+});
+
+const workSans = Work_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-work-sans',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -109,9 +123,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${poppins.variable} antialiased bg-[#0a0d0f] text-white`}
+        className={`${poppins.variable} ${oswald.variable} ${workSans.variable} antialiased bg-nb-bg font-body text-nb-ink`}
       >
         <GoogleAnalytics gaId="G-X83152KEJK" />
         <div className="mx-auto relative flex items-center justify-center">

@@ -2,7 +2,7 @@
 
 import { TransitionPanel } from "@/app/_components/ui/Tabs";
 import React, { useState } from "react";
-import { FaCheckCircle } from "react-icons/fa";
+import { CheckCircle } from "@/app/_components/ui/icons";
 
 function WhyUs() {
     const [activeIndex, setActiveIndex] = useState(2);
@@ -41,16 +41,16 @@ function WhyUs() {
     ];
 
     return (
-        <section className="py-14 px-4 sm:px-5 lg:px-10 relative xl:mr-0 lg:mr-5  text-gray-300">
+        <section className="py-10 sm:py-14 px-4 sm:px-5 lg:px-10 relative xl:mr-0 lg:mr-5  text-nb-ink/80">
             <div className="w-full mx-auto">
                 <div className="grid lg:grid-cols-2 grid-cols-1 gap-10">
                     <div className="flex flex-col gap-10">
                         <div className="flex flex-col gap-8">
-                            <h6 className="text-gray-400 text-base font-normal">
+                            <h6 className="text-nb-ink/80 text-base font-normal">
                                 {ITEMS[activeIndex].title}
                             </h6>
                             <h2
-                                className="text-gray-100 text-3xl sm:text-4xl font-bold font-manrope leading-normal lg:text-start sm:text-center">
+                                className="text-nb-ink/80 text-3xl sm:text-4xl font-bold font-manrope leading-normal lg:text-start sm:text-center">
                                 Let's make it happen together!</h2>
                             <div className="my-4 mb-1 flex space-x-2">
                                 {ITEMS.map((item, index) => (
@@ -58,8 +58,8 @@ function WhyUs() {
                                         key={index}
                                         onClick={() => setActiveIndex(index)}
                                         className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${activeIndex === index
-                                            ? "bg-emerald-700 text-white"
-                                            : "bg-neutral-800 text-gray-300 hover:bg-neutral-600"
+                                            ? "bg-nb-primary text-nb-ink"
+                                            : "bg-nb-lavender text-nb-ink/80 hover:bg-nb-lime"
                                             }`}
                                     >
                                         {item.title}
@@ -72,18 +72,18 @@ function WhyUs() {
                                     activeIndex={activeIndex}
                                     transition={{ duration: 0.2, ease: 'easeInOut' }}
                                     variants={{
-                                        enter: { opacity: 0, y: -50, filter: 'blur(4px)' },
-                                        center: { opacity: 1, y: 0, filter: 'blur(0px)' },
-                                        exit: { opacity: 0, y: 50, filter: 'blur(4px)' },
+                                        enter: { opacity: 0, y: -50},
+                                        center: { opacity: 1, y: 0},
+                                        exit: { opacity: 0, y: 50},
                                     }}
                                 >
                                     {ITEMS.map((item, index) => (
                                         <div key={index} className="py-2">
-                                            <p className="mb-4 text-gray-300">{item.description}</p>
+                                            <p className="mb-4 text-nb-ink/80">{item.description}</p>
                                             {item.bullets.map((bullet, bulletIndex) => (
                                                 <div key={bulletIndex} className="flex items-start gap-3 mb-3">
-                                                    <FaCheckCircle className="text-primaryColor mt-1" />
-                                                    <p className="text-gray-300">{bullet}</p>
+                                                    <CheckCircle className="text-nb-primary-deep mt-1" />
+                                                    <p className="text-nb-ink/80">{bullet}</p>
                                                 </div>
                                             ))}
                                         </div>

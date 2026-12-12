@@ -260,7 +260,7 @@ const Carousel: React.FC<CarouselProps> = ({
             }}
         >
             <div
-                className={cn(className, 'overflow-hidden  rounded-md ')}
+                className={cn('overflow-hidden rounded-[20px] border-3 border-nb-ink shadow-nb', className)}
                 ref={emblaRef}
             >
                 {children}
@@ -366,12 +366,12 @@ export const SliderProgress = ({ className }: { className?: string }) => {
     return (
         <div
             className={cn(
-                '  bg-gray-500 relative rounded-md h-2 justify-end items-center w-96 max-w-[90%] overflow-hidden',
+                'relative h-3 w-96 max-w-[90%] items-center justify-end overflow-hidden rounded-full border-2.5 border-nb-ink bg-nb-paper',
                 className
             )}
         >
             <div
-                className='dark:bg-white bg-black absolute w-full top-0 -left-[100%] bottom-0'
+                className='absolute bottom-0 -left-[100%] top-0 w-full bg-nb-primary'
                 style={{ transform: `translate3d(${scrollProgress}%,0px,0px)` }}
             />
         </div>
@@ -427,9 +427,10 @@ export const SliderDotButton = ({
                         type='button'
                         key={index}
                         onClick={() => onDotButtonClick(index)}
-                        className={`relative inline-flex  p-0 m-0 w-10 h-2 `}
+                        aria-label={`Go to slide ${Number(index) + 1}`}
+                        className={`relative m-0 inline-flex h-3 w-10 p-0 before:absolute before:-inset-y-4 before:inset-x-0 before:content-['']`}
                     >
-                        <div className=' bg-gray-500/40  h-2 rounded-full w-10 '></div>
+                        <div className='h-3 w-10 rounded-full border-2 border-nb-ink bg-nb-paper'></div>
                         {index === selectedIndex && (
                             <AnimatePresence mode='wait'>
                                 <motion.div
@@ -442,7 +443,7 @@ export const SliderDotButton = ({
                                     }}
                                     layoutId={`hover-${carouselId}`}
                                     className={cn(
-                                        'absolute z-[3] w-full h-full left-0 top-0 dark:bg-white bg-black rounded-full',
+                                        'absolute left-0 top-0 z-[3] h-full w-full rounded-full border-2 border-nb-ink bg-nb-primary',
                                         activeclass
                                     )}
                                 />
@@ -572,14 +573,14 @@ export const ThumsSlider: React.FC = () => {
         useCarouselContext();
 
     return (
-        <div className='overflow-hidden mt-2' ref={emblaThumbsRef}>
+        <div className='overflow-hidden mt-2 pb-1 pr-1' ref={emblaThumbsRef}>
             <div className='flex flex-row gap-2'>
                 {slidesrArr.map((slide, index) => (
                     <div
                         key={`thumb-${index}`}
-                        className={`min-w-0 w-full xl:h-24 aspect-auto border-2 rounded-md ${index === selectedIndex
-                            ? 'opacity-100'
-                            : 'border-transparent opacity-30'
+                        className={`min-w-0 w-full xl:h-24 aspect-auto rounded-lg border-3 ${index === selectedIndex
+                            ? 'border-nb-ink opacity-100 shadow-nb-xs'
+                            : 'border-transparent opacity-50'
                             }`}
                         style={{ flex: '0 0 15%' }}
                         onClick={() => onThumbClick(index)}

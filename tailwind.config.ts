@@ -12,7 +12,35 @@ const config: Config = {
     		screens: {
     			xs: '400px'
     		},
+    		fontFamily: {
+    			display: ['var(--font-oswald)', 'Oswald', 'Impact', 'sans-serif'],
+    			body: ['var(--font-work-sans)', 'Work Sans', 'system-ui', 'sans-serif']
+    		},
+    		borderWidth: {
+    			'3': '3px',
+    			'2.5': '2.5px'
+    		},
+    		boxShadow: {
+    			'nb-xs': 'var(--nb-shadow-xs)',
+    			'nb-sm': 'var(--nb-shadow-sm)',
+    			nb: 'var(--nb-shadow)',
+    			'nb-lg': 'var(--nb-shadow-lg)'
+    		},
     		colors: {
+    			nb: {
+    				bg: 'rgb(var(--nb-bg-rgb) / <alpha-value>)',
+    				ink: 'rgb(var(--nb-ink-rgb) / <alpha-value>)',
+    				primary: 'rgb(var(--nb-primary-rgb) / <alpha-value>)',
+    				'primary-deep': 'rgb(var(--nb-primary-deep-rgb) / <alpha-value>)',
+    				green: 'rgb(var(--nb-green-rgb) / <alpha-value>)',
+    				mint: 'rgb(var(--nb-mint-rgb) / <alpha-value>)',
+    				lime: 'rgb(var(--nb-lime-rgb) / <alpha-value>)',
+    				peach: 'rgb(var(--nb-peach-rgb) / <alpha-value>)',
+    				pink: 'rgb(var(--nb-pink-rgb) / <alpha-value>)',
+    				lavender: 'rgb(var(--nb-lavender-rgb) / <alpha-value>)',
+    				pop: 'rgb(var(--nb-pop-rgb) / <alpha-value>)',
+    				paper: 'rgb(var(--nb-paper-rgb) / <alpha-value>)'
+    			},
     			primaryColor: '#3ccf91',
     			background: 'hsl(var(--background))',
     			foreground: 'hsl(var(--foreground))',
@@ -62,10 +90,20 @@ const config: Config = {
     		},
     		animation: {
     			shake: 'shake 0.5s ease-in-out',
+    			'nb-float': 'nb-float 7s ease-in-out infinite',
+    			'nb-spin': 'nb-spin 18s linear infinite',
     			marquee: 'marquee var(--duration) infinite linear',
     			'marquee-vertical': 'marquee-vertical var(--duration) linear infinite'
     		},
     		keyframes: {
+    			'nb-float': {
+    				'0%, 100%': { transform: 'translateY(0) rotate(var(--nb-rot, 0deg))' },
+    				'50%': { transform: 'translateY(-10px) rotate(calc(var(--nb-rot, 0deg) + 8deg))' }
+    			},
+    			'nb-spin': {
+    				from: { transform: 'rotate(0deg)' },
+    				to: { transform: 'rotate(360deg)' }
+    			},
     			shake: {
     				'0%, 100%': {
     					transform: 'translateX(0)'

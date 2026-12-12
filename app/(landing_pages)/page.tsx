@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <FirstAbout />
-      <div className='flex items-center flex-col px-4 lg:px-10 xl:px-10 my-20 mb-10 w-full'>
+      <div className='flex w-full flex-col items-center overflow-hidden border-y-3 border-nb-ink bg-nb-lime py-6 mt-8 sm:py-8 sm:mt-16'>
         <Skills />
       </div>
       <About />

@@ -50,7 +50,7 @@ export default function RichTextEditor({ value, setValue }: any) {
     return (
         <ReactQuill
             theme="snow"
-            className="bg-neutral-800 w-full rounded-lg min-h-52 h-full"
+            className="h-full min-h-52 w-full overflow-hidden rounded-2xl border-3 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-sm"
             ref={quillRef}
             value={value}
             modules={modules}

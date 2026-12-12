@@ -1,9 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Bot, Globe, Handshake, Layers, Rocket, Server, Smartphone, TrendingUp } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { MotionConfig, motion } from "framer-motion";
+import { Bot, CircleArrowOutUpRightIcon, Globe, Layers, Server, Smartphone } from "@/app/_components/ui/icons";
+import type { Icon as LucideIcon } from "@/app/_components/ui/icons";
+import Link from "next/link";
 import { STACKS } from "@/app/_lib/stack";
+import { Doodle } from "../neo/Doodles";
+import { Hl, Sticker } from "../neo/SectionHeading";
+import { Reveal } from "../neo/Reveal";
+
+const CARD_BGS = ["bg-nb-mint", "bg-nb-peach", "bg-nb-lavender", "bg-nb-pink", "bg-nb-lime"];
 
 type Service = {
     title: string;
@@ -56,80 +62,66 @@ const SERVICES: Service[] = [
     },
 ];
 
-const HIGHLIGHTS = [
-    { label: "Close collaboration", icon: Handshake },
-    { label: "Fast delivery", icon: Rocket },
-    { label: "Built to scale", icon: TrendingUp },
-];
-
 function Services() {
     return (
-        <section className="mt-28 w-full px-4 lg:px-10 xl:px-20">
+        <MotionConfig reducedMotion="user">
+        <section className="relative w-full overflow-hidden px-4 py-12 sm:py-24 lg:px-10 xl:px-20">
+            <Doodle kind="star" className="left-[4%] top-12 hidden w-12 md:block" color="text-nb-primary" rotate={-12} />
+            <Doodle kind="sparkle" className="right-[5%] top-20 hidden w-14 md:block" color="text-nb-lime" rotate={6} delay={1} />
             {/* Heading */}
-            <div className="mx-auto max-w-2xl text-center">
-                <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm font-medium text-neutral-300">
-                    Services
-                </span>
-                <h2 className="mt-5 text-4xl font-semibold leading-tight text-white sm:text-6xl">What I offer</h2>
-                <p className="mt-4 text-neutral-400 sm:text-lg">
-                    Custom-built digital products, from websites and apps to SaaS platforms and AI agents,
-                    designed to move your business forward.
-                </p>
-            </div>
+            <Reveal className="relative z-10 flex w-full flex-col-reverse justify-between gap-4 border-b-3 border-dashed border-nb-ink pb-6 sm:flex-row sm:items-end">
+                <div>
+                    <Sticker tilt={2}>Services</Sticker>
+                    <h3 className="nb-display mt-5 text-3xl sm:text-6xl">
+                        What I <Hl>offer</Hl>.
+                        <span className="mt-3 block max-w-2xl font-body text-base font-medium normal-case tracking-normal text-nb-ink/80">
+                            Custom-built digital products, from websites and apps to SaaS platforms and AI agents,
+                            designed to move your business forward.
+                        </span>
+                    </h3>
+                </div>
+
+                <Link href="/services" className="hidden sm:block sm:self-auto">
+                    <button className="nb-btn nb-btn-ink group">
+                        <CircleArrowOutUpRightIcon className="h-4 w-4 sm:hidden" />
+                        View All
+                    </button>
+                </Link>
+            </Reveal>
 
             {/* Cards */}
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-                {SERVICES.map(({ title, description, icon: Icon, tech, span }, i) => (
+            <div className="relative z-10 mt-10 sm:mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+                {SERVICES.map(({ title, description, tech, span }, i) => (
                     <motion.article
                         key={title}
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-60px" }}
                         transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-                        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-6 transition-colors duration-300 hover:border-white/20 sm:p-8 ${span} ${i === SERVICES.length - 1 ? "sm:col-span-2" : ""}`}
+                        className={`group relative flex ${span} ${i === SERVICES.length - 1 ? "sm:col-span-2" : ""}`}
                     >
-                        {/* Soft light that appears on hover */}
-                        <div
-                            aria-hidden
-                            className="pointer-events-none absolute -top-24 right-0 h-48 w-48 rounded-full bg-white/[0.07] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                        />
+                        <div className={`nb-card nb-lift flex w-full flex-col p-6 sm:p-8 ${CARD_BGS[i % CARD_BGS.length]}`}>
+                        <h3 className="nb-display text-2xl sm:text-3xl">{title}</h3>
+                        <p className="mt-3 font-medium leading-relaxed text-nb-ink/85">{description}</p>
 
-                        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-white">
-                            <Icon className="h-5 w-5" />
-                        </span>
-                        <h3 className="mt-6 text-xl font-semibold text-white sm:text-2xl">{title}</h3>
-                        <p className="mt-3 leading-relaxed text-neutral-400">{description}</p>
-
-                        <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-4 pt-8">
+                        <ul className="mt-auto grid grid-cols-4 gap-x-2 gap-y-4 pt-8 sm:flex sm:flex-wrap sm:gap-x-5">
                             {tech.map((name) => (
                                 <li key={name} className="flex flex-col items-center gap-2">
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-white transition-transform duration-300 group-hover:-translate-y-0.5 [&_svg]:h-5 [&_svg]:w-5">
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2.5 border-nb-ink bg-nb-paper text-nb-ink transition-transform duration-300 group-hover:-translate-y-0.5 [&_svg]:h-5 [&_svg]:w-5">
                                         {STACKS[name]}
                                     </span>
-                                    <span className="text-[11px] text-neutral-500">
+                                    <span className="text-center text-[11px] font-semibold leading-tight text-nb-ink/80">
                                         {name === "Postgresql" ? "PostgreSQL" : name}
                                     </span>
                                 </li>
                             ))}
                         </ul>
+                        </div>
                     </motion.article>
                 ))}
             </div>
-
-            {/* Highlights strip */}
-            <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:gap-0">
-                {HIGHLIGHTS.map(({ label, icon: Icon }) => (
-                    <div key={label} className="flex w-full items-center gap-4 sm:flex-1">
-                        <span className="hidden h-px flex-1 border-t border-dashed border-white/15 sm:block" />
-                        <span className="flex w-full items-center justify-center gap-2 whitespace-nowrap text-neutral-300 sm:w-auto">
-                            <Icon className="h-4 w-4 text-neutral-400" />
-                            {label}
-                        </span>
-                        <span className="hidden h-px flex-1 border-t border-dashed border-white/15 sm:block" />
-                    </div>
-                ))}
-            </div>
         </section>
+        </MotionConfig>
     );
 }
 

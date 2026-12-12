@@ -1,30 +1,12 @@
 "use client";
 
-import React, { useState } from 'react';
-import { TransitionPanel } from "@/app/_components/ui/Tabs"; // Adjust the import path as needed
-import { FaUserAlt, FaBriefcase, FaGraduationCap, FaFileAlt } from "react-icons/fa";
-import { FileUser } from 'lucide-react';
-import Link from 'next/link';
-import { ScrollArea } from '../ui/scroll-area';
+import React from 'react';
+import { Briefcase, Code2, GraduationCap, MapPin } from '@/app/_components/ui/icons';
 import { experiences } from '@/app/(landing_pages)/about-us/_components/CareerPath';
-
-
-const calculateDuration = (startDate: any, endDate: any) => {
-    const start = new Date(startDate);
-    const end = endDate === "Present" ? new Date() : new Date(endDate);
-    const months = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth();
-    const years = Math.floor(months / 12);
-    const remainingMonths = months % 12;
-
-    if (years > 0 && remainingMonths > 0) {
-        return `${years} year${years > 1 ? "s" : ""} ${remainingMonths}+ month${remainingMonths > 1 ? "s" : ""}`;
-    } else if (years > 0) {
-        return `${years}+ year${years > 1 ? "s" : ""}`;
-    } else {
-        return `${remainingMonths}+ month${remainingMonths > 1 ? "s" : ""}`;
-    }
-};
-
+import { logoTileBg } from '@/app/_lib/experience';
+import { Doodle } from '../neo/Doodles';
+import { Hl, Sticker } from '../neo/SectionHeading';
+import { Reveal } from '../neo/Reveal';
 
 
 const qualifications = [
@@ -55,261 +37,124 @@ const qualifications = [
 function Intro() {
     return (
 
-        <p className="text-gray-300 text-base font-normal leading-relaxed lg:text-start sm:text-center">
-            Hey there! I'm <span className="text-primaryColor ">Saif Ur Rehman</span>, and I've been fascinated by computers since I was young.
-            I’ve been working in <span className="text-primaryColor ">web development</span> for over 4 years
-            (<span className="text-primaryColor ">and if you count the sleepless nights, it’s easily 4! 😄</span>)
+        <p className="text-nb-ink/90 text-base font-normal leading-relaxed lg:text-start sm:text-center">
+            Hey there! I'm <span className="font-bold text-nb-primary-deep">Saif Ur Rehman</span>, and I've been fascinated by computers since I was young.
+            I’ve been working in <span className="font-bold text-nb-primary-deep">web development</span> for over 4 years
+            (<span className="font-bold text-nb-primary-deep">and if you count the sleepless nights, it’s easily 5! 😄</span>)
             doing both
 
-            <span className="text-primaryColor px-1.5">
+            <span className="font-bold text-nb-primary-deep px-1.5">
 
                 frontend
             </span>
             (The stuff you see on the screen)
             and
-            <span className="text-primaryColor px-1.5">
+            <span className="font-bold text-nb-primary-deep px-1.5">
                 backend
             </span>
             (The stuff that happens behind the scenes)
             <br /><br />
-            I love experimenting with <span className="text-primaryColor ">the latest web technologies</span> and continuously strive to improve my skills and knowledge.
-            I am also a strong <span className="text-primaryColor ">communicator</span>,
-            capable of effectively collaborating with clients and team members to understand their needs and translate them
-            into functional specifications. I am confident in my ability to deliver
-            <span className="text-primaryColor "> high-quality solutions</span> that meet and exceed expectations.
-            <br />
-            When I'm not coding, you'll find me gaming🏀 with friends or binge-watching Netflix shows.
-            <br /><br />
-            Let’s join forces to shape a brighter future in <span className="text-primaryColor ">technology</span> together! 🚀
+            Let’s join forces to shape a brighter future in <span className="font-bold text-nb-primary-deep">technology</span> together! 🚀
         </p>
 
 
     )
 }
 
+function CardTitle({ icon: Icon, children }: { icon: typeof Briefcase; children: React.ReactNode }) {
+    return (
+        <h3 className="flex items-center gap-3 font-display text-2xl font-bold uppercase tracking-tight text-nb-ink sm:text-3xl">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2.5 border-nb-ink bg-nb-paper shadow-nb-xs">
+                <Icon className="h-5 w-5" aria-hidden />
+            </span>
+            {children}
+        </h3>
+    );
+}
+
+function LogoTile({ src, alt }: { src: string; alt: string }) {
+    return (
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border-2.5 border-nb-ink sm:h-12 sm:w-12 sm:rounded-xl ${logoTileBg(src)}`}>
+            <img src={src} alt={alt} className="h-full w-full object-contain" />
+        </span>
+    );
+}
+
 function Education() {
     return (
-
-        <div className="">
+        <ul className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
             {qualifications.map((qualification, index) => (
-                <React.Fragment key={index}>
-                    <div
-                        className={`w-full rounded-xl flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10 p-3 sm:p-5 bg-[#1C1C1C] ${index === 0 ? "border border-dashed border-green-500" : ""
-                            }`}
-                    >
-                        <div className="flex flex-col sm:flex-row gap-6 w-full">
-                            <div className="h-[60px] w-[60px]">
-                                <img
-                                    src={qualification.image}
-                                    alt={qualification.degree}
-                                    className="h-full w-full object-cover rounded-md"
-                                />
-                            </div>
-                            <div className="flex flex-col gap-1 w-[70%]">
-                                <h4 className="text-white font-medium">{qualification.degree}</h4>
-                                <p className="text-gray-500 text-sm">{qualification.institution}</p>
-                                <p className="text-gray-500 text-sm">{qualification.location}</p>
-                            </div>
-                            {/* {qualification.duration && (
-                                <div className="flex flex-col items-end gap-1">
-                                    <h4 className="text-white font-medium">{qualification.duration}</h4>
-                                </div>
-                            )} */}
-                        </div>
+                <li key={index} className="flex items-center gap-3 rounded-2xl border-2.5 border-nb-ink bg-nb-paper p-2.5 shadow-nb-xs sm:gap-4 sm:p-4">
+                    <LogoTile src={qualification.image} alt={qualification.degree} />
+                    <div className="min-w-0">
+                        <h4 className="text-[15px] font-bold leading-tight text-nb-ink sm:text-base">{qualification.degree}</h4>
+                        <p className="mt-0.5 text-[13px] leading-snug text-nb-ink/75 sm:text-sm">{qualification.institution}</p>
+                        <p className="text-[13px] leading-snug text-nb-ink/75 sm:text-sm">{qualification.location}</p>
                     </div>
-                    {index < qualifications.length - 1 && (
-                        <div className="px-12">
-                            <svg
-                                width="2"
-                                height="27"
-                                viewBox="0 0 2 27"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M1 0L1 27"
-                                    stroke="#0EC86E"
-                                    strokeWidth="2"
-                                    strokeDasharray="4 4"
-                                />
-                            </svg>
-                        </div>
-                    )}
-                </React.Fragment>
+                </li>
             ))}
-        </div>
-    )
-}
-function Career() {
-    return (
-        <div className="flex flex-col w-full md:w-11/12 mx-auto">
-            {experiences.map((experience, index) => {
-                return (
-                    <React.Fragment key={index}>
-                        <div
-                            className={`w-full rounded-xl flex flex-col xs:flex-row sm:items-center gap-6 sm:gap-10 p-3 sm:p-5 bg-[#1C1C1C] ${index === 0 ? "border border-dashed border-green-500" : ""
-                                }`}
-                        >
-                            <div className="h-[50px] w-[60px]">
-                                <img
-                                    src={experience.image}
-                                    alt={experience.role}
-                                    className="h-full w-full object-cover rounded-md"
-                                />
-                            </div>
-                            <div className="flex flex-col sm:flex-row justify-between w-full">
-                                <div className="flex flex-col gap-1 w-full sm:w-[70%]">
-                                    <h4 className="text-white font-medium">{experience.role}</h4>
-                                    <p className="text-gray-500 text-sm">{experience.location}</p>
-                                    <p className="text-gray-500 flex sm:hidden  sm:text-gray-300 text-sm">
-                                        {new Date(experience.startDate).toLocaleDateString("en-US", {
-                                            year: "numeric",
-                                            month: "short",
-                                        })}{" "}
-                                        - {experience.endDate === "Present" ? "Present" :
-                                            new Date(experience.endDate).toLocaleDateString("en-US", {
-                                                year: "numeric",
-                                                month: "short",
-                                            })}
-                                    </p>
-                                </div>
-                                {/* <div className=" flex-col hidden sm:flex items-end gap-1">
-                                    <p className="text-gray-500   sm:text-gray-300 text-sm">
-                                        {new Date(experience.startDate).toLocaleDateString("en-US", {
-                                            year: "numeric",
-                                            month: "short",
-                                        })}{" "}
-                                        - {experience.endDate === "Present" ? "Present" :
-                                            new Date(experience.endDate).toLocaleDateString("en-US", {
-                                                year: "numeric",
-                                                month: "short",
-                                            })}
-                                    </p>
-                                </div> */}
-                            </div>
-                        </div>
-                        {index < experiences.length - 1 && (
-                            <div className="px-12">
-                                <svg
-                                    width="2"
-                                    height="27"
-                                    viewBox="0 0 2 27"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1 0L1 27"
-                                        stroke="#0EC86E"
-                                        strokeWidth="2"
-                                        strokeDasharray="4 4"
-                                    />
-                                </svg>
-                            </div>
-                        )}
-                    </React.Fragment>
-                );
-            })}
-        </div>
-    )
+        </ul>
+    );
 }
 
+const FACTS = [
+    { label: "Based in", value: "Faisalabad, Pakistan", icon: MapPin, bg: "bg-nb-lime" },
+    { label: "Coding for", value: "4+ years", icon: Code2, bg: "bg-nb-peach" },
+    { label: "Currently", value: experiences[0]?.role ?? "", icon: Briefcase, bg: "bg-nb-pink" },
+];
 
 function About() {
-    const [activeIndex, setActiveIndex] = useState(0);
-
-    const TAB_ITEMS = [
-        {
-            title: "Intro",
-            block: <Intro />,
-            icon: <FaUserAlt className="mr-2 flex" />,
-        },
-        {
-            title: "Career",
-            block: <Career />,
-            icon: <FaBriefcase className="mr-2 flex" />,
-        },
-        {
-            title: "Education",
-            block: <Education />,
-            icon: <FaGraduationCap className="mr-2 flex" />,
-        },
-
-    ];
-
     return (
-        <>
-     
-        <section className="py-14 px-2 sm:px-5 lg:px-10 relative xl:mr-0 lg:mr-5 mr-0">
-            <div className="w-full mx-auto">
-                <div className="w-full justify-start items-center xl:gap-12 gap-10 grid xl:grid-cols-7 grid-cols-1">
-                    <div className="w-full xl:sticky top-0 justify-center items-start xl:flex hidden  xl:row-span-3 xl:col-span-3">
-                        <div className="w-full h-full relative">
-                            <img
-                                className="sm:mt-5 w-full h-full rounded-3xl object-cover"
-                                src="/Robot arm-cuate.png"
-                                alt="About Us image"
-                            />
+        <section className="relative border-y-3 border-nb-ink bg-nb-mint px-3 py-12 sm:px-5 sm:py-20 lg:px-10">
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+                <Doodle kind="sparkle" className="right-[4%] top-8 hidden w-12 md:block" color="text-nb-lime" rotate={10} />
+                <Doodle kind="squiggle" className="bottom-8 left-[3%] hidden w-20 lg:block" color="text-nb-primary" delay={1} />
+            </div>
+
+            <div className="relative z-10 mx-auto w-full">
+                <Reveal className="max-w-3xl">
+                    <Sticker tilt={-2}>About</Sticker>
+                    <h2 className="nb-display mt-4 text-3xl sm:text-6xl">About <Hl>Me</Hl></h2>
+                    <p className="mt-3 text-sm font-medium text-nb-ink/80 sm:text-base">
+                        A meaningful insight into my essence – as every small detail shapes the broader story of my life.
+                    </p>
+                </Reveal>
+
+                <div className="mt-8 grid gap-5 pb-2 pr-2 sm:mt-10 sm:gap-6 lg:grid-cols-12">
+                    {/* Intro story */}
+                    <Reveal index={1} className="lg:col-span-7 lg:col-start-6">
+                        <div className="nb-card h-full p-5 sm:p-8">
+                            <Intro />
                         </div>
+                    </Reveal>
+
+                    {/* Quick facts */}
+                    <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
+                        {FACTS.map(({ label, value, icon: Icon, bg }, i) => (
+                            <Reveal key={label} index={i + 2}>
+                                <div className={`nb-card nb-lift flex h-full flex-row items-center gap-3 p-3.5 shadow-nb-sm sm:flex-col sm:items-start sm:p-4 ${bg}`}>
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2.5 border-nb-ink bg-nb-paper">
+                                        <Icon className="h-4 w-4" aria-hidden />
+                                    </span>
+                                    <div>
+                                        <p className="text-xs font-bold uppercase tracking-wider text-nb-ink/70">{label}</p>
+                                        <p className="font-display text-xl font-bold uppercase leading-tight text-nb-ink">{value}</p>
+                                    </div>
+                                </div>
+                            </Reveal>
+                        ))}
                     </div>
 
-                    <div className="w-full flex-col justify-center xl:row-span-4 xl:col-span-4 lg:items-start items-center gap-5 inline-flex">
-                        <div>
-                            <h6 className="text-base font-normal leading-relaxed">About Me</h6>
-                            <p className='text-sm text-gray-400 '>
-                                A meaningful insight into my essence – as every small detail shapes the broader story of my life.
-                            </p>
+                    {/* Education: left column on desktop, below the facts on mobile */}
+                    <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                        <div className="nb-card h-full bg-nb-pink p-4 sm:p-8">
+                            <CardTitle icon={GraduationCap}>Education</CardTitle>
+                            <Education />
                         </div>
-                        <div className="w-full bg-neutral-800 border border-neutral-600 overflow-hidden rounded-xl flex-col justify-center items-start flex">
-                            <div className="mb-4 bg-neutral-900 w-full grid grid-cols-3 sm:grid-cols-3 p-2 gap-x-2 sm:gap-x-3">
-                                {TAB_ITEMS.map((item, index) => (
-                                    <button
-                                        key={index}
-                                        onClick={() => setActiveIndex(index)}
-                                        className={`transition-all duration-300 text-sm sm:text-base w-full py-3 rounded-lg flex items-center justify-center ${activeIndex === index
-                                            ? "bg-emerald-700 text-white"
-                                            : "bg-neutral-800 text-gray-300 hover:bg-neutral-600"
-                                            }`}
-                                    >
-                                        {item.icon}
-                                        {item.title}
-                                    </button>
-                                ))}
-
-                                {/* <Link href={"/resume"} className='hidden sm:flex'>
-                                    <button
-                                        className={`transition-all duration-300 text-sm sm:text-base w-full py-3 rounded-lg flex items-center justify-center 
-                                            bg-neutral-800 text-gray-300 hover:bg-neutral-600
-                                            `}
-                                    >
-                                        <FaFileAlt className="mr-2 hidden sm:flex" />
-                                        Resume
-                                    </button>
-                                </Link> */}
-                            </div>
-
-                            <div className="w-full p-2 sm:p-3">
-                                <TransitionPanel
-                                    activeIndex={activeIndex}
-                                    transition={{ duration: 0.2, ease: 'easeInOut' }}
-                                    variants={{
-                                        enter: { opacity: 0, y: -50, filter: 'blur(4px)' },
-                                        center: { opacity: 1, y: 0, filter: 'blur(0px)' },
-                                        exit: { opacity: 0, y: 50, filter: 'blur(4px)' },
-                                    }}
-                                >
-                                    {TAB_ITEMS.map((item, index) => (
-                                        <div key={index} className="py-2 ">
-                                            {item.block && item.block}
-                                        </div>
-                                    ))}
-                                </TransitionPanel>
-                            </div>
-                        </div>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>
-        </>
     );
 }
 

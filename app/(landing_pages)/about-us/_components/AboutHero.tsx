@@ -3,7 +3,7 @@
 import React, { useRef } from 'react'
 import { TextLoop } from '@/app/_components/shared/loopText';
 import Link from 'next/link';
-import { CircleArrowOutUpRight, FileUser } from 'lucide-react';
+import { CircleArrowOutUpRight, FileUser } from '@/app/_components/ui/icons';
     import IconCloud from '@/app/_components/ui/icon-cloud';
 
 import { motion, AnimatePresence, useInView } from "framer-motion";
@@ -27,7 +27,7 @@ function GradualSpacing({
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               exit="hidden"
               transition={{ duration: 0.3, delay: i * 0.05 }}
-              className="text-white font-jakarta font-semibold leading-[120%] md:text-[56px] text-[24px]"
+              className="text-nb-ink  font-semibold leading-[120%] md:text-[56px] text-[24px]"
             >
               {char === " " ? <span>&nbsp;</span> : char}
             </motion.span>
@@ -55,7 +55,7 @@ function GradualSpacing({
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               exit="hidden"
               transition={{ duration: 0.2, delay: i * 0.03 }}
-              className="text-sm md:text-base font-inter primary-color"
+              className="text-sm md:text-base  text-nb-primary-deep"
             >
               {char === " " ? <span>&nbsp;</span> : char}
             </motion.span>
@@ -67,20 +67,20 @@ function GradualSpacing({
 function AboutHero() {
  
     return (
-        <div className="flex flex-wrap w-full px-4 sm:px-5 lg:px-10 items-start mb-20">
+        <div className="flex flex-wrap w-full px-4 sm:px-5 lg:px-10 items-start mb-12 sm:mb-20">
                  <div className="min-h-screen w-full z-0 left-0 absolute top-0 bg-cover bg-center bg-no-repeat"></div>
       <div
-        className=" z-10 py-10 w-full flex flex-col items-center justify-center"
+        className="z-10 py-10 w-full flex flex-col items-center justify-center"
         style={{ backgroundImage: "url('/11.PNG')", backgroundSize: "cover" }}
       >
 
-        <div className="flex flex-col items-center justify-center pt-32 w-full max-w-4xl mx-auto gap-6 p-4">
-          <div className="flex items-center bg-neutral-800 rounded-full px-4 py-2 available-shadow  shadow-blue-200 cursor-pointer">
+        <div className="flex flex-col items-center justify-center pt-20 sm:pt-32 w-full max-w-4xl mx-auto gap-6 p-4">
+          <div className="flex items-center bg-nb-lavender rounded-full px-4 py-2    cursor-pointer">
           <span className="relative flex h-4 w-4 me-2 ">
                             <span className="btn-ping"></span>
                             <span className="btn-ping_dot"></span>
                             </span>
-            <p className="ml-2 text-sm font-medium text-white font-inter">
+            <p className="ml-2 text-sm font-medium text-nb-ink ">
               Available for work
             </p>
           </div>
@@ -90,12 +90,12 @@ function AboutHero() {
               {/* Left side service badges */}
               <div className="absolute left-0 top-0 w-1/2 z-10">
                 <div
-                  className="flex flex-col items-center bg-neutral-900 rounded-full py-1.5 px-1.5 shadow-lg rotate-3 absolute
+                  className="flex flex-col items-center bg-nb-paper border-2.5 border-nb-ink rounded-full py-1.5 px-1.5 shadow-nb-xs rotate-3 absolute
                     md:left-[-192px] md:top-[-52px]
                     left-[-40px] top-[-10px]"
                 >
-                                    <div className="flex items-center bg-neutral-800 rounded-full py-1 px-1.5 pr-3 shadow-sm gap-2">
-                    <div className="flex items-center justify-center bg-orange-500/80 backdrop-blur-md border border-orange-500/60 rounded-full w-6 h-6 md:w-8 md:h-8">
+                                    <div className="flex items-center bg-nb-lavender rounded-full py-1 px-1.5 pr-3 shadow-nb-xs gap-2">
+                    <div className="flex items-center justify-center bg-nb-peach  border-2.5 border-nb-ink rounded-full w-6 h-6 md:w-8 md:h-8">
                    
                       <svg width="14" height="20" viewBox="0 0 14 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0.812762 6.55653C0.976468 3.57014 1.05832 2.07694 2.03693 1.20005C3.01554 0.323149 4.50874 0.405002 7.49513 0.568707C10.4815 0.732413 11.9747 0.814266 12.8516 1.79288C13.7285 2.77149 13.6467 4.26468 13.4829 7.25107L13.1853 12.6812C13.0216 15.6675 12.9397 17.1607 11.9611 18.0376C10.9825 18.9145 9.48931 18.8327 6.50292 18.669C3.51653 18.5053 2.02333 18.4234 1.14644 17.4448C0.269542 16.4662 0.351395 14.973 0.515101 11.9866L0.812762 6.55653Z" fill="#FDF3C7" fill-opacity="0.15" stroke="#FDF3C7" stroke-width="1.35956" stroke-linecap="round"/>
@@ -104,21 +104,21 @@ function AboutHero() {
 </svg>
 
                     </div>
-                    <p className="text-xs md:text-sm font-medium text-center font-inter whitespace-nowrap">
+                    <p className="text-xs md:text-sm font-medium text-center  whitespace-nowrap">
                       Mobile App Development
                     </p>
                   </div>
                 </div>
                 <div
-                  className="flex flex-col items-center bg-neutral-900 rounded-full p-2 shadow-lg rotate-2 absolute
+                  className="flex flex-col items-center bg-nb-paper border-2.5 border-nb-ink rounded-full p-2 shadow-nb-xs rotate-2 absolute
                     md:left-[-171px] md:top-[12px]
                     left-[-35px] top-[45px]"
                 >
 
-                                    <div className="flex items-center bg-neutral-800 rounded-full py-1 px-1.5 pr-3 shadow-sm gap-2">
-                    <div className="flex items-center justify-center bg-[#474747] backdrop-blur-md border border-gray-700/60 rounded-full w-6 h-6 md:w-8 md:h-8">
+                                    <div className="flex items-center bg-nb-lavender rounded-full py-1 px-1.5 pr-3 shadow-nb-xs gap-2">
+                    <div className="flex items-center justify-center bg-nb-ink  border-2.5 border-nb-ink rounded-full w-6 h-6 md:w-8 md:h-8">
                       {/* <PenTool
-                        className="w-3 h-3 md:w-4 md:h-4 text-white"
+                        className="w-3 h-3 md:w-4 md:h-4 text-nb-ink"
                         style={{ transform: "rotate(-2deg)" }}
                       /> */}
                       <svg width="14" height="20" viewBox="0 0 14 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -128,18 +128,18 @@ function AboutHero() {
 </svg>
 
                     </div>
-                    <p className="text-xs md:text-sm font-medium text-center font-inter whitespace-nowrap">
+                    <p className="text-xs md:text-sm font-medium text-center  whitespace-nowrap">
                       UI/UX Design
                     </p>
                   </div>
                 </div>
                 <div
-                  className="flex flex-col items-center bg-neutral-900 rounded-full p-2 shadow-lg -rotate-5 absolute
+                  className="flex flex-col items-center bg-nb-paper border-2.5 border-nb-ink rounded-full p-2 shadow-nb-xs -rotate-5 absolute
                     md:left-[-165px] md:top-[84px]
                     left-[-30px] top-[100px]"
                 >
-                                    <div className="flex items-center bg-neutral-800 rounded-full py-1 px-1.5 pr-3 shadow-sm gap-2">
-                    <div className="flex items-center justify-center bg-yellow-400/80 backdrop-blur-md border border-yellow-400/60 rounded-full w-6 h-6 md:w-8 md:h-8">
+                                    <div className="flex items-center bg-nb-lavender rounded-full py-1 px-1.5 pr-3 shadow-nb-xs gap-2">
+                    <div className="flex items-center justify-center bg-nb-lime  border-2.5 border-nb-ink rounded-full w-6 h-6 md:w-8 md:h-8">
                     <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.47232 7.36745C1.24011 4.3856 1.12401 2.89467 1.97821 1.8962C2.83242 0.897718 4.32334 0.781615 7.30519 0.549408C10.287 0.317202 11.778 0.201099 12.7764 1.0553C13.7749 1.90951 13.891 3.40043 14.1232 6.38228L14.5454 11.8041C14.7776 14.7859 14.8938 16.2769 14.0395 17.2753C13.1853 18.2738 11.6944 18.3899 8.71257 18.6221C5.73072 18.8543 4.2398 18.9704 3.24132 18.1162C2.24284 17.262 2.12674 15.7711 1.89453 12.7893L1.47232 7.36745Z" fill="#DE88FF" fill-opacity="0.15" stroke="#5D0E7B" stroke-width="1.35956" stroke-linecap="round"/>
 <path d="M7.5979 15.9817L9.40517 15.841" stroke="#5D0E7B" stroke-width="1.35956" stroke-linecap="round" stroke-linejoin="round"/>
@@ -147,7 +147,7 @@ function AboutHero() {
 </svg>
 
                     </div>
-                    <p className="text-xs md:text-sm font-medium text-center font-inter whitespace-nowrap">
+                    <p className="text-xs md:text-sm font-medium text-center  whitespace-nowrap">
                       CMS Development
                     </p>
                   </div>
@@ -171,12 +171,12 @@ function AboutHero() {
               {/* Right side service badges */}
               <div className="absolute right-0 top-0 w-1/2 z-10">
                 <div
-                  className="flex flex-col items-center bg-neutral-900 rounded-full py-1.5 px-1.5 shadow-lg -rotate-5 absolute
+                  className="flex flex-col items-center bg-nb-paper border-2.5 border-nb-ink rounded-full py-1.5 px-1.5 shadow-nb-xs -rotate-5 absolute
                     md:right-[-187px] md:top-[-34px]
                     right-[-40px] top-[-10px]"
                 >
-                                                <div className="flex items-center bg-neutral-800 rounded-full py-1 px-1.5 pr-3 shadow-sm gap-2">
-                    <div className="flex items-center justify-center bg-[#88fc7c] backdrop-blur-md border border-green-400/60 rounded-full w-6 h-6 md:w-8 md:h-8">
+                                                <div className="flex items-center bg-nb-lavender rounded-full py-1 px-1.5 pr-3 shadow-nb-xs gap-2">
+                    <div className="flex items-center justify-center bg-nb-lime  border-2.5 border-nb-ink rounded-full w-6 h-6 md:w-8 md:h-8">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M17.0452 7.52452C16.7311 4.06638 16.5741 2.33731 15.4191 1.35905C14.2641 0.380785 12.5623 0.535365 9.15864 0.844524L7.35358 1.00848C3.94991 1.31764 2.24807 1.47222 1.28827 2.64257C0.328462 3.81292 0.485515 5.54199 0.799622 9.00013C1.11373 12.4583 1.27078 14.1873 2.42575 15.1656C2.88869 15.5577 3.4395 15.7678 4.15256 15.8589" stroke="#3025F5" stroke-width="1.35937" stroke-linecap="round"/>
 <path d="M19.4547 14.0141C19.301 12.3219 19.2242 11.4759 18.7394 10.9219C18.5828 10.743 18.399 10.5898 18.1948 10.468C17.5626 10.091 16.7165 10.1679 15.0244 10.3215L10.5117 10.7314C8.81959 10.8851 7.97353 10.962 7.41955 11.4468C7.24064 11.6034 7.08749 11.7871 6.96572 11.9913C6.58867 12.6235 6.66552 13.4696 6.81922 15.1617C6.97292 16.8539 7.04977 17.6999 7.53456 18.2539C7.69113 18.4328 7.87488 18.586 8.07908 18.7077C8.71133 19.0848 9.5574 19.0079 11.2495 18.8542L15.7622 18.4444C17.4543 18.2907 18.3004 18.2138 18.8544 17.729C19.0333 17.5724 19.1864 17.3887 19.3082 17.1845C19.6853 16.5522 19.6084 15.7062 19.4547 14.0141Z" fill="white" fill-opacity="0.2" stroke="#3025F5" stroke-width="1.35937"/>
@@ -186,18 +186,18 @@ function AboutHero() {
 </svg>
 
                     </div>
-                    <p className="text-xs md:text-sm font-medium text-center font-inter whitespace-nowrap">
+                    <p className="text-xs md:text-sm font-medium text-center  whitespace-nowrap">
                       Website Development
                     </p>
                   </div>
                 </div>
                 <div
-                  className="flex flex-col items-center bg-neutral-900 rounded-full p-2 shadow-lg -rotate-5 absolute
+                  className="flex flex-col items-center bg-nb-paper border-2.5 border-nb-ink rounded-full p-2 shadow-nb-xs -rotate-5 absolute
                     md:right-[-199px] md:top-[24px]
                     right-[-35px] top-[45px]"
                 >
-                                    <div className="flex items-center bg-neutral-800 rounded-full py-1 px-1.5 pr-3 shadow-sm gap-2">
-                    <div className="flex items-center justify-center bg-pink-500/80 backdrop-blur-md border border-pink-500/60 rounded-full w-6 h-6 md:w-8 md:h-8">
+                                    <div className="flex items-center bg-nb-lavender rounded-full py-1 px-1.5 pr-3 shadow-nb-xs gap-2">
+                    <div className="flex items-center justify-center bg-nb-pink  border-2.5 border-nb-ink rounded-full w-6 h-6 md:w-8 md:h-8">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path opacity="0.4" d="M7.64531 6.72767C4.87611 6.9792 2.81474 9.2035 3.04112 11.6958L8.0552 11.2403L7.64531 6.72767Z" fill="white" fill-opacity="0.1" stroke="#D4FDFB" stroke-width="1.35938"/>
 <path d="M1.89695 14.4308C3.19923 16.5178 5.78565 17.8165 8.62865 17.5583L8.05481 11.2406L3.7427 11.6322C2.43848 11.7507 1.78636 11.8099 1.44838 12.4901C1.11039 13.1703 1.37258 13.5905 1.89695 14.4308Z" fill="#D9D9D9" fill-opacity="0.2" stroke="#D4FDFB" stroke-width="1.35938"/>
@@ -206,25 +206,25 @@ function AboutHero() {
 </svg>
 
                     </div>
-                    <p className="text-xs md:text-sm font-medium text-center font-inter whitespace-nowrap">
+                    <p className="text-xs md:text-sm font-medium text-center  whitespace-nowrap">
                       SaaS Applications
                     </p>
                   </div>
                 </div>
                 <div
-                  className="flex flex-col items-center bg-neutral-900 rounded-full p-2 shadow-lg rotate-5 absolute
+                  className="flex flex-col items-center bg-nb-paper border-2.5 border-nb-ink rounded-full p-2 shadow-nb-xs rotate-5 absolute
                     md:right-[-170px] md:top-[100px]
                     right-[-30px] top-[100px]"
                 >
-                                            <div className="flex items-center bg-neutral-800 rounded-full py-1 px-1.5 pr-3 shadow-sm gap-2">
-                    <div className="flex items-center justify-center bg-yellow-500/80 backdrop-blur-md border border-yellow-500/60 rounded-full w-6 h-6 md:w-8 md:h-8">
+                                            <div className="flex items-center bg-nb-lavender rounded-full py-1 px-1.5 pr-3 shadow-nb-xs gap-2">
+                    <div className="flex items-center justify-center bg-nb-lime  border-2.5 border-nb-ink rounded-full w-6 h-6 md:w-8 md:h-8">
                     <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="9.90214" cy="10.3394" r="9.0625" transform="rotate(4.12 9.90214 10.3394)" fill="white" fill-opacity="0.1" stroke="#5D0E7B" stroke-width="1.35938" stroke-linejoin="round"/>
 <path d="M15.3256 10.7302L15.7704 11.2441L16.2843 10.7993L15.8395 10.2854L15.3256 10.7302ZM4.4787 9.94888L4.03386 9.43498L3.51996 9.87982L3.9648 10.3937L4.4787 9.94888ZM13.2286 8.30766L12.7147 8.7525L14.8117 11.175L15.3256 10.7302L15.8395 10.2854L13.7425 7.86282L13.2286 8.30766ZM15.3256 10.7302L14.8808 10.2163L12.4582 12.3133L12.903 12.8272L13.3479 13.3411L15.7704 11.2441L15.3256 10.7302ZM6.90124 7.85189L6.4564 7.33799L4.03386 9.43498L4.4787 9.94888L4.92354 10.4628L7.34608 8.36579L6.90124 7.85189ZM4.4787 9.94888L3.9648 10.3937L6.06179 12.8163L6.57569 12.3714L7.08959 11.9266L4.99259 9.50404L4.4787 9.94888ZM11.9704 6.85413L11.3859 6.50728L7.24937 13.4781L7.83389 13.825L8.41841 14.1718L12.5549 7.20099L11.9704 6.85413Z" fill="#5D0E7B"/>
 </svg>
 
                     </div>
-                    <p className="text-xs md:text-sm font-medium text-center font-inter whitespace-nowrap">
+                    <p className="text-xs md:text-sm font-medium text-center  whitespace-nowrap">
                       Custom Solutions
                     </p>
                   </div>
@@ -238,7 +238,7 @@ function AboutHero() {
           </div>
 
             <Link href={`/work`}>
-                        <button className='bg-emerald-700 hover:bg-emerald-800 mt-7 items-center flex text-white p-2 rounded-full px-5 group'>
+                        <button className='nb-btn nb-btn-primary mt-7 px-5 group'>
                             <CircleArrowOutUpRight className='h-5 w-5 me-2 group-hover:animate-shake' />
                            My Previous Work</button>
                     </Link>

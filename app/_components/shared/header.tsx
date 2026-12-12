@@ -13,8 +13,9 @@ import {
     NotebookPen,
     UserRound,
     X,
-} from "lucide-react";
+} from "@/app/_components/ui/icons";
 
+import { BrandMark } from "../neo/BrandMark";
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "../ui/drawer";
 
 const links = [
@@ -52,27 +53,19 @@ const ResponsiveNavbar = () => {
 
     return (
         <header
-            className={`fixed inset-x-0 top-0 z-[10000] w-full transition-[transform,background-color,box-shadow] duration-300 ${
+            className={`fixed inset-x-0 top-0 z-[10000] w-full border-b-3 border-nb-ink bg-nb-bg font-body text-nb-ink transition-[transform,box-shadow] duration-300 ${
                 hidden ? "-translate-y-full" : "translate-y-0"
-            } ${
-                scrolled
-                    ? "bg-neutral-950/80 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-                    : "bg-transparent"
-            }`}
+            } ${scrolled ? "shadow-[0_4px_0_var(--nb-ink)]" : ""}`}
         >
             <nav
                 aria-label="Main"
                 className={`flex w-full items-center justify-between gap-6 px-5 transition-[padding] duration-300 sm:px-10 ${
-                    scrolled ? "py-3" : "py-5"
+                    scrolled ? "py-2.5" : "py-4"
                 }`}
             >
                 {/* Brand */}
                 <Link href="/" aria-label="Home" className="flex shrink-0 items-center">
-                    <img
-                        src="/images/logo.png"
-                        alt="Saif Ur Rehman"
-                        className="h-[38px] w-auto object-contain sm:h-12 transition-opacity duration-200 hover:opacity-80"
-                    />
+                    <BrandMark className="h-14 w-14 sm:h-[62px] sm:w-[62px]" />
                 </Link>
 
                 <div className="flex items-center gap-8 lg:gap-12">
@@ -85,8 +78,10 @@ const ResponsiveNavbar = () => {
                                     <Link
                                         href={link}
                                         aria-current={active ? "page" : undefined}
-                                        className={`text-[17px] font-medium transition-colors duration-200 ${
-                                            active ? "text-white" : "text-neutral-300 hover:text-white"
+                                        className={`relative font-display text-lg font-semibold uppercase tracking-wide transition-colors duration-200 after:absolute after:-bottom-1.5 after:left-0 after:h-[4px] after:rounded-full after:bg-nb-primary after:transition-[width] after:duration-200 ${
+                                            active
+                                                ? "text-nb-primary-deep after:w-full"
+                                                : "text-nb-ink after:w-0 hover:text-nb-primary-deep hover:after:w-full"
                                         }`}
                                     >
                                         {title}
@@ -100,10 +95,10 @@ const ResponsiveNavbar = () => {
                 <div className="flex items-center gap-2">
                     <Link
                         href="/contact-us"
-                        className="group hidden items-center gap-3 rounded-full bg-white py-[5px] pl-5 pr-[5px] text-[17px] font-medium text-neutral-950 transition-colors duration-200 hover:bg-neutral-200 sm:flex"
+                        className="nb-btn nb-btn-primary group hidden gap-3 py-[5px] pl-5 pr-[5px] sm:inline-flex"
                     >
                         Let&apos;s talk
-                        <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-neutral-950 text-white transition-transform duration-300 group-hover:rotate-45">
+                        <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full border-2.5 border-nb-ink bg-nb-paper text-nb-ink transition-transform duration-300 group-hover:rotate-45">
                             <ArrowUpRight className="h-[19px] w-[19px]" />
                         </span>
                     </Link>
@@ -112,12 +107,12 @@ const ResponsiveNavbar = () => {
                     <Drawer direction="left">
                         <DrawerTrigger
                             aria-label="Open menu"
-                            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white transition-colors hover:bg-white/10 md:hidden"
+                            className="nb-icon-btn md:hidden"
                         >
                             <Menu className="h-5 w-5" />
                         </DrawerTrigger>
 
-                        <DrawerContent className="h-full min-w-[300px] max-w-[85vw] border-r border-white/10 bg-neutral-950">
+                        <DrawerContent className="nb-theme h-full min-w-[300px] max-w-[85vw] rounded-none border-0 border-r-3 border-nb-ink bg-nb-bg">
                             <div className="flex h-full flex-col p-5">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
@@ -126,20 +121,20 @@ const ResponsiveNavbar = () => {
                                             alt="Saif Ur Rehman"
                                             height={44}
                                             width={44}
-                                            className="h-11 w-11 rounded-full object-cover ring-2 ring-primaryColor/40"
+                                            className="h-11 w-11 rounded-full border-3 border-nb-ink object-cover"
                                         />
                                         <div className="leading-tight">
-                                            <DrawerTitle className="text-sm font-semibold text-white">
+                                            <DrawerTitle className="font-display text-base font-bold uppercase tracking-wide text-nb-ink">
                                                 Saif Ur Rehman
                                             </DrawerTitle>
-                                            <p className="text-xs text-neutral-400">
+                                            <p className="text-xs font-medium text-nb-green">
                                                 Available for work
                                             </p>
                                         </div>
                                     </div>
                                     <DrawerClose
                                         aria-label="Close menu"
-                                        className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+                                        className="nb-icon-btn h-9 w-9"
                                     >
                                         <X className="h-5 w-5" />
                                     </DrawerClose>
@@ -154,14 +149,14 @@ const ResponsiveNavbar = () => {
                                                     <Link
                                                         href={link}
                                                         aria-current={active ? "page" : undefined}
-                                                        className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
+                                                        className={`flex items-center gap-3 rounded-2xl border-3 px-4 py-3 font-display text-lg font-semibold uppercase tracking-wide transition-[transform,box-shadow,background-color] ${
                                                             active
-                                                                ? "bg-white/[0.07] text-white"
-                                                                : "text-neutral-400 hover:bg-white/[0.04] hover:text-white"
+                                                                ? "border-nb-ink bg-nb-primary text-white shadow-nb-sm"
+                                                                : "border-transparent text-nb-ink hover:border-nb-ink hover:bg-nb-lavender"
                                                         }`}
                                                     >
                                                         <Icon
-                                                            className={`h-5 w-5 ${active ? "text-primaryColor" : ""}`}
+                                                            className="h-5 w-5"
                                                         />
                                                         {title}
                                                     </Link>
@@ -174,7 +169,7 @@ const ResponsiveNavbar = () => {
                                 <DrawerClose asChild>
                                     <Link
                                         href="/contact-us"
-                                        className="mt-auto flex items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-base font-medium text-neutral-950 transition hover:bg-neutral-200"
+                                        className="nb-btn nb-btn-ink mt-auto w-full py-3"
                                     >
                                         Let&apos;s talk
                                         <ArrowUpRight className="h-5 w-5" />

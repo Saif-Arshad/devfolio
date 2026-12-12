@@ -14,7 +14,7 @@ export default function AboutPage() {
             <Companies />
             <Experience />
             <Education />
-            <div className="mt-28 flex w-full flex-col items-center">
+            <div className="mt-16 sm:mt-28 flex w-full flex-col items-center">
                 <Skills />
             </div>
             <Tools />

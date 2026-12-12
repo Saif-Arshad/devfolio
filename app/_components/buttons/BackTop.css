@@ -3,13 +3,13 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: rgb(20, 20, 20);
-  border: none;
+  background-color: var(--nb-primary);
+  border: var(--nb-border) solid var(--nb-ink);
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0px 0px 0px 4px  #3ccf9290;
+  box-shadow: var(--nb-shadow-sm);
   cursor: pointer;
   transition-duration: 0.3s;
   overflow: hidden;
@@ -29,7 +29,8 @@
   width: 140px;
   border-radius: 50px;
   transition-duration: 0.3s;
-  background-color: #3ccf91;
+  background-color: var(--nb-lime);
+  box-shadow: var(--nb-shadow-lg);
   align-items: center;
 }
 
@@ -43,7 +44,7 @@
   position: absolute;
   bottom: -20px;
   content: "Back to Top";
-  color: black;
+  color: var(--nb-ink);
   /* transition-duration: .3s; */
   font-size: 0px;
 }

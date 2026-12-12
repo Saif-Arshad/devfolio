@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Search } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight, Search } from "@/app/_components/ui/icons";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { Input } from "@/app/_components/ui/input";
+import { Doodle } from "@/app/_components/neo/Doodles";
+import { Reveal } from "@/app/_components/neo/Reveal";
+import { Hl, Sticker } from "@/app/_components/neo/SectionHeading";
+import { ArticleCard, ArticleCardSkeleton, ARTICLE_CARD_BGS } from "@/app/_components/neo/ArticleCard";
+
 
 function ArticlesMain() {
     const [randomBlog, setRandomBlog] = useState<any>(null);
@@ -101,10 +105,10 @@ function ArticlesMain() {
                 {loading && allArticles.length === 0 ? (
                     <div
                         role="status"
-                        className="flex w-full h-[350px] sm:h-[500px] items-center justify-center bg-gray-300 rounded-lg animate-pulse dark:bg-[#151515]"
+                        className="nb-card flex h-[350px] w-full animate-pulse items-center justify-center bg-nb-lavender sm:h-[500px]"
                     >
                         <svg
-                            className="w-10 h-10 text-gray-200 dark:text-gray-600"
+                            className="h-10 w-10 text-nb-ink/40"
                             aria-hidden="true"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="currentColor"
@@ -117,7 +121,9 @@ function ArticlesMain() {
                     </div>
                 ) : randomBlog ? (
                     <div className="relative">
-                        <div className="relative bg-white rounded-lg overflow-hidden">
+                        <Doodle kind="sparkle" className="-top-4 right-4 z-20 w-12 sm:w-16" color="text-nb-lime" rotate={-12} />
+                        <Doodle kind="star" className="-bottom-6 right-[10%] z-20 hidden w-12 lg:block" color="text-nb-primary" rotate={10} delay={1.4} />
+                        <div className="nb-card relative overflow-hidden bg-nb-paper">
                                 <img
                                     src={downloadURL}
                                 height={1000}
@@ -126,44 +132,60 @@ function ArticlesMain() {
                                 className="w-full h-[350px] sm:h-[500px] object-cover"
                             />
                         </div>
-                        <div className="lg:w-[500px] z-10 bg-white absolute lg:-bottom-10 lg:left-10 -bottom-10 lg:p-8 p-4 lg:px-6 rounded-lg shadow-2xl dark:bg-[#151515] dark:text-white mx-3 sm:mx-8">
-                            <Link href={`/articles/${randomBlog.slug}`}>
-                                <h2 className="mt-2 capitalize text-lg md:text-xl text-white">
-                                    {randomBlog.title}
-                                </h2>
-                                <div className="mt-4 flex items-center justify-end">
+                        <Link
+                            href={`/articles/${randomBlog.slug}`}
+                            className="nb-card nb-lift group absolute -bottom-10 z-10 mx-3 block bg-nb-peach p-4 text-nb-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-nb-primary focus-visible:ring-offset-4 focus-visible:ring-offset-nb-bg sm:mx-8 lg:left-10 lg:w-[520px] lg:p-7"
+                        >
+                            {randomBlog.tags?.[0] && (
+                                <span className="nb-badge absolute -top-4 left-4 -rotate-3 capitalize shadow-nb-sm">
+                                    {randomBlog.tags[0]}
+                                </span>
+                            )}
+                            <h2 className="mt-2 line-clamp-3 font-display text-xl font-bold uppercase leading-[1.05] text-nb-ink md:text-3xl">
+                                {randomBlog.title}
+                            </h2>
+                            <span aria-hidden className="mt-2 block h-1.5 w-14 rounded-full border-2 border-nb-ink bg-nb-primary transition-[width] duration-300 group-hover:w-full motion-reduce:transition-none" />
+                            <div className="mt-4 flex items-center justify-between gap-3">
+                                <div className="flex min-w-0 items-center">
                                     <img
                                         src="/images/icon.jpg"
                                         alt="Author Avatar"
                                         height={100}
                                         width={100}
-                                        className="w-10 h-10 rounded-full object-cover"
+                                        className="h-10 w-10 shrink-0 rounded-full border-3 border-nb-ink object-cover"
                                     />
-                                    <div className="ml-2">
-                                        <p className="text-gray-900 dark:text-white">
+                                    <div className="ml-2 min-w-0">
+                                        <p className="truncate font-bold text-nb-ink">
                                             Saif Ur Rehman
                                         </p>
-                                        <p className="text-xs text-gray-500">
+                                        <p className="truncate text-xs font-medium text-nb-ink/80">
                                             {randomBlog.created_at && formatDate(randomBlog.created_at)}
                                         </p>
                                     </div>
                                 </div>
-                            </Link>
-                        </div>
+                                <span aria-hidden className="nb-icon-btn transition-transform duration-300 group-hover:rotate-45 group-hover:bg-nb-primary group-hover:text-white motion-reduce:transition-none">
+                                    <ArrowUpRight className="h-5 w-5" />
+                                </span>
+                            </div>
+                        </Link>
                     </div>
                 ) : null}
-                <div className="flex gap-10 sm:items-center justify-between w-full my-20 mt-28 flex-col-reverse sm:flex-row">
-                    <h2 className="text-2xl font-semibold flex items-center">
-                        Latest Articles
+                <div className="flex gap-10 sm:items-center justify-between w-full my-12 sm:my-20 mt-16 sm:mt-28 flex-col-reverse sm:flex-row">
+                    <Reveal>
+                    <Sticker tilt={2}>Articles</Sticker>
+                    <h2 className="nb-display mt-4 flex items-center text-[2.1rem] sm:text-6xl">
+                        Latest <Hl tone="purple">&nbsp;Articles</Hl>
                         {/* <span className="bg-neutral-800 text-lg p-1 rounded-full font-light px-3.5 mx-2 flex items-center justify-center">
                             {allArticles?.length || 0}
                         </span> */}
                     </h2>
+                    </Reveal>
                     <div className="flex items-center relative">
-                        <Search className="absolute left-2 text-gray-300" />
+                        <Search aria-hidden="true" className="pointer-events-none absolute left-4 z-10 h-5 w-5 text-nb-ink" />
                         <Input
                             type="text"
-                            className="w-full sm:w-[200px] lg:w-[270px] pl-10"
+                            className="nb-input h-12 w-full rounded-full bg-nb-paper pl-12 text-base text-nb-ink placeholder:text-nb-ink/60 focus:border-solid focus:shadow-[4px_4px_0_var(--nb-ink),0_0_0_4px_var(--nb-primary)] sm:w-[240px] md:text-base lg:w-[300px]"
+                            aria-label="Search articles"
                             placeholder="Search articles..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
@@ -171,67 +193,29 @@ function ArticlesMain() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5 w-full ">
-                    {allArticles.map((article: any) => {
-                        const downloadURL = article?.banner_image;
-
-                return(
-                        <Link href={`/articles/${article.slug}`} key={article.id}>
-                            <div className="p-4 flex flex-col justify-between cursor-pointer group h-full border rounded-2xl mb-3 bg-neutral-800 w-full">
-                            <div >
-                                <div className="relative h-[200px] rounded-xl overflow-hidden">
-                                    <Image
-                                        alt={article.title}
-                                        src={downloadURL}
-                                        fill
-                                        className="group-hover:scale-110 transition-transform duration-700 object-cover"
-                                    />
-                                </div>
-                                <div className="flex items-center justify-between mt-3">
-                                    <div className="flex items-center gap-2">
-                                        {article.tags.map((tag: string) => (
-                                            <span
-                                                key={tag}
-                                                className="bg-neutral-600 capitalize text-white px-2 py-1 rounded-full text-xs"
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div className="mt-3">
-                                    <h3 className="text-lg font-semibold capitalize">
-                                        {article.title}
-                                    </h3>
-                                    <p className="text-sm text-gray-400 mt-2 capitalize">
-                                        {article.description}
-                                    </p>
-                                </div>
-                                </div>
-                                <div className="mt-6 flex items-center">
-                                    <Image
-                                        src="/images/icon.jpg"
-                                        alt="Author Avatar"
-                                        height={100}
-                                        width={100}
-                                        className="w-8 h-8 rounded-full object-cover"
-                                    />
-                                    <div className="ml-1">
-                                        <p className="text-[13px] font-medium text-gray-900 dark:text-white">
-                                            Saif Ur Rehman
-                                        </p>
-                                        <p className="text-[10px] text-gray-400">
-                                            {article.created_at && formatDate(article.created_at)}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
-                    )})}
+                <div className="grid w-full grid-cols-1 gap-8 pb-2 pr-2 md:grid-cols-2 2xl:grid-cols-3">
+                    {allArticles.map((article: any, i: number) => (
+                        <Reveal key={article.id} index={i % 6} className="h-full">
+                            <ArticleCard
+                                href={`/articles/${article.slug}`}
+                                title={article.title}
+                                image={article?.banner_image}
+                                tags={article.tags}
+                                date={article.created_at}
+                                excerpt={article.description}
+                                bg={ARTICLE_CARD_BGS[i % ARTICLE_CARD_BGS.length]}
+                                size="lg"
+                            />
+                        </Reveal>
+                    ))}
+                    {loading && allArticles.length === 0 &&
+                        [0, 1, 2, 3].map((i) => (
+                            <ArticleCardSkeleton key={i} bg={ARTICLE_CARD_BGS[i % ARTICLE_CARD_BGS.length]} />
+                        ))}
                 </div>
 
                 {loading && allArticles.length > 0 && (
-                    <div className="text-center mt-6 text-gray-400">Loading more...</div>
+                    <div className="mt-8 text-center"><span className="nb-chip">Loading more...</span></div>
                 )}
             </div>
         </div>

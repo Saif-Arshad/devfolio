@@ -4,7 +4,8 @@ import Link from 'next/link'
 import React from 'react'
 import { logoutUser } from '../../_lib/auth';
 import { useRouter } from 'next/navigation';
-import { LogOut } from 'lucide-react';
+import { LogOut } from '@/app/_components/ui/icons';
+import { BrandMark } from '../neo/BrandMark';
 
 function DashboardHeader() {
    
@@ -14,21 +15,15 @@ function DashboardHeader() {
         router.push("/")
     }
     return (
-        <nav className="w-full shadow-lg z-20 flex items-center justify-between px-4">
-            <Link href={"/dashboard"}>
-                <div className="flex items-center pl-4 mt-3 group -rotate-90">
-                    <svg className="group-hover:stroke-[#3ccf91]" width="35" height="35" viewBox="0 0 43 35" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M41 35V0" stroke="white" strokeWidth="4" className="group-hover:stroke-[#3ccf91]" />
-                        <path d="M2.44827 35V-9.53674e-07" stroke="white" strokeWidth="4" className="group-hover:stroke-[#3ccf91]" />
-                        <path d="M41 13.5625L22.1724 28L2 13.5625" stroke="white" strokeWidth="4" className="group-hover:stroke-[#3ccf91]" />
-                    </svg>
-                </div>
+        <nav className="sticky top-0 z-20 flex w-full items-center justify-between border-b-3 border-nb-ink bg-nb-bg px-4 py-3 font-body text-nb-ink sm:px-8">
+            <Link href={"/dashboard"} aria-label="Dashboard home">
+                <BrandMark animate="hover" className="h-[62px] w-[62px]" />
             </Link>
           
             <div
                 onClick={logoutCurrentUser}
-                className="flex items-center text-sm sm:text-base gap-x-2 group text-white hover:text-primaryColor cursor-pointer" >
-                <LogOut className="text-white group-hover:text-primaryColor" /> Logout
+                className="nb-btn nb-btn-light cursor-pointer gap-x-2 py-2 font-display text-sm uppercase tracking-wide sm:text-base" >
+                <LogOut className="h-4 w-4" /> Logout
             </div>
         </nav>
     )

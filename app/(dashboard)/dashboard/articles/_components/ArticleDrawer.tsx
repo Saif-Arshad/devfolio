@@ -135,53 +135,53 @@ function ArticleDrawer({ button, article }: { button: any; article?: any }) {
     return (
         <Drawer>
             <DrawerTrigger asChild>{button}</DrawerTrigger>
-            <DrawerContent className="min-w-[300px] md:min-w-[800px] h-full">
-                <DrawerHeader>
-                    <DrawerTitle className="flex items-center justify-between">
-                        <span>
+            <DrawerContent className="nb-theme h-full min-w-[300px] max-w-[100vw] md:min-w-[800px]">
+                <DrawerHeader className="border-b-3 border-nb-ink bg-nb-lavender px-5 py-4">
+                    <DrawerTitle className="flex flex-wrap items-center justify-between gap-3">
+                        <span className="nb-display text-3xl">
                             Add a new Article
                         </span>
 
                         {errorMessage && (
-                            <div className="text-red-500 text-sm text-center mt-2">
+                            <div role="alert" className="mt-2 rounded-xl border-2.5 border-nb-ink bg-nb-pink px-3 py-1.5 text-center font-body text-sm font-semibold normal-case text-nb-ink shadow-nb-xs">
                                 {errorMessage}
                             </div>
                         )}
                         {successMessage && (
-                            <div className="text-green-500 text-sm text-center mt-2">
+                            <div role="status" className="mt-2 rounded-xl border-2.5 border-nb-ink bg-nb-lime px-3 py-1.5 text-center font-body text-sm font-semibold normal-case text-nb-ink shadow-nb-xs">
                                 {successMessage}
                             </div>
                         )}
                     </DrawerTitle>
                 </DrawerHeader>
-                <div className="flex flex-col items-center gap-3 px-5 mt-5 py-7 h-full overflow-y-auto">
-                    <div className="grid grid-cols-2 gap-3 w-full">
+                <div className="flex h-full flex-col items-center gap-4 overflow-y-auto px-5 py-7 text-nb-ink">
+                    <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
                         <Input
                             type="text"
                             placeholder="Title"
-                            className="w-full"
+                            className="nb-input h-12 w-full"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                         />
                         <Input
                             type="file"
-                            className="w-full"
+                            className="nb-input h-12 w-full cursor-pointer border-dashed bg-nb-mint py-2 file:mr-3 file:rounded-full file:border-2 file:border-solid file:border-nb-ink file:bg-nb-paper file:px-3 file:font-bold file:text-nb-ink"
                             placeholder="Banner Image"
                             onChange={(e) => setBannerImage(e.target.files?.[0] || null)}
                         />
                     </div>
-                    <div className="grid grid-cols-2 gap-3 w-full">
+                    <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
 
                         <Input
                             type="text"
-                            className="w-full"
+                            className="nb-input h-12 w-full"
                             placeholder="Slug"
                             value={slug}
                             onChange={(e) => setSlug(e.target.value)}
                         />
                         <Input
                             type="text"
-                            className="w-full"
+                            className="nb-input h-12 w-full"
                             value={description}
                             placeholder="Description"
                             onChange={(e) => setDescription(e.target.value)}
@@ -196,14 +196,14 @@ function ArticleDrawer({ button, article }: { button: any; article?: any }) {
                             setValue={setContent}
                         />
                     )}
-                    <div className="flex flex-col gap-2 w-full mt-14">
+                    <div className="mt-14 flex w-full flex-col gap-2 border-t-3 border-nb-ink pt-5">
                         <div className="flex justify-end gap-3">
                             <DrawerClose>
-                                <button className="bg-slate-900 px-4 py-2 rounded-full">Cancel</button>
+                                <button className="nb-btn nb-btn-light py-2">Cancel</button>
                             </DrawerClose>
                             <button
                                 onClick={handleSubmit}
-                                className="bg-primaryColor px-5 py-2 text-black rounded-full"
+                                className="nb-btn nb-btn-primary py-2 disabled:opacity-60"
                                 disabled={loading}
                             >
                                 {

@@ -2,6 +2,8 @@
 import React, { useState } from 'react';
 import { loginUser } from '../_lib/auth';
 import { useRouter } from 'next/navigation';
+import { Doodle } from '../_components/neo/Doodles';
+import { Sticker, Hl } from '../_components/neo/SectionHeading';
 
 function Page() {
     const [email, setEmail] = useState('');
@@ -39,12 +41,17 @@ function Page() {
     };
 
     return (
-        <section className="flex justify-center relative items-center max-h-[100vh] overflow-y-hidden h-[100vh] ">
-            <div className="rounded-2xl bg-neutral-800 shadow-xl">
+        <section className="nb-theme relative flex h-[100vh] max-h-[100vh] items-center justify-center overflow-hidden bg-nb-lavender px-4">
+            <Doodle kind="sparkle" className="left-[10%] top-[14%] w-12 sm:w-16" color="text-nb-lime" rotate={-12} />
+            <Doodle kind="star" className="bottom-[14%] right-[12%] w-12 sm:w-14" color="text-nb-primary" rotate={10} delay={1.2} />
+            <Doodle kind="squiggle" className="right-[16%] top-[18%] hidden w-20 sm:block" color="text-nb-pop" delay={0.5} />
+            <Doodle kind="circle" className="bottom-[18%] left-[14%] hidden w-16 sm:block" color="text-nb-green" motion="spin" />
+            <div className="nb-card relative z-10 w-full max-w-md bg-nb-bg">
                 <form onSubmit={handleLogin} className="p-7 mx-auto">
-                    <div className="mb-11">
-                        <h1 className="text-gray-100 text-start font-manrope text-3xl font-bold leading-10 mb-2">
-                            Welcome Back
+                    <div className="mb-9">
+                        <Sticker tilt={-3}>Admin</Sticker>
+                        <h1 className="nb-display mt-4 text-start text-5xl">
+                            Welcome <Hl tone="purple">Back</Hl>
                         </h1>
                     </div>
 
@@ -52,25 +59,25 @@ function Page() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-12 text-gray-100 bg-neutral-600 placeholder:text-gray-100 text-lg font-normal leading-7 rounded-full shadow-sm focus:outline-none px-4 mb-6"
+                        className="nb-input mb-6 h-12 text-lg"
                         placeholder="Admin Email"
                     />
                     <input
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full h-12 text-gray-100 bg-neutral-600 placeholder:text-gray-100 text-lg font-normal leading-7 rounded-full shadow-sm focus:outline-none px-4 mb-6"
+                        className="nb-input mb-6 h-12 text-lg"
                         placeholder="Password"
                     />
                     {errorMessage && (
-                        <p className="text-red-500 text-sm mb-4">{errorMessage}</p>
+                        <p role="alert" className="mb-4 rounded-xl border-2.5 border-nb-ink bg-nb-pink px-3 py-2 text-sm font-semibold text-nb-ink">{errorMessage}</p>
                     )}
                     <div className="flex items-center justify-end">
                         <button
                             type="submit"
                             disabled={loading}
-                            className={`w-24 h-12 mt-2 text-black text-center text-base font-semibold leading-6 rounded-full cursor-pointer transition-all duration-700 ${loading ? 'bg-gray-500 cursor-not-allowed' : 'bg-primaryColor'
-                                } shadow-sm`}
+                            className={`nb-btn mt-2 h-12 min-w-24 ${loading ? 'cursor-not-allowed bg-nb-lavender text-nb-ink opacity-70' : 'nb-btn-primary cursor-pointer'
+                                }`}
                         >
                             {loading ? 'Loading...' : 'Login'}
                         </button>

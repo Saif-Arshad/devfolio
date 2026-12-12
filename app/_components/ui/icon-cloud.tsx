@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useTheme } from "next-themes";
 import {
   Cloud,
   fetchSimpleIcons,
@@ -38,11 +37,15 @@ export const cloudProps: Omit<ICloud, "children"> = {
   },
 };
 
+// Canvas rendering needs literal hex values; these mirror --nb-bg and --nb-ink.
+const NB_BG_HEX = "#FDFAE4";
+const NB_INK_HEX = "#1C1C0F";
+
 export const renderCustomIcon = (icon: SimpleIcon, theme: string) => {
-  const bgHex = theme === "light" ? "#f3f2ef" : "#080510";
-  const fallbackHex = theme === "light" ? "#6e6e73" : "#ffffff";
+  const bgHex = theme === "light" ? NB_BG_HEX : "#080510";
+  const fallbackHex = theme === "light" ? NB_INK_HEX : "#ffffff";
   // const fallbackHex = theme === "light" ? "#6e6e73" : "#3ccf91";
-  const minContrastRatio = theme === "dark" ? 2 : 1.2;
+  const minContrastRatio = theme === "dark" ? 2 : 3;
 
   return renderSimpleIcon({
     icon,
@@ -67,7 +70,6 @@ type IconData = Awaited<ReturnType<typeof fetchSimpleIcons>>;
 
 export default function IconCloud({ iconSlugs }: DynamicCloudProps) {
   const [data, setData] = useState<IconData | null>(null);
-  const { theme } = useTheme();
 
   useEffect(() => {
     fetchSimpleIcons({ slugs: iconSlugs }).then(setData);
@@ -77,9 +79,10 @@ export default function IconCloud({ iconSlugs }: DynamicCloudProps) {
     if (!data) return null;
 
     return Object.values(data.simpleIcons).map((icon) =>
-      renderCustomIcon(icon, theme || "dark"),
+      // The public site is always the light cream theme.
+      renderCustomIcon(icon, "light"),
     );
-  }, [data, theme]);
+  }, [data]);
 
   return (
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment

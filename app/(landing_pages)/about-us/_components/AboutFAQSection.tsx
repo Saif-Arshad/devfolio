@@ -47,16 +47,16 @@ const AboutFAQSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1, layout: { duration: 0.3, ease: "easeOut" } }}
             viewport={{ once: true }}
-            className="w-full bg-neutral-800 rounded-lg shadow-[0_0.8px_1.43px_-0.88px_rgba(16,49,77,0.21),0_2.41px_4.35px_-1.75px_rgba(16,49,77,0.2),0_6.38px_11.49px_-2.63px_rgba(16,49,77,0.17),0_20px_36px_-3.5px_rgba(16,49,77,0.09)] cursor-pointer overflow-hidden transition-all duration-300"
+            className="w-full nb-card rounded-lg bg-nb-lavender cursor-pointer overflow-hidden transition-all duration-300"
             layout
             onClick={() => toggleFAQ(index)}
           >
             <div className="flex items-center justify-between gap-2.5 px-4 py-3">
               <div className="flex items-center gap-1">
-                <span className="text-sm font-medium text-white text-left leading-relaxed">
+                <span className="text-sm font-medium text-nb-ink text-left leading-relaxed">
                   {String(item.id).padStart(2, "0")}.
                 </span>
-                <p className="text-sm font-medium text-white text-left leading-relaxed">
+                <p className="text-sm font-medium text-nb-ink text-left leading-relaxed">
                   {item.question}
                 </p>
               </div>
@@ -64,7 +64,7 @@ const AboutFAQSection: React.FC = () => {
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 256 256"
-                  className={`w-full h-full fill-white transition-transform duration-300 ${
+                  className={`w-full h-full fill-nb-ink transition-transform duration-300 ${
                     openIndex === index ? "rotate-180" : ""
                   }`}
                 >
@@ -82,7 +82,7 @@ const AboutFAQSection: React.FC = () => {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="px-4 pb-4 text-sm font-inter font-normal text-white leading-relaxed"
+                  className="px-4 pb-4 text-sm  font-normal text-nb-ink leading-relaxed"
                 >
                   {item.answer}
                 </motion.div>

@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import parse, { domToReact } from "html-react-parser";
 import Image from "next/image";
-import { ArrowRightIcon, TimerIcon } from "lucide-react";
+import { ArrowRightIcon, TimerIcon } from "@/app/_components/ui/icons";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { ScrollProgress } from "@/app/_components/ui/scroll-bar";
+import { Doodle } from "@/app/_components/neo/Doodles";
 
 interface Article {
     title: string;
@@ -62,7 +63,7 @@ function ArticleDetail({ slug }: { slug: string }) {
             replace: (domNode: any) => {
                 if (domNode.name === "p") {
                     return (
-                        <p className="mb-4 leading-relaxed text-gray-200">
+                        <p className="mb-5 leading-relaxed text-nb-ink">
                             {domToReact(domNode.children)}
                         </p>
                     );
@@ -70,7 +71,7 @@ function ArticleDetail({ slug }: { slug: string }) {
 
                 if (domNode.name === "li") {
                     return (
-                        <li className="ml-5 list-disc text-gray-200">
+                        <li className="ml-5 list-disc text-nb-ink marker:text-nb-primary">
                             {domToReact(domNode.children)}
                         </li>
                     );
@@ -101,7 +102,7 @@ function ArticleDetail({ slug }: { slug: string }) {
                         {
                             id,
                             className:
-                                "mt-8 mb-4 text-xl sm:text-2xl font-semibold sm:font-bold bg-neutral-800 py-2 rounded-tr-md rounded-br-md pl-5 border-l-[5px] border-primaryColor",
+                                "mt-10 mb-5 scroll-mt-28 rounded-xl border-3 border-nb-ink bg-nb-mint py-2.5 pl-5 pr-3 font-display text-2xl font-bold uppercase leading-tight text-nb-ink shadow-nb-sm sm:text-3xl",
                         },
                         textContent
                     );
@@ -159,10 +160,10 @@ function ArticleDetail({ slug }: { slug: string }) {
                 <div className="w-full lg:pr-8">
                     <div
                         role="status"
-                        className="flex w-full h-[500px] items-center justify-center bg-gray-300 rounded-lg animate-pulse dark:bg-[#151515]"
+                        className="nb-card flex h-[500px] w-full animate-pulse items-center justify-center bg-nb-lavender"
                     >
                         <svg
-                            className="w-10 h-10 text-gray-200 dark:text-gray-600"
+                            className="h-10 w-10 text-nb-ink/40"
                             aria-hidden="true"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="currentColor"
@@ -180,35 +181,36 @@ function ArticleDetail({ slug }: { slug: string }) {
 
     return (
         <div className="w-full sm:container mx-auto p-4 flex flex-col lg:flex-row scroll-smooth">
-            <ScrollProgress className="top-[0px]" />
+            <ScrollProgress className="top-[0px] h-1.5 bg-none bg-nb-primary" />
 
-            <div className="w-full lg:pr-8">
+            <div className="relative w-full lg:pr-8">
+                <Doodle kind="sparkle" className="-top-3 right-2 z-10 w-10 sm:w-14 lg:right-10" color="text-nb-lime" rotate={-10} />
                 {downloadURL && (
                     <Image
                         src={downloadURL}
                         alt={article.title}
                         width={1000}
                         height={1000}
-                        className="w-full h-auto md:h-[500px] object-cover rounded-xl mb-6"
+                        className="mb-8 h-auto w-full rounded-[20px] border-3 border-nb-ink object-cover shadow-nb md:h-[500px]"
                     />
                 )}
 
-                <h1 className="md:text-4xl text-2xl font-semibold md:font-bold mb-8 text-gray-100">
+                <h1 className="nb-display mb-8 text-3xl sm:text-4xl md:text-6xl">
                     {article.title}
                 </h1>
-                <div className="border-b border-white gap-4 border-dashed flex-wrap my-6 pb-6 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                <div className="my-6 flex flex-wrap items-center justify-between gap-4 border-b-3 border-dashed border-nb-ink pb-6">
+                    <div className="flex flex-wrap items-center gap-2">
                         {article.tags.map((tag: string) => (
                             <span
                                 key={tag}
-                                className="bg-neutral-600 capitalize text-white px-2 py-1 rounded-full text-xs"
+                                className="nb-badge capitalize"
                             >
                                 {tag}
                             </span>
                         ))}
                     </div>
                     <div className="flex sm:items-center gap-4 flex-col sm:flex-row">
-                        <p className="text-gray-300 text-sm">
+                        <p className="nb-chip bg-nb-peach">
                             Published on {article.created_at && formatDate(article.created_at)}
                         </p>
                     </div>
@@ -216,13 +218,13 @@ function ArticleDetail({ slug }: { slug: string }) {
 
                 <div className="flex">
                     <div className="w-full lg:w-3/4 lg:pr-9">
-                        <div className="prose-lg content-detail text-gray-200">
+                        <div className="prose-lg content-detail text-nb-ink">
                             {parsedContent}
                         </div>
                     </div>
                     <div className="hidden lg:inline lg:w-1/4 mt-8 lg:mt-0">
-                        <div className="sticky top-4 p-4 bg-neutral-800 rounded-lg shadow">
-                            <h2 className="text-xl font-semibold mb-4 text-gray-100">
+                        <div className="nb-card sticky top-28 bg-nb-lavender p-5">
+                            <h2 className="mb-4 font-display text-xl font-bold uppercase tracking-wide text-nb-ink">
                                 Table of Contents
                             </h2>
                             <ul className="space-y-2">
@@ -231,8 +233,8 @@ function ArticleDetail({ slug }: { slug: string }) {
                                         <Link
                                             href={`#${header.id}`}
                                             className={`
-                        flex items-center transition-all duration-300 hover:underline
-                        ${activeHeader === header.id ? "text-white font-semibold scale-[1.03]" : "text-primaryColor"}
+                        flex items-center rounded-lg px-2 py-1 text-sm transition-all duration-300 hover:underline
+                        ${activeHeader === header.id ? "border-2 border-nb-ink bg-nb-primary font-bold text-white shadow-nb-xs" : "font-medium text-nb-ink"}
                       `}
                                         >
                                             {header.text}

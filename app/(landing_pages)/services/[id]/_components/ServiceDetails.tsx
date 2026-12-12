@@ -1,13 +1,16 @@
 'use client'
 import React, { useRef } from 'react'
 import { motion, AnimatePresence, useInView } from "framer-motion";
+import { Doodle } from "@/app/_components/neo/Doodles";
+import { Hl } from "@/app/_components/neo/SectionHeading";
+import { Reveal } from "@/app/_components/neo/Reveal";
 
 // Fast GradualSpacing component for quick typing animation
 function GradualSpacing({
     text = "Latest Articles",
     delay = 0.015,
     duration = 0.15,
-    className = "text-white text-center font-jakarta font-semibold leading-[120%] md:text-[46px] text-[24px]"
+    className = "nb-display text-4xl sm:text-6xl"
 }: {
     text: string;
     delay?: number;
@@ -53,32 +56,37 @@ interface ServiceDetailsProps {
 
 const ServiceDetails = ({ service }: ServiceDetailsProps) => {
     return (
-        <div className='flex justify-center mt-6'>
-            <div className="space-y-6 max-w-6xl px-6 flex flex-col justify-center items-center">
+        <div className='relative mt-12 sm:mt-16 flex justify-center overflow-hidden border-y-3 border-nb-ink bg-nb-peach py-12 sm:py-20'>
+            <Doodle kind="squiggle" className="left-[5%] top-10 hidden w-16 md:block" color="text-nb-primary" delay={0.4} />
+            <Doodle kind="sparkle" className="bottom-8 right-[6%] w-10 sm:w-12" color="text-nb-lime" rotate={-10} delay={1} />
+            <div className="relative z-10 w-full space-y-6 max-w-6xl px-5 sm:px-6 flex flex-col justify-center items-center text-center">
                 {/* Service Details Badge */}
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2 }}
                     viewport={{ once: true }}
-                    className="flex items-center gap-2 bg-neutral-800 border border-neutral-800 rounded-full px-3 py-0.5 w-fit"
+                    className="nb-sticker w-fit"
+                    style={{ ["--nb-tilt" as string]: "3deg" }}
                 >
-                    <p className="text-base font-inter font-normal text-white text-[14px]">
+                    <p>
                         Service Details
                     </p>
                 </motion.div>
 
                 {/* Main Heading */}
-                <GradualSpacing
-                    text={`What We Do for ${service.title}`}
-                />
+                <Reveal>
+                    <h2 className="nb-display text-center text-3xl sm:text-6xl">
+                        What We Do for <Hl tone="purple">{service.title}</Hl>
+                    </h2>
+                </Reveal>
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.3 }}
                     viewport={{ once: true }}
-                    className="md:text-[24px] font-inter font-normal text-white  leading-relaxed"
+                    className="max-w-4xl font-medium leading-relaxed text-nb-ink/90 md:text-[22px]"
                 >
                     {service.serviceDetailsDescription}
                 </motion.p>

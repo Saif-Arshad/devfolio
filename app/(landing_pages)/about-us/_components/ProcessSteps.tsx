@@ -1,6 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Hl, Sticker } from "@/app/_components/neo/SectionHeading";
+
+const STEP_BGS = ["bg-nb-mint", "bg-nb-lime", "bg-nb-peach", "bg-nb-pink"];
 
 const STEPS = [
     {
@@ -23,15 +26,15 @@ const STEPS = [
 
 function ProcessSteps() {
     return (
-        <section className="mt-28 w-full px-4 lg:px-10 xl:px-20">
+        <section className="mt-16 sm:mt-28 w-full px-4 lg:px-10 xl:px-20">
             <div className="max-w-2xl">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">Process</p>
-                <h2 className="mt-3 text-3xl font-semibold leading-tight text-white sm:text-5xl">
-                    From idea to launch
+                <Sticker tilt={3}>Process</Sticker>
+                <h2 className="nb-display mt-5 text-[2rem] sm:text-6xl">
+                    From idea to <Hl>launch</Hl>
                 </h2>
             </div>
 
-            <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            <ol className="mt-10 sm:mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {STEPS.map(({ title, body }, i) => (
                     <motion.li
                         key={title}
@@ -39,18 +42,18 @@ function ProcessSteps() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: i * 0.1 }}
-                        className="relative"
+                        className="nb-card nb-lift relative p-6"
                     >
                         <div className="flex items-center gap-4">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 font-mono text-sm text-white">
+                            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-3 border-nb-ink font-display text-xl font-bold text-nb-ink shadow-nb-xs ${STEP_BGS[i % STEP_BGS.length]}`}>
                                 {i + 1}
                             </span>
                             {i < STEPS.length - 1 && (
-                                <span className="hidden h-px flex-1 bg-gradient-to-r from-white/20 to-transparent lg:block" />
+                                <span aria-hidden="true" className="hidden flex-1 border-t-3 border-dashed border-nb-ink lg:block" />
                             )}
                         </div>
-                        <h3 className="mt-6 text-xl font-semibold text-white">{title}</h3>
-                        <p className="mt-2 leading-relaxed text-neutral-400">{body}</p>
+                        <h3 className="mt-6 font-display text-2xl font-bold uppercase leading-tight tracking-tight text-nb-ink">{title}</h3>
+                        <p className="mt-2 leading-relaxed text-nb-ink/85">{body}</p>
                     </motion.li>
                 ))}
             </ol>

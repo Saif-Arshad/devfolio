@@ -1,6 +1,6 @@
 "use client"
 
-import { XIcon } from "lucide-react";
+import { XIcon } from "@/app/_components/ui/icons";
 import React, { useState } from "react";
 
 type InputTagsProps = {
@@ -27,7 +27,7 @@ function InputTags({ value, onChange, placeholder, allowCommas }: InputTagsProps
 
     return (
         <div className="w-full">
-            <div className="flex">
+            <div className="flex gap-2">
                 <input
                     type="text"
                     value={pendingDataPoint}
@@ -39,37 +39,38 @@ function InputTags({ value, onChange, placeholder, allowCommas }: InputTagsProps
                         }
                     }}
                     placeholder={`${placeholder ? placeholder : "Enter a tag"}`}
-                    className="flex-grow px-4 py-2 bg-neutral-700 border border-neutral-800 rounded-l-xl focus:outline-none"
+                    className="nb-input min-w-0 flex-grow py-2"
                 />
                 <button
                     type="button"
                     onClick={addPendingDataPoint}
-                    className="px-4 py-2 text-black bg-primaryColor rounded-r-xl focus:outline-none"
+                    className="nb-btn nb-btn-primary shrink-0 px-5 py-2"
                 >
                     Add
                 </button>
             </div>
             {
                 value.length > 0 &&
-                <div className="flex flex-wrap gap-2 my-1 mt-2  ">
+                <div className="my-1 mt-3 flex flex-wrap gap-2">
                     {value.length > 0 ? (
                         value.map((tag, index) => (
                             <div
                                 key={index}
-                                className="flex items-center px-3 py-2 justify-center capitalize bg-gray-700 text-sm font-medium rounded-full"
+                                className="nb-badge justify-center px-3 py-1.5 text-sm capitalize"
                             >
                                 {tag}
                                 <button
                                     type="button"
                                     onClick={() => removeTag(tag)}
-                                    className="ml-2 text-primaryColor focus:outline-none"
+                                    aria-label={`Remove ${tag}`}
+                                    className="ml-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-nb-ink bg-nb-paper text-nb-ink"
                                 >
-                                    <XIcon className="h-4 w-4" />
+                                    <XIcon className="h-3 w-3" />
                                 </button>
                             </div>
                         ))
                     ) : (
-                        <p className="text-gray-400 text-sm">No tags added.</p>
+                        <p className="text-sm text-nb-ink/70">No tags added.</p>
                     )}
                 </div>
             }

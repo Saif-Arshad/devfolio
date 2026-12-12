@@ -3,31 +3,20 @@
 import React, { useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/app/_components/ui/icons";
+import { LetterReveal } from "@/app/_components/neo/LetterReveal";
+import { Doodle } from "@/app/_components/neo/Doodles";
+import { Sticker } from "@/app/_components/neo/SectionHeading";
 
-// GradualSpacing component for heading animation
+// Heading animation: springy letter reveal (neo style)
 function GradualSpacing({ text = "About Us" }: { text: string }) {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true });
-
+    const words = text.trim().split(/\s+/);
     return (
-        <div className="flex flex-wrap justify-center max-w-2xl">
-            <AnimatePresence>
-                {text.split("").map((char, i) => (
-                    <motion.span
-                        ref={ref}
-                        key={i}
-                        initial={{ opacity: 0, x: -18 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        exit="hidden"
-                        transition={{ duration: 0.3, delay: i * 0.05 }}
-                        className="text-5xl font-jakarta font-bold text-white leading-tight max-md:text-2xl"
-                    >
-                        {char === " " ? <span>&nbsp;</span> : char}
-                    </motion.span>
-                ))}
-            </AnimatePresence>
-        </div>
+        <LetterReveal
+            text={text}
+            className="nb-display justify-center text-center text-[2.1rem] leading-[0.95] sm:text-7xl lg:text-8xl"
+            wordClassName={{ [words.length - 1]: "nb-hl-green" }}
+        />
     );
 }
 function GradualButtonSpacing() {
@@ -39,7 +28,7 @@ function GradualButtonSpacing() {
         href: "/contact-us",
         target: "",
         className:
-            "flex items-center gap-2 bg-emerald-700 rounded-lg px-6 py-3 text-white font-inter font-medium shadow-lg hover:shadow-xl transition-shadow get-started-btn text-sm md:text-base cursor-pointer",
+            "nb-btn nb-btn-primary get-started-btn px-7 py-3 text-sm md:text-base cursor-pointer",
         text: "Get Started",
         icon: (
           <svg
@@ -51,8 +40,8 @@ function GradualButtonSpacing() {
               width: "22px",
               height: "22px",
               display: "inline-block",
-              fill: "rgb(255, 255, 255)",
-              color: "rgb(255, 255, 255)",
+              fill: "currentColor",
+              color: "currentColor",
               flexShrink: 0,
             }}
           >
@@ -100,13 +89,18 @@ const Hero = ({ service }: HeroProps) => {
     return (
         <div>
             {/* Header Section */}
-            <section className=" relative z-10">
+            <section className="relative z-10 overflow-hidden">
+                <Doodle kind="sparkle" className="left-[6%] top-6 w-10 sm:w-14" color="text-nb-lime" rotate={-12} />
+                <Doodle kind="star" className="right-[8%] top-10 hidden w-12 md:block" color="text-nb-primary" rotate={10} delay={1} />
+                <Doodle kind="squiggle" className="bottom-6 left-[12%] hidden w-20 lg:block" color="text-nb-pop" delay={0.6} />
+                <Doodle kind="circle" className="bottom-10 right-[14%] hidden w-16 lg:block" color="text-nb-green" motion="spin" />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="max-w-[1240px] relative flex flex-col items-center justify-center  w-full p-10 max-md:px-5 rounded-2xl mx-auto">
                         <div className="flex flex-col items-center z-10 gap-4 max-w-2xl w-full">
                        
 
-                            <div className="flex flex-col items-center gap-4">
+                            <div className="flex flex-col items-center gap-6">
+                                <Sticker tilt={-3}>Services</Sticker>
                                 {/* Main Heading */}
                                 <motion.div
                                     initial={{ opacity: 0 }}
@@ -122,7 +116,7 @@ const Hero = ({ service }: HeroProps) => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5, delay: 0.3 }}
                                     viewport={{ once: true }}
-                                    className="text-base font-inter font-normal text-white text-center leading-relaxed"
+                                    className="max-w-xl text-center text-base font-medium leading-relaxed text-nb-ink/85 sm:text-lg"
                                 >
                                     {service.heroDescription}
                                 </motion.p>
@@ -155,11 +149,11 @@ const Hero = ({ service }: HeroProps) => {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.2 + 0.2 }}
                             viewport={{ once: true }}
-                            className={"bg-[#F0F8FF] p-6 rounded-3xl"}
+                            className={"nb-card bg-nb-lavender p-4 sm:p-6"}
                         >
                             <Image
                                 alt=""
-                                className="rounded-2xl object-cover w-full h-full"
+                                className="h-full w-full rounded-2xl border-3 border-nb-ink object-cover"
                                 width={800}
                                 height={500}
                                 src={'/images/service.png'}

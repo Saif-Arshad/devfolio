@@ -37,19 +37,19 @@ const DrawerOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Overlay
     ref={ref}
-    className={cn('fixed inset-0 z-50 bg-black/80', className)}
+    className={cn('fixed inset-0 z-50 bg-nb-ink/60', className)}
     {...props}
   />
 ));
 DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName;
 
-const drawerContentVariants = cva('fixed z-50 flex h-auto flex-col border bg-background', {
+const drawerContentVariants = cva('nb-theme fixed z-50 flex h-auto flex-col border-3 border-nb-ink bg-nb-bg text-nb-ink', {
   variants: {
     direction: {
-      right: 'ml-24 right-0 rounded-l-[10px] inset-y-0',
-      top: 'mb-24 top-0 rounded-b-[10px] inset-x-0',
-      bottom: 'mt-24 rounded-t-[10px] bottom-0 inset-x-0',
-      left: 'mr-24 left-0 rounded-r-[10px] inset-y-0',
+      right: 'ml-24 right-0 rounded-l-[20px] inset-y-0 shadow-[-6px_0_0_var(--nb-ink)]',
+      top: 'mb-24 top-0 rounded-b-[20px] inset-x-0',
+      bottom: 'mt-24 rounded-t-[20px] bottom-0 inset-x-0',
+      left: 'mr-24 left-0 rounded-r-[20px] inset-y-0 shadow-[6px_0_0_var(--nb-ink)]',
     },
   },
   defaultVariants: {

@@ -9,10 +9,11 @@ export type Experience = {
 
 export const EXPERIENCES: Experience[] = [
     {
-        title: "AI Backend Developer",
+        title: "Full Stack AI Engineer",
         company: "DevConst",
         logo: "/company/devconst.avif",
         description: [
+            "Promoted to Full Stack AI Engineer in 06/2026 after joining as an AI Backend Developer; now own AI-powered features end to end, from backend services and LLM integrations to the frontend.",
             "Designed and developed scalable backend services in Node.js and Express to support AI-powered application workflows.",
             "Integrated MongoDB for managing structured and unstructured data used in AI features, prompts, and model responses.",
             "Built and optimized REST APIs for consuming and orchestrating third-party AI services (LLMs, vision APIs, and automation tools)."
@@ -99,3 +100,9 @@ export const EDUCATION: Education[] = [
         logo: "/dhariwal.jpg",
     },
 ];
+
+// Logos drawn in white on a transparent background need a dark tile to be visible.
+const LIGHT_LOGOS = new Set(["/company/fuzion_dev.png"]);
+
+/** Background class for a company-logo tile, so white logos stay visible. */
+export const logoTileBg = (src: string) => (LIGHT_LOGOS.has(src) ? "bg-nb-ink" : "bg-nb-paper");

@@ -33,7 +33,7 @@ export default function GradualSpacing({
             exit="hidden"
             variants={framerProps}
             transition={{ duration, delay: i * delayMultiple }}
-            className={cn("drop-shadow-sm ", className)}
+            className={cn(className)}
           >
             {char === " " ? <span>&nbsp;</span> : char}
           </motion.h1>

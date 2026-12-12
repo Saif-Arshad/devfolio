@@ -13,8 +13,7 @@ import {
 import { TextLoop } from '@/app/_components/shared/loopText'
 import React from 'react'
 import { STACKS } from '@/app/_lib/stack';
-import { ChevronRight } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { ChevronRight } from '@/app/_components/ui/icons';
 import { SiGmail } from 'react-icons/si';
 import { ScrollArea } from '@/app/_components/ui/scroll-area';
 import Faqs from '@/app/_components/home/Faqs';
@@ -22,6 +21,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Skills from '../about-us/_components/Skills';
 import Services2 from './_components/Services';
+import { Doodle } from '@/app/_components/neo/Doodles';
+import { Sticker } from '@/app/_components/neo/SectionHeading';
+import { Reveal } from '@/app/_components/neo/Reveal';
 
 
 function page() {
@@ -254,13 +256,16 @@ function page() {
     return (
         <>
             <div className="flex items-center flex-col px-4 lg:px-10 xl:px-20 my-7 w-full">
-                <div className="border-b w-full border-white border-dashed mb-5 pb-7">
+                <div className="relative w-full border-b-3 border-nb-ink mb-5 pb-10">
+                    <Doodle kind="sparkle" className="right-[4%] top-2 w-10 sm:w-14" color="text-nb-lime" rotate={-10} />
+                    <Doodle kind="star" className="right-[20%] top-16 hidden w-10 md:block" color="text-nb-primary" rotate={12} delay={1} />
+                    <Doodle kind="squiggle" className="bottom-4 right-[8%] hidden w-20 lg:block" color="text-nb-pop" delay={0.5} />
 
-                    <div className='w-full'>
+                    <div className='relative z-10 w-full'>
 
-
-                        <h1 className="text-4xl font-bold text-start mb-1">Explore My Services</h1>
-                        <p className='inline-flex whitespace-pre-wrap text-primaryColor'>
+                        <Sticker tilt={-3}>Services</Sticker>
+                        <h1 className="nb-display mt-5 text-start mb-4 text-[2.1rem] sm:text-7xl lg:text-8xl">Explore My <span className="nb-hl-green">Services</span></h1>
+                        <p className='inline-flex whitespace-pre-wrap rounded-full border-3 border-nb-ink bg-nb-lavender px-4 py-1.5 font-bold text-nb-ink shadow-nb-sm sm:text-lg'>
                             Looking for{' '}
                             <TextLoop
                                 className='overflow-y-clip'
@@ -275,19 +280,16 @@ function page() {
                                         y: 20,
                                         rotateX: 90,
                                         opacity: 0,
-                                        filter: 'blur(4px)',
                                     },
                                     animate: {
                                         y: 0,
                                         rotateX: 0,
                                         opacity: 1,
-                                        filter: 'blur(0px)',
                                     },
                                     exit: {
                                         y: -20,
                                         rotateX: -90,
                                         opacity: 0,
-                                        filter: 'blur(4px)',
                                     },
                                 }}
                             >
@@ -309,13 +311,14 @@ function page() {
 
                 <Services2/>
 
+                <Reveal className="w-full">
                 <h2
-                    className="font-display text-4xl text-start w-full font-bold mt-20  text-black dark:text-gray-100 sm:text-6xl mb-10"
+                    className="nb-display text-3xl text-start w-full mt-12 sm:mt-20 sm:text-6xl lg:text-7xl mb-10"
 
                 >
                     I help founders turn{' '}
                     <TextLoop
-                        className="inline text-primaryColor"
+                        className="inline nb-hl-purple"
                         transition={{
                             type: 'spring',
                             stiffness: 2400,
@@ -329,19 +332,16 @@ function page() {
                                 y: 20,
                                 rotateX: 90,
                                 opacity: 0,
-                                filter: 'blur(4px)',
                             },
                             animate: {
                                 y: 0,
                                 rotateX: 0,
                                 opacity: 1,
-                                filter: 'blur(0px)',
                             },
                             exit: {
                                 y: -20,
                                 rotateX: -90,
                                 opacity: 0,
-                                filter: 'blur(4px)',
                             },
                         }}
                     >
@@ -352,6 +352,7 @@ function page() {
                     into business-focused digital products.
 
                 </h2>
+                </Reveal>
                 <div className='flex items-center flex-col   w-full'>
                     <Skills />
                 </div>

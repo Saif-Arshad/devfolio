@@ -3,8 +3,6 @@ import "../globals.css";
 import Header from "../_components/shared/header";
 import Footer from "../_components/shared/footer";
 import { PageTransition } from "../_lib/changePage";
-import { ShootingStars } from "../_components/ui/shooting-stars";
-import { StarsBackground } from "../_components/ui/stars-background";
 
 
 
@@ -106,23 +104,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
+    <div className="nb-theme relative min-h-screen w-full overflow-x-clip">
       <PageTransition>
         <div className="relative h-full z-0">
           <Header />
-          <div className="h-full relative pt-24 w-full z-50">
+          <div className="h-full relative pt-24 w-full z-10">
             {children}
           </div>
-
-          {/* <div className="z-0 relative h-full w-full"> */}
-          <ShootingStars />
-          <StarsBackground />
-          {/* </div> */}
           <Footer />
-
         </div>
       </PageTransition>
-    </>
-
+    </div>
   );
 }

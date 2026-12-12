@@ -1,5 +1,4 @@
-import { Code2 } from "lucide-react";
-import { BsRobot } from "react-icons/bs";
+import { Bot, Code2 } from "@/app/_components/ui/icons";
 import {
     SiChakraui,
     SiClerk,
@@ -36,7 +35,7 @@ import type { IconType } from "react-icons";
 
 // Small brand icons for tech chips, keyed by the tech names stored in the database.
 const TECH_ICONS: Record<string, { Icon: IconType; className: string }> = {
-    "Next Js": { Icon: SiNextdotjs, className: "text-white" },
+    "Next Js": { Icon: SiNextdotjs, className: "text-nb-ink" },
     "React Js": { Icon: SiReact, className: "text-sky-400" },
     "React Konva": { Icon: SiReact, className: "text-sky-400" },
     "Node Js": { Icon: SiNodedotjs, className: "text-green-500" },
@@ -55,27 +54,27 @@ const TECH_ICONS: Record<string, { Icon: IconType; className: string }> = {
     Supabase: { Icon: SiSupabase, className: "text-emerald-400" },
     Redux: { Icon: SiRedux, className: "text-purple-400" },
     "Styled Components": { Icon: SiStyledcomponents, className: "text-pink-400" },
-    "Three.js": { Icon: SiThreedotjs, className: "text-white" },
-    "shadcn/ui": { Icon: SiShadcnui, className: "text-white" },
+    "Three.js": { Icon: SiThreedotjs, className: "text-nb-ink" },
+    "shadcn/ui": { Icon: SiShadcnui, className: "text-nb-ink" },
     "Framer Motion": { Icon: SiFramer, className: "text-pink-400" },
-    NextUI: { Icon: SiNextui, className: "text-white" },
-    NextAuth: { Icon: SiNextdotjs, className: "text-white" },
+    NextUI: { Icon: SiNextui, className: "text-nb-ink" },
+    NextAuth: { Icon: SiNextdotjs, className: "text-nb-ink" },
     "Chakra UI": { Icon: SiChakraui, className: "text-teal-300" },
-    Socket: { Icon: SiSocketdotio, className: "text-white" },
+    Socket: { Icon: SiSocketdotio, className: "text-nb-ink" },
     Clerk: { Icon: SiClerk, className: "text-violet-400" },
     EJS: { Icon: SiEjs, className: "text-lime-400" },
     GSAP: { Icon: SiGreensock, className: "text-lime-400" },
     Stripe: { Icon: SiStripe, className: "text-indigo-400" },
-    OpenAI: { Icon: SiOpenai, className: "text-white" },
+    OpenAI: { Icon: SiOpenai, className: "text-nb-ink" },
     "Gemini API": { Icon: SiGooglegemini, className: "text-blue-300" },
-    Resend: { Icon: SiResend, className: "text-white" },
-    Vercel: { Icon: SiVercel, className: "text-white" },
-    AI: { Icon: BsRobot, className: "text-rose-400" },
+    Resend: { Icon: SiResend, className: "text-nb-ink" },
+    Vercel: { Icon: SiVercel, className: "text-nb-ink" },
+    AI: { Icon: Bot, className: "text-rose-400" },
 };
 
-export function TechIcon({ tech }: { tech: string }) {
+export function TechIcon({ tech, size = 14 }: { tech: string; size?: number }) {
     const entry = TECH_ICONS[tech];
-    if (!entry) return <Code2 aria-hidden className="h-3.5 w-3.5 text-primaryColor" />;
+    if (!entry) return <Code2 aria-hidden size={size} className="shrink-0 text-nb-primary-deep" />;
     const { Icon, className } = entry;
-    return <Icon aria-hidden size={14} className={className} />;
+    return <Icon aria-hidden size={size} className={`shrink-0 ${className}`} />;
 }

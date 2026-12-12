@@ -1,11 +1,24 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import type { ReactNode } from "react";
 import { STACKS } from "@/app/_lib/stack";
+import { Doodle } from "../neo/Doodles";
+import { Hl, SectionHeading } from "../neo/SectionHeading";
+import { Reveal } from "../neo/Reveal";
+
+const CARD_BGS = ["bg-nb-lavender", "bg-nb-mint", "bg-nb-peach", "bg-nb-pink", "bg-nb-lime", "bg-nb-paper", "bg-nb-lavender"];
+
+// Bento spans on the 6-column desktop grid, by category name.
+const SPANS: Record<string, string> = {
+    "AI & Agents": "lg:col-span-3",
+    Frontend: "lg:col-span-3",
+    Backend: "lg:col-span-3",
+    Databases: "lg:col-span-2",
+    Mobile: "lg:col-span-1",
+    "Cloud & DevOps": "lg:col-span-4",
+    "Testing & Tools": "lg:col-span-2",
+};
 
 // Every tool name must be a key of STACKS (or of STACK_KEY below), which supplies its icon.
-const CATEGORIES: { name: string; blurb: string; tools: string[] }[] = [
+export const CATEGORIES: { name: string; blurb: string; tools: string[] }[] = [
     {
         name: "AI & Agents",
         blurb: "LLM apps, autonomous agents, RAG pipelines and model integrations.",
@@ -68,133 +81,88 @@ const CATEGORIES: { name: string; blurb: string; tools: string[] }[] = [
 ];
 
 // STACKS spells PostgreSQL as "Postgresql"; map display names to its keys where they differ.
-const STACK_KEY: Record<string, string> = { PostgreSQL: "Postgresql" };
+export const STACK_KEY: Record<string, string> = { PostgreSQL: "Postgresql" };
 
-const pad = (n: number) => String(n).padStart(2, "0");
+type ToolsProps = {
+    eyebrow?: string;
+    heading?: ReactNode;
+    description?: ReactNode;
+    /** Section band colour */
+    bg?: string;
+    className?: string;
+};
 
-function Tools() {
-    const [active, setActive] = useState(0);
-    const current = CATEGORIES[active];
-
+function ToolTile({ name }: { name: string }) {
+    const icon = STACKS[STACK_KEY[name] ?? name];
+    if (!icon) return null;
     return (
-        <section className="mt-28 w-full px-4 lg:px-10 xl:px-20">
-            {/* Heading */}
-            <div className="max-w-2xl">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">Toolbox</p>
-                <h2 className="mt-3 text-3xl font-semibold leading-tight text-white sm:text-5xl">
-                    Tools I&apos;ve worked with
-                </h2>
-                <p className="mt-4 text-neutral-400 sm:text-lg">
-                    The languages, frameworks, AI models and platforms I use to design, build and ship
-                    products, from the first prototype to production.
-                </p>
+        <li className="group relative">
+            <span
+                role="img"
+                aria-label={name}
+                title={name}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border-2.5 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:-rotate-6 [&_svg]:h-6 [&_svg]:w-6"
+            >
+                {icon}
+            </span>
+            {/* Hover label */}
+            <span
+                aria-hidden
+                className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-nb-ink bg-nb-ink px-2 py-0.5 text-xs font-bold text-nb-bg opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+            >
+                {name}
+            </span>
+        </li>
+    );
+}
+
+/** Compact bento of every tool, grouped by category. */
+function Tools({
+    eyebrow = "Toolbox",
+    heading = (
+        <>
+            <Hl tone="purple">Tools</Hl> I&apos;ve worked with
+        </>
+    ),
+    description = (
+        <>
+            The languages, frameworks, AI models and platforms I use to design, build and ship
+            products, from the first prototype to production.
+        </>
+    ),
+    bg = "bg-nb-peach",
+    className = "mt-16 sm:mt-28",
+}: ToolsProps) {
+    return (
+        <section className={`relative w-full border-y-3 border-nb-ink px-4 py-12 sm:py-20 lg:px-10 xl:px-20 ${bg} ${className}`}>
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+                <Doodle kind="star" className="right-[5%] top-10 hidden w-12 md:block" color="text-nb-primary" rotate={12} />
+                <Doodle kind="sparkle" className="bottom-10 left-[2%] hidden w-10 lg:block" color="text-nb-lime" delay={1.4} />
             </div>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-[300px_1fr] lg:gap-10">
-                {/* Category list */}
-                <div
-                    role="tablist"
-                    aria-label="Tool categories"
-                    aria-orientation="vertical"
-                    className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0"
-                >
-                    {CATEGORIES.map((cat, i) => {
-                        const selected = i === active;
-                        return (
-                            <button
-                                key={cat.name}
-                                role="tab"
-                                aria-selected={selected}
-                                onClick={() => setActive(i)}
-                                className={`group relative flex shrink-0 items-center gap-4 rounded-2xl px-4 py-3 text-left transition-colors duration-300 lg:py-4 ${
-                                    selected ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
-                                }`}
-                            >
-                                {selected && (
-                                    <motion.span
-                                        layoutId="tools-active-bar"
-                                        className="absolute inset-y-3 left-0 hidden w-[3px] rounded-full bg-white lg:block"
-                                        transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                                    />
-                                )}
-                                <span
-                                    className={`font-mono text-sm transition-colors duration-300 ${
-                                        selected ? "text-white" : "text-neutral-600 group-hover:text-neutral-400"
-                                    }`}
-                                >
-                                    {pad(i + 1)}
-                                </span>
-                                <span
-                                    className={`whitespace-nowrap text-base font-medium transition-colors duration-300 lg:flex-1 lg:text-lg ${
-                                        selected ? "text-white" : "text-neutral-500 group-hover:text-neutral-200"
-                                    }`}
-                                >
-                                    {cat.name}
-                                </span>
-                                <span className="hidden text-sm text-neutral-600 lg:inline">{cat.tools.length}</span>
-                            </button>
-                        );
-                    })}
-                </div>
+            <SectionHeading align="left" eyebrow={eyebrow} tilt={2} className="relative z-10" description={description}>
+                {heading}
+            </SectionHeading>
 
-                {/* Tools panel */}
-                <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-5 sm:p-8">
-                    {/* Soft light at the top of the panel */}
-                    <div
-                        aria-hidden
-                        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-white/[0.06] blur-3xl"
-                    />
-
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={current.name}
-                            role="tabpanel"
-                            initial="hidden"
-                            animate="show"
-                            exit="exit"
-                            variants={{
-                                hidden: {},
-                                show: { transition: { staggerChildren: 0.025 } },
-                                exit: { opacity: 0, transition: { duration: 0.15 } },
-                            }}
-                            className="relative"
-                        >
-                            <motion.div
-                                variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
-                                className="mb-8 flex flex-col gap-2 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between"
-                            >
-                                <div>
-                                    <h3 className="text-2xl font-semibold text-white sm:text-3xl">{current.name}</h3>
-                                    <p className="mt-2 text-neutral-400">{current.blurb}</p>
-                                </div>
-                                <p className="shrink-0 font-mono text-sm text-neutral-500">
-                                    {pad(current.tools.length)} tools
-                                </p>
-                            </motion.div>
-
-                            <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6">
-                                {current.tools.map((tool) => (
-                                    <motion.li
-                                        key={tool}
-                                        variants={{
-                                            hidden: { opacity: 0, y: 14, scale: 0.96 },
-                                            show: { opacity: 1, y: 0, scale: 1 },
-                                        }}
-                                        transition={{ duration: 0.3, ease: "easeOut" }}
-                                        className="group flex aspect-square flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.06] bg-neutral-950/50 p-3 text-center transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-neutral-900/80"
-                                    >
-                                        <span className="text-white transition-transform duration-300 group-hover:scale-110 [&_svg]:h-8 [&_svg]:w-8 sm:[&_svg]:h-9 sm:[&_svg]:w-9">
-                                            {STACKS[STACK_KEY[tool] ?? tool]}
-                                        </span>
-                                        <span className="line-clamp-2 text-xs font-medium leading-tight text-neutral-400 transition-colors duration-300 group-hover:text-white sm:text-[13px]">
-                                            {tool}
-                                        </span>
-                                    </motion.li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
+            <div className="relative z-10 mt-12 grid gap-5 pb-2 pr-2 sm:grid-cols-2 lg:grid-cols-6">
+                {CATEGORIES.map((cat, i) => (
+                    <Reveal key={cat.name} index={i} className={`flex ${SPANS[cat.name] ?? "lg:col-span-2"}`}>
+                        <div className={`nb-card nb-lift flex w-full flex-col p-5 sm:p-6 ${CARD_BGS[i % CARD_BGS.length]}`}>
+                        <div className="flex items-start justify-between gap-3">
+                            <h3 className="font-display text-2xl font-bold uppercase leading-none tracking-tight text-nb-ink">
+                                {cat.name}
+                            </h3>
+                            <span className="nb-badge shrink-0">{cat.tools.length}</span>
+                        </div>
+                        <p className="mt-2 text-sm font-medium text-nb-ink/75">{cat.blurb}</p>
+                        <ul className="mt-5 flex flex-wrap gap-2.5" aria-label={`${cat.name} tools`}>
+                            {cat.tools.map((tool) => (
+                                <ToolTile key={tool} name={tool} />
+                            ))}
+                        </ul>
+                        </div>
+                    </Reveal>
+                ))}
             </div>
         </section>
     );

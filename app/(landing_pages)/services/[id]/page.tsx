@@ -216,7 +216,7 @@ const Page = ({ params }: any) => {
     
     return (
 
-        <div className="min-h-screen  pt-20">
+        <div className="min-h-screen  pt-12 sm:pt-20">
             <Hero service={service} />
             <Benifits service={service} />
             <FAQSection service={service} />

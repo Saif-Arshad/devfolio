@@ -10,7 +10,7 @@ import {
   Zap,
   TrendingUp,
   ArrowUpRight,
-} from "lucide-react";
+} from "@/app/_components/ui/icons";
 import React, { useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useInView as useInViewObserver } from "react-intersection-observer";
@@ -31,7 +31,7 @@ function GradualSpacing({ text = "What we are offering" }: { text: string }) {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             exit="hidden"
             transition={{ duration: 0.3, delay: i * 0.05 }}
-            className="text-[#16101E] font-jakarta font-normal leading-[120%] text-[32px] sm:text-[40px]  lg:text-[56px] max-md:text-2xl"
+            className="text-nb-ink font-display font-normal leading-[120%] text-[32px] sm:text-[40px]  lg:text-[56px] max-md:text-2xl"
             style={{ fontWeight: "590" }}
           >
             {char === " " ? <span>&nbsp;</span> : char}
@@ -81,6 +81,15 @@ function AnimatedCard({ children }: any) {
   );
 }
 
+// Each service card gets its own flat pastel.
+const PASTEL: Record<string, string> = {
+  mobile: "bg-nb-mint",
+  web: "bg-nb-peach",
+  saas: "bg-nb-lavender",
+  design: "bg-nb-pink",
+  cms: "bg-nb-lime",
+};
+
 function Services2() {
   const { ref, inView } = useInViewObserver({
     triggerOnce: true,
@@ -90,7 +99,7 @@ function Services2() {
   const data = [
     {
         id:"mobile",
-      icon: <Smartphone />,
+      icon: <Smartphone size={24} />,
       title: "Mobile Development",
       detail:
         "Build scalable, high-performance mobile apps to reach users on the devices they use most.",
@@ -120,7 +129,7 @@ function Services2() {
     {
         id:"web",
 
-      icon: <Globe />,
+      icon: <Globe size={24} />,
       title: "Website Development",
       detail:
         "Create fast, responsive, and conversion-focused websites that deliver strong digital presence and user trust.",
@@ -150,7 +159,7 @@ function Services2() {
     {
         id:"saas",
 
-      icon: <Server />,
+      icon: <Server size={24} />,
       title: "SaaS Applications",
       detail:
         "Launch powerful SaaS platforms with flexible architecture to serve users at scale and drive recurring revenue.",
@@ -180,7 +189,7 @@ function Services2() {
     {
         id:"design",
 
-      icon: <Palette />,
+      icon: <Palette size={24} />,
       title: "UIUX Design",
       detail:
         "Transform complex ideas into intuitive, user-friendly interfaces that boost engagement and retention.",
@@ -202,7 +211,7 @@ function Services2() {
     {
         id:"cms",
 
-      icon: <Database />,
+      icon: <Database size={24} />,
       title: "CMS Development",
       detail:
         "Control over your website content with a custom or CMS-based solution tailored for easy updates and growth.",
@@ -244,15 +253,15 @@ function Services2() {
   ];
 
   return (
-    <div className="max-w-[1140px]  z-20 relative flex flex-col items-center  justify-center  w-full p-4 sm:p-6 md:p-10 rounded-2xl mx-auto">
+    <div className="max-w-[1140px]  z-20 relative flex flex-col items-center  justify-center  w-full p-4 sm:p-6 md:p-10 mx-auto">
       <div className="w-full gap-4 md:gap-6 flex flex-col">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 w-full">
           {data.slice(0, 2).map((service, i) => (
-                <Link href={`/services/${service.id}`}>
+                <Link href={`/services/${service.id}`} className="block rounded-[var(--nb-radius-card)]">
 
             <AnimatedCard key={i}>
               <motion.div
-                className="w-full rounded-2xl bg-neutral-800 p-4 md:p-7"
+                className={`nb-card nb-lift h-full w-full p-5 md:p-7 ${PASTEL[service.id]}`}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: i * 0.2 }}
@@ -260,29 +269,29 @@ function Services2() {
               >
                 <div className="flex items-center pb-2 justify-between">
 
-                <div className="shadow h-6 w-6 md:h-8 md:w-8 flex items-center justify-center rounded text-emerald-700">
+                <div className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl border-3 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs">
                   {service.icon}
                 </div>
                 <Link href={`/services/${service.id}`}>
-                <ArrowUpRight size={28} color="white"/>
+                <span className="nb-icon-btn"><ArrowUpRight size={22} /></span>
                 </Link>
                 </div>
-                <h2 className="font-semibold text-lg md:text-xl mt-2 font-inter">
+                <h2 className="nb-display mt-4 text-2xl md:text-3xl">
                   {service.title}
                 </h2>
-                    <p className="mt-3 text-white text-sm md:text-base">
+                    <p className="mt-3 text-sm font-medium text-nb-ink/85 md:text-base">
                   {service.detail}
                 </p>
                 <div className="flex flex-wrap gap-4 md:gap-6 pt-4 md:pt-6">
                   {service.tech.map((tech, j) => (
-                    <div key={j} className="flex flex-col gap-1 items-center">
+                    <div key={j} className="flex flex-col gap-1.5 items-center">
                       <img
                         src={tech.image}
                         alt={tech.name}
-                        className="w-6 h-6 md:w-8 md:h-8 object-contain"
+                        className="h-10 w-10 rounded-xl border-2.5 border-nb-ink bg-nb-paper object-contain p-1.5 md:h-11 md:w-11"
                         title={tech.name}
                       />
-                      <h4 className="text-xs text-white">{tech.name}</h4>
+                      <h4 className="text-xs font-semibold text-nb-ink">{tech.name}</h4>
                     </div>
                   ))}
                 </div>
@@ -295,11 +304,11 @@ function Services2() {
 
         <div className="grid grid-cols-1 md:grid-cols-2  gap-4 md:gap-6 w-full">
           {data.slice(2,4).map((service, i) => (
-                <Link href={`/services/${service.id}`}>
+                <Link href={`/services/${service.id}`} className="block rounded-[var(--nb-radius-card)]">
 
             <AnimatedCard key={i + 2}>
               <motion.div
-                className="w-full rounded-2xl bg-neutral-800 p-4 md:p-7"
+                className={`nb-card nb-lift h-full w-full p-5 md:p-7 ${PASTEL[service.id]}`}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: i * 0.2 }}
@@ -307,29 +316,29 @@ function Services2() {
               >
                  <div className="flex items-center pb-2 justify-between">
 
-<div className="shadow h-6 w-6 md:h-8 md:w-8 flex items-center justify-center rounded text-emerald-700">
+<div className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl border-3 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs">
   {service.icon}
 </div>
 <Link href={`/services/${service.id}`}>
-<ArrowUpRight size={28} color="white"/>
+<span className="nb-icon-btn"><ArrowUpRight size={22} /></span>
 </Link>
 </div>
-                <h2 className="font-semibold text-lg md:text-xl mt-2 font-inter">
+                <h2 className="nb-display mt-4 text-2xl md:text-3xl">
                   {service.title}
                 </h2>
-                <p className="mt-3 text-white text-sm md:text-base">
+                <p className="mt-3 text-sm font-medium text-nb-ink/85 md:text-base">
                   {service.detail}
                 </p>
                 <div className="flex flex-wrap gap-3 md:gap-4 pt-4 md:pt-6">
                   {service.tech.map((tech, j) => (
-                    <div key={j} className="flex flex-col gap-1 items-center">
+                    <div key={j} className="flex flex-col gap-1.5 items-center">
                       <img
                         src={tech.image}
                         alt={tech.name}
-                        className="w-6 h-6 md:w-8 md:h-8 object-contain"
+                        className="h-10 w-10 rounded-xl border-2.5 border-nb-ink bg-nb-paper object-contain p-1.5 md:h-11 md:w-11"
                         title={tech.name}
                       />
-                      <h4 className="text-xs text-white">{tech.name}</h4>
+                      <h4 className="text-xs font-semibold text-nb-ink">{tech.name}</h4>
                     </div>
                   ))}
                 </div>
@@ -340,11 +349,11 @@ function Services2() {
         </div>
         <div className="grid grid-cols-1   gap-4 md:gap-6 w-full">
           {data.slice(4).map((service, i) => (
-                <Link href={`/services/${service.id}`}>
+                <Link href={`/services/${service.id}`} className="block rounded-[var(--nb-radius-card)]">
 
             <AnimatedCard key={i + 2}>
               <motion.div
-                className="w-full rounded-2xl bg-neutral-800 p-4 md:p-7"
+                className={`nb-card nb-lift h-full w-full p-5 md:p-7 ${PASTEL[service.id]}`}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: i * 0.2 }}
@@ -352,29 +361,29 @@ function Services2() {
               >
                <div className="flex items-center pb-2 justify-between">
 
-<div className="shadow h-6 w-6 md:h-8 md:w-8 flex items-center justify-center rounded text-emerald-700">
+<div className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl border-3 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs">
   {service.icon}
 </div>
 <Link href={`/services/${service.id}`}>
-<ArrowUpRight size={28} color="white"/>
+<span className="nb-icon-btn"><ArrowUpRight size={22} /></span>
 </Link>
 </div>
-                <h2 className="font-semibold text-lg md:text-xl mt-2 font-inter">
+                <h2 className="nb-display mt-4 text-2xl md:text-3xl">
                   {service.title}
                 </h2>
-                <p className="mt-3 text-white text-sm md:text-base">
+                <p className="mt-3 text-sm font-medium text-nb-ink/85 md:text-base">
                   {service.detail}
                 </p>
                 <div className="flex flex-wrap gap-3 md:gap-4 pt-4 md:pt-6">
                   {service.tech.map((tech, j) => (
-                    <div key={j} className="flex flex-col gap-1 items-center">
+                    <div key={j} className="flex flex-col gap-1.5 items-center">
                       <img
                         src={tech.image}
                         alt={tech.name}
-                        className="w-6 h-6 md:w-8 md:h-8 object-contain"
+                        className="h-10 w-10 rounded-xl border-2.5 border-nb-ink bg-nb-paper object-contain p-1.5 md:h-11 md:w-11"
                         title={tech.name}
                       />
-                      <h4 className="text-xs text-white ">{tech.name}</h4>
+                      <h4 className="text-xs font-semibold text-nb-ink">{tech.name}</h4>
                     </div>
                   ))}
                 </div>

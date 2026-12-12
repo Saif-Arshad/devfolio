@@ -102,7 +102,7 @@ export default function RootLayout({
 }>) {
 
   return (
-    <div className="w-screen max-w-[98vw] overflow-x-hidden">
+    <div className="nb-theme min-h-screen w-full overflow-x-clip">
       <DashboardHeader />
       {children}
     </div>

@@ -21,20 +21,20 @@ const Progress = ({ data, className }: ProgressProps) => {
     return (
         <div className='flex items-center justify-between gap-3'>
             <div className='w-24'>{name}</div>
-            <div className='relative flex h-3 flex-1 justify-center rounded-full bg-neutral-200 dark:bg-neutral-800'>
+            <div className='relative flex h-4 flex-1 justify-center overflow-hidden rounded-full border-2.5 border-nb-ink bg-nb-paper'>
                 <motion.span
                     initial='initial'
                     animate='animate'
                     variants={progressVariants}
                     className={cn(
+                        'absolute left-0 top-0 h-full rounded-full border-r-2.5 border-nb-ink bg-nb-primary px-3',
                         className,
-                        'absolute left-0 top-0 h-3 rounded-full px-3',
                     )}
                 >
                     &ensp;
                 </motion.span>
             </div>
-            <div className='w-8 text-right text-neutral-600 dark:text-neutral-100'>
+            <div className='w-8 text-right font-bold text-nb-ink'>
                 {percent.toFixed(0)}%
             </div>
         </div>

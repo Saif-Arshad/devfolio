@@ -1,4 +1,4 @@
-import { FileUser } from 'lucide-react';
+import { FileUser } from '@/app/_components/ui/icons';
 import React from 'react'
 import { EXPERIENCES } from '@/app/_lib/experience';
 function page() {
@@ -6,38 +6,39 @@ function page() {
 
 
     return (
-        <div className="flex flex-wrap w-full sm:px-5 lg:px-10 items-start mb-20">
+        <div className="flex flex-wrap w-full sm:px-5 lg:px-10 items-start mb-12 sm:mb-20">
             <a href={"/resume/Saif Ur Rehman Resume.pdf"} download={"/resume/Saif Ur Rehman Resume.pdf"}>
-                <button className='bg-emerald-700 hover:bg-emerald-800 fixed bottom-4  left-4 z-50 items-center flex text-white p-2 rounded-full px-5 group'>
+                <button className='nb-btn nb-btn-primary group fixed bottom-4 left-4 z-50 px-5'>
                     <FileUser className='h-5 w-5 me-2 group-hover:animate-shake' />
                     Download Resume</button>
             </a>
             <div className="  py-10 px-2 w-full sm:px-5">
-                <div className="max-w-4xl mx-auto bg-neutral-900 border border-neutral-700 rounded-lg shadow-md overflow-hidden">
-                    <div className="p-4 sm:p-6">
+                <div className="nb-card mx-auto max-w-4xl overflow-hidden bg-nb-paper">
+                    <div aria-hidden="true" className="h-4 border-b-3 border-nb-ink bg-nb-lavender" />
+                    <div className="p-5 text-nb-ink sm:p-8">
                         <div className="flex flex-col sm:flex-row gap-5 sm:items-center justify-between">
                             <div>
-                                <h2 className="text-3xl font-semibold">Saif Ur Rehman</h2>
-                                <p className="text-sm text-gray-300">Full Stack Engineer</p>
+                                <h2 className="nb-display text-3xl sm:text-5xl">Saif Ur <span className="nb-hl-green">Rehman</span></h2>
+                                <p className="mt-2 w-fit rounded-full border-2.5 border-nb-ink bg-nb-lime px-3 py-0.5 text-sm font-bold">Full Stack Engineer</p>
                             </div>
                             <div>
-                                <p className="text-sm text-gray-300">Phone: +92 3491797803</p>
-                                <p className="text-sm text-gray-300">Email: Saifarshad3344@gmail.com</p>
-                                <p className="text-sm text-gray-300">Location: Faisalabad, Pakistan</p>
+                                <p className="text-sm text-nb-ink/75">Phone: +92 3491797803</p>
+                                <p className="text-sm text-nb-ink/75">Email: Saifarshad3344@gmail.com</p>
+                                <p className="text-sm text-nb-ink/75">Location: Faisalabad, Pakistan</p>
                             </div>
                         </div>
-                        <hr className="my-4 bg-neutral-500" />
+                        <hr className="my-6 border-t-3 border-dashed border-nb-ink" />
                         <div>
-                            <h3 className="text-lg text-primaryColor font-semibold mb-2">Profile</h3>
+                            <h3 className="mb-3 mt-2 w-fit rounded-md border-2.5 border-nb-ink bg-nb-pink px-3 py-0.5 font-display text-xl font-bold uppercase tracking-wide text-nb-ink shadow-nb-xs">Profile</h3>
                             <p className="text-sm leading-relaxed">Full Stack Software Engineer with 4+ years of experience building scalable, high-performance web applications using React, Next.js, Node.js, MongoDB, and TypeScript. Experienced in Agile environments, RESTful API design, cloud-based deployments, and modern UI frameworks. Strong focus on clean architecture, performance optimization, and delivering production-ready solutions aligned with business goals.</p>
                         </div>
-                        <div className="mt-4">
-                            <h3 className="text-lg font-semibold text-primaryColor mb-2">Experience</h3>
+                        <div className="mt-8">
+                            <h3 className="mb-3 mt-2 w-fit rounded-md border-2.5 border-nb-ink bg-nb-pink px-3 py-0.5 font-display text-xl font-bold uppercase tracking-wide text-nb-ink shadow-nb-xs">Experience</h3>
                             {
                                 experiences.map((item, index) => (
                                     <div key={index}>
-                                        <h4 className="text-md font-semibold">{item.company}</h4>
-                                        <p className="text-sm text-gray-300">{item.title} | {item.date}</p>
+                                        <h4 className="mt-4 text-base font-bold">{item.company}</h4>
+                                        <p className="text-sm text-nb-ink/75">{item.title} | {item.date}</p>
                                         <ul className="list-disc list-inside text-sm mt-3 mb-2">
 
                                             {
@@ -55,8 +56,8 @@ function page() {
 
                         </div>
 
-                        <div className="mt-4">
-                            <h3 className="text-lg text-primaryColor font-semibold mb-2">Qualification</h3>
+                        <div className="mt-8">
+                            <h3 className="mb-3 mt-2 w-fit rounded-md border-2.5 border-nb-ink bg-nb-pink px-3 py-0.5 font-display text-xl font-bold uppercase tracking-wide text-nb-ink shadow-nb-xs">Qualification</h3>
                             <div className='flex flex-col gap-3 sm:flex-row sm:items-center justify-between mb-3'>
                                 <div className='flex flex-col'>
                                     <strong>Bachelor in Computer Science</strong>
@@ -89,8 +90,8 @@ function page() {
                             </div>
 
                         </div>
-                        <div className="mt-4">
-                            <h3 className="text-lg text-primaryColor font-semibold mb-2">Technical Skills</h3>
+                        <div className="mt-8">
+                            <h3 className="mb-3 mt-2 w-fit rounded-md border-2.5 border-nb-ink bg-nb-pink px-3 py-0.5 font-display text-xl font-bold uppercase tracking-wide text-nb-ink shadow-nb-xs">Technical Skills</h3>
                             <ul className="list-disc list-inside text-sm">
                                 <li><strong>Languages:</strong> JavaScript (ES6+), TypeScript, C++, HTML5</li>
                                 <li><strong>Frontend:</strong> React.js, Next.js, Redux Toolkit, GSAP</li>

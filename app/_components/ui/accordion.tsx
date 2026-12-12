@@ -1,7 +1,7 @@
 // @ts-nocheck
 import React, { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown } from '@/app/_components/ui/icons';
 import { cn } from '@/app/_lib/utils';
 
 const AccordionContext = React.createContext({});
@@ -15,7 +15,7 @@ export function AccordionContainer({
     className?: string;
 }) {
     return (
-        <div className={cn('grid grid-cols-2 gap-1', className)}>{children}</div>
+        <div className={cn('grid grid-cols-2 gap-x-6 gap-y-0', className)}>{children}</div>
     );
 }
 
@@ -67,9 +67,9 @@ export function AccordionItem({ children, value }) {
 
     return (
         <div
-            className={`rounded-lg overflow-hidden mb-2  ${isActive
-                ? 'active border-2 dark:border-neutral-700  border-[#F2F2F2] dark:bg-[#E0ECFB] bg-[#F2F2F2]'
-                : 'bg-transparent border-2 dark:hover:border-neutral-700 '
+            className={`mb-4 overflow-hidden rounded-2xl border-3 border-nb-ink bg-nb-paper transition-[transform,box-shadow] duration-150 ${isActive
+                ? 'active shadow-nb'
+                : 'shadow-nb-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb'
                 }
     `}
             value={value}
@@ -90,9 +90,9 @@ export function AccordionHeader({
 
     return (
         <motion.div
-            className={`p-4 cursor-pointer transition-all font-semibold    dark:text-white text-black dark:hover:bg-neutral-900 hover:bg-[#F2F2F2] dark:hover:text-white hover:text-black flex justify-between items-center ${isActive
-                ? 'active  dark:bg-neutral-900 bg-[#F2F2F2] '
-                : 'dark:bg-neutral-800 bg-white'
+            className={`flex cursor-pointer items-center justify-between gap-4 p-4 font-bold text-nb-ink transition-colors ${isActive
+                ? 'active border-b-3 border-nb-ink bg-nb-primary text-white'
+                : 'bg-nb-paper hover:bg-nb-lavender'
                 }
       `}
             onClick={() => onChangeIndex(value)}
@@ -107,10 +107,10 @@ export function AccordionHeader({
                 </div>
             ) : (
                 <>
-                    <ChevronDown
-                        className={`${isActive ? 'rotate-180 ' : 'rotate-0 '
-                            } transition-transform`}
-                    />
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2.5 border-nb-ink bg-nb-paper text-nb-ink ${isActive ? 'rotate-180 ' : 'rotate-0 '
+                            } transition-transform`}>
+                        <ChevronDown className="h-4 w-4" />
+                    </span>
                 </>
             )}
         </motion.div>
@@ -128,8 +128,7 @@ export function AccordionPanel({ children }) {
                     animate={{ height: 'auto', overflow: 'hidden' }}
                     exit={{ height: 0 }}
                     transition={{ type: 'spring', duration: 0.3, bounce: 0 }}
-                    className={`dark:bg-neutral-800 dark:text-white bg-[#F2F2F2]
-          `}
+                    className="bg-nb-mint text-nb-ink"
                 >
                     <motion.article
                         initial={{ clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' }}
@@ -142,7 +141,7 @@ export function AccordionPanel({ children }) {
                             duration: 0.4,
                             bounce: 0,
                         }}
-                        className={`p-3 bg-transparent text-white `}
+                        className="bg-transparent p-4 font-medium text-nb-ink"
                     >
                         {children}
                     </motion.article>
