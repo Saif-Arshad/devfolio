@@ -57,7 +57,7 @@ function Intro() {
 
         <p className="text-gray-300 text-base font-normal leading-relaxed lg:text-start sm:text-center">
             Hey there! I'm <span className="text-primaryColor ">Saif Ur Rehman</span>, and I've been fascinated by computers since I was young.
-            I’ve been working in <span className="text-primaryColor ">web development</span> for over 3 years
+            I’ve been working in <span className="text-primaryColor ">web development</span> for over 4 years
             (<span className="text-primaryColor ">and if you count the sleepless nights, it’s easily 4! 😄</span>)
             doing both
 

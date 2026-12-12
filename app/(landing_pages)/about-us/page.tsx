@@ -1,31 +1,25 @@
-import React from 'react'
-import AboutHero from './_components/AboutHero'
-import WhatWeDo from './_components/what-we-do'
-import AboutUs from './_components/AboutUs'
-import WeeklyStats from './_components/WeeklyStats'
-import GithubContributions from './_components/GithubContributions'
-import Skills from './_components/Skills'
-import WhyUs from './_components/WhyUs'
-import CareerPath from './_components/CareerPath'
-import Tools from '@/app/_components/home/Tools'
-import Process from './_components/Process'
+import AboutIntro from "./_components/AboutIntro";
+import Companies from "./_components/Companies";
+import Skills from "./_components/Skills";
+import Experience from "./_components/Experience";
+import Education from "./_components/Education";
+import Principles from "./_components/Principles";
+import ProcessSteps from "./_components/ProcessSteps";
+import Tools from "@/app/_components/home/Tools";
 
-async function page() {
-
-
+export default function AboutPage() {
     return (
-        <>
-                       <AboutUs />
-
-            <div className='flex items-center flex-col px-4 lg:px-10 xl:px-10 my-7 w-full'>
+        <div className="pb-10">
+            <AboutIntro />
+            <Companies />
+            <Experience />
+            <Education />
+            <div className="mt-28 flex w-full flex-col items-center">
                 <Skills />
             </div>
-            <WeeklyStats  />
-            <GithubContributions />
-            <Process/>
-          
-        </>
-    )
+            <Tools />
+            <Principles />
+            <ProcessSteps />
+        </div>
+    );
 }
-
-export default page

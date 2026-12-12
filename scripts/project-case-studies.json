@@ -1,0 +1,738 @@
+[
+  {
+    "slug": "sardab-perfumes",
+    "name": "Sardab Perfumes",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Online perfume store with separate admin and sales panels for a fragrance brand",
+    "problem": "The brand needed to sell online and run the business from one place. Products, stock and orders had to stay in sync, and the sales team needed its own view of incoming orders without access to catalog settings.",
+    "approach": "Built a Next.js storefront on a Node.js REST API, then added two back offices: an admin panel for products, pricing and banners, and a sales panel focused only on processing orders. Role-based access keeps each team in its own space.",
+    "outcome": "Live at sardabperfumes.com. Customers shop from the storefront while admins and the sales team work from the same data in their own panels.",
+    "features": [
+      "Catalog filtered by collection, fragrance family and price",
+      "Cart and secure checkout",
+      "Admin panel for products, variants, pricing, stock and banners",
+      "Sales panel for processing and fulfilling orders",
+      "Order status tracking from purchase to delivery",
+      "Separate roles for customers, admins and sales staff"
+    ],
+    "tech": ["Next Js", "Node Js"]
+  },
+  {
+    "slug": "hobbymate",
+    "name": "HobbyMate",
+    "role": "Frontend Developer",
+    "category": "Client Website",
+    "description": "Hobby discovery website with animated, interactive browsing",
+    "problem": "People often want to start a new hobby but don't know where to begin. The client wanted a site that makes exploring hobbies feel fun instead of like reading a directory.",
+    "approach": "Built the site in Next.js around category-based browsing, with animated transitions and interactions on every page so moving between hobbies feels light and playful.",
+    "outcome": "Live at hobbymate.in, giving visitors an easy way to browse hobbies by interest and read about each one before trying it.",
+    "features": [
+      "Browse hobbies by interest and category",
+      "Animated page transitions and interactions",
+      "Curated content and resources for each hobby",
+      "SEO-friendly pages",
+      "Responsive layout for phones and desktops"
+    ],
+    "tech": ["Next Js"]
+  },
+  {
+    "slug": "as-beds-store",
+    "name": "AS Beds Store",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Beds and mattress store built for fast shopping on mobile",
+    "problem": "Most of the store's visitors shop from their phones, so a slow or clumsy mobile experience meant lost sales. The client needed a store that stays quick and simple on small screens.",
+    "approach": "Designed the store mobile first in Next.js, backed by a Node.js API for the catalog, cart and orders. Product pages focus on clear images, sizes and specs so buyers can decide quickly.",
+    "outcome": "Live at asbedsstore.co.uk, with customers able to browse, pick a size and check out from any device.",
+    "features": [
+      "Catalog filtered by category, size and price",
+      "Product pages with images, specs and variant selection",
+      "Mobile-first cart and checkout",
+      "Order tracking through to delivery"
+    ],
+    "tech": ["Next Js", "Node Js"]
+  },
+  {
+    "slug": "dreamy-beds",
+    "name": "Dreamy Beds",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Online bed store with a clean catalog and a short checkout",
+    "problem": "The client wanted to sell configurable beds online, which means customers have to choose sizes and finishes before buying. The old process relied on enquiries rather than direct orders.",
+    "approach": "Built a Next.js storefront with option pickers on each product page and a Node.js API handling the catalog, cart and orders. The checkout was kept to as few steps as possible.",
+    "outcome": "Live at dreamybeds.co.uk, where customers configure and order beds online without needing to contact the shop first.",
+    "features": [
+      "Catalog of beds and bedroom furniture by category and size",
+      "Size, finish and variant selection on product pages",
+      "Short, secure checkout",
+      "Order tracking",
+      "Responsive on desktop, tablet and mobile"
+    ],
+    "tech": ["Next Js", "Node Js"]
+  },
+  {
+    "slug": "plaicer",
+    "name": "Plaicer",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Coding challenge platform for students and developers",
+    "problem": "Students and developers needed a focused place to practise programming problems and see their progress over time, without the noise of a full social platform.",
+    "approach": "Built the platform with Next.js and Tailwind CSS on a Node.js API that stores challenges, submissions and user progress. Challenges are grouped by topic and difficulty so users can pick a sensible next step.",
+    "outcome": "Live at plaicer.com, where users can browse challenges, solve them in a distraction-free workspace and track what they have completed.",
+    "features": [
+      "Challenge library by topic and difficulty",
+      "Focused practice workspace",
+      "Progress tracking for solved problems",
+      "Content suited to both students and working developers",
+      "Responsive interface"
+    ],
+    "tech": ["Next Js", "Node Js", "Tailwind Css"]
+  },
+  {
+    "slug": "sleep-furniture",
+    "name": "Sleep Furniture",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Beds and bedroom furniture store focused on getting buyers to checkout",
+    "problem": "The retailer needed a store that turns browsing into orders. Customers had to be able to find the right bed, choose options and pay without getting lost along the way.",
+    "approach": "Built a Next.js storefront with a Node.js API behind it. Navigation is organised by category and size, and each product page leads straight into option selection and the cart.",
+    "outcome": "Live at sleepfurniture.co.uk, handling browsing, configuration and checkout for the full bed and furniture range.",
+    "features": [
+      "Catalog filtered by category, size and price",
+      "Size, finish and variant options",
+      "Secure cart and checkout",
+      "Order tracking through to delivery",
+      "Responsive on all screen sizes"
+    ],
+    "tech": ["Next Js", "Node Js"]
+  },
+  {
+    "slug": "tiredus",
+    "name": "TiredUs",
+    "role": "Full-Stack Developer",
+    "category": "SaaS Product",
+    "description": "AI voice agents that answer business calls and book appointments around the clock",
+    "problem": "Small businesses miss calls when they are busy or closed, and every missed call can be a lost booking. Voicemail rarely gets returned in time.",
+    "approach": "Built a Next.js marketing site and customer dashboard on a Node.js backend that runs the call pipeline. Businesses set their agent's voice, tone and booking rules, and the AI handles the conversation in real time.",
+    "outcome": "Live at tiredus.com. Agents answer calls in under half a second, hold natural conversations and turn calls into bookings, with every call visible in the dashboard.",
+    "features": [
+      "Real-time AI call answering",
+      "Response in under half a second",
+      "Agent voice and tone matched to each business",
+      "Automatic appointment booking",
+      "Dashboard to review calls and bookings",
+      "24/7 coverage"
+    ],
+    "tech": ["Next Js", "Node Js", "AI"]
+  },
+  {
+    "slug": "trustyday",
+    "name": "Trustyday",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Local marketplace where people find nearby businesses and book their services",
+    "problem": "Local shops and service providers struggle to get noticed online, and customers have no simple way to see what is available nearby and book it directly.",
+    "approach": "Built a two-sided marketplace with Next.js and Tailwind CSS on a Node.js API. MongoDB stores shops, services and bookings with location data, and Redis caches frequently requested listings and sessions. Business owners and customers each get their own dashboard.",
+    "outcome": "A working marketplace where businesses list services with prices and availability, and customers discover and book them by location.",
+    "features": [
+      "Location-based discovery of nearby shops",
+      "Shop and service setup with pricing and availability",
+      "Direct booking flow",
+      "Separate dashboards for businesses and customers",
+      "Role-based authentication",
+      "Redis caching for faster listings"
+    ],
+    "tech": ["Next Js", "Node Js", "Tailwind Css", "MongoDB", "Redis"]
+  },
+  {
+    "slug": "navegaapp",
+    "name": "NavegaApp",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Boat rental platform with online booking, multiple payment options and an admin dashboard",
+    "problem": "The rental business handled boats, bookings and payments by hand, which made schedules hard to manage and gave customers no easy way to book online.",
+    "approach": "Built a server-rendered Next.js frontend with a Node.js and Express API and MongoDB. Customers filter boats and pay with their preferred method, while the admin dashboard covers fleet, bookings, users, payments and site content.",
+    "outcome": "Live at navegaapp.com. Customers book and pay online, and the owners run the whole business from a single dashboard.",
+    "features": [
+      "Boat listings filtered by type, size, location and availability",
+      "Secure booking with several payment providers",
+      "Customer accounts with booking history and favourites",
+      "Admin control over boats, bookings, users and payments",
+      "Automatic booking confirmations",
+      "Revenue and booking statistics"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB"]
+  },
+  {
+    "slug": "tomorrow-byte",
+    "name": "Tomorrow Byte",
+    "role": "Full-Stack Developer",
+    "category": "Client Website",
+    "description": "Agency website for a software studio, with a custom CMS for services and portfolio",
+    "problem": "The agency offers web, mobile, desktop, SaaS and design work, but had no site that showed that range clearly. Every content change also needed a developer.",
+    "approach": "Built the site in Next.js and Tailwind CSS with a Node.js backend and a custom admin panel. The team can add services, portfolio items and case studies, and choose which projects are featured.",
+    "outcome": "Live at tomorrowbyte.com, presenting the agency's full service range and portfolio, with content managed by the team themselves.",
+    "features": [
+      "Service pages for each area of work",
+      "Portfolio and case study sections",
+      "Admin panel for services, projects and site content",
+      "Media uploads for screenshots and images",
+      "Control over featured, public and hidden projects",
+      "Secure admin login"
+    ],
+    "tech": ["Next Js", "Node Js", "Tailwind Css"]
+  },
+  {
+    "slug": "awake-solution",
+    "name": "Awake Solution",
+    "role": "Full-Stack Developer",
+    "category": "Client Website",
+    "description": "Company website for a software agency, with an admin panel to manage projects and pages",
+    "problem": "The company needed a professional site to present its services and past work, and wanted to keep it up to date without editing code.",
+    "approach": "Built a Next.js and Tailwind CSS site on a Node.js backend with a custom admin dashboard. Projects can be added with images, tech stack and results, then grouped by type or industry.",
+    "outcome": "A complete company site where non-technical staff manage services, portfolio, blog posts and SEO settings from one dashboard.",
+    "features": [
+      "Company, services and case study pages",
+      "Project management with images and categories",
+      "Blog and announcements",
+      "Editable pages, banners and SEO metadata",
+      "JWT-secured admin access",
+      "Fast, responsive pages"
+    ],
+    "tech": ["Next Js", "Node Js", "Tailwind Css"]
+  },
+  {
+    "slug": "codewatan",
+    "name": "CodeWatan",
+    "role": "Full-Stack Developer",
+    "category": "Client Website",
+    "description": "Website for a software development agency, with a CMS for projects and content",
+    "problem": "CodeWatan needed a site that shows its web, mobile and custom software work to potential clients, and an easy way to keep the portfolio current as projects finish.",
+    "approach": "Built the frontend in Next.js and Tailwind CSS with an Express and MongoDB backend. The admin panel lets the team publish projects, update service pages and write blog posts without code changes.",
+    "outcome": "Live at codewatan.info, with the agency publishing new projects and content directly from its own admin panel.",
+    "features": [
+      "Service pages for web, mobile and custom software",
+      "Portfolio with detailed case studies",
+      "Admin panel for projects, pages, banners and blogs",
+      "Project visibility controls",
+      "JWT-based admin login",
+      "Server-side rendering for speed and SEO"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "brit-beds",
+    "name": "Brit Beds",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "UK online store for beds, mattresses and bedroom furniture",
+    "problem": "Brit Beds wanted to sell nationwide and run promotions online, while keeping products, orders and customer reviews under control from one place.",
+    "approach": "Built a Next.js and Tailwind CSS storefront on an Express and MongoDB API. The admin dashboard covers inventory, order statuses, discounts, review moderation and buying guides.",
+    "outcome": "Live at britbeds.uk, selling across the UK with orders, stock and content managed by the store team.",
+    "features": [
+      "Filters by category, size, style and price",
+      "Wishlist, guest checkout and customer accounts",
+      "Order status updates and invoices",
+      "Discounts and special offers",
+      "Customer reviews with admin moderation",
+      "Blog for buying guides and promotions"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "dream-furniture-uk",
+    "name": "Dream Furniture UK",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Furniture store for beds, divans and mattresses across the UK",
+    "problem": "The retailer carries a large range of beds and mattresses and needed a store that lets customers narrow it down quickly, plus a back office that cuts down manual order handling.",
+    "approach": "Built a server-rendered Next.js storefront with Tailwind CSS on an Express and MongoDB API. Detailed filters handle the large catalog, and the admin side covers products, collections, orders, reviews and articles.",
+    "outcome": "Live at dreamheaven.co.uk. Customers filter, compare and buy online, and the team manages the full order lifecycle from the dashboard.",
+    "features": [
+      "Filters by category, size, style, material and price",
+      "Product pages with specs, images and reviews",
+      "Guest checkout or account with order history",
+      "Order lifecycle from pending to delivered",
+      "Collections, discounts and promotions",
+      "SEO-friendly articles and buying guides"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "homely-furniture",
+    "name": "Homely Furniture",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "UK bed and mattress store with a full store management dashboard",
+    "problem": "Homely Furniture needed to move its range online and keep customers informed about their orders, without adding admin work for a small team.",
+    "approach": "Built a Next.js storefront with an Express and MongoDB API. Customers get order status updates as the team moves orders along, and the dashboard handles stock, reviews and blog content.",
+    "outcome": "Live at homelyfurniture.co.uk, taking orders nationwide with status updates sent to customers automatically.",
+    "features": [
+      "Filters by category, size, material, price and style",
+      "Cart, wishlist and guest checkout",
+      "Order status notifications for customers",
+      "Stock, pricing and variant management",
+      "Review moderation",
+      "Blog and SEO content"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB"]
+  },
+  {
+    "slug": "bed-nest",
+    "name": "Bed Nest",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Online store for a UK furniture and bedding retailer",
+    "problem": "The retailer wanted customers to find beds by size, material and colour, and needed a back office simple enough for non-technical staff to run every day.",
+    "approach": "Built the store in Next.js and Tailwind CSS on an Express and MongoDB API. The admin dashboard was kept deliberately simple: listings, orders, stock, reviews and articles, each on its own screen.",
+    "outcome": "A complete store and back office, giving the retailer automated order processing and one place to manage products and stock.",
+    "features": [
+      "Filters by size, style, material, colour and price",
+      "Saved addresses, order history and wishlist",
+      "Invoices and order status updates",
+      "Stock levels, discounts and offers",
+      "Review moderation",
+      "Light CMS for blog posts and guides"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "bedzy-furniture-uk",
+    "name": "Bedzy Furniture UK",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "UK furniture store for beds, mattresses and storage beds",
+    "problem": "Bedzy was held back by an outdated store that was hard to update. The team needed to change products, prices and content quickly without calling a developer.",
+    "approach": "Rebuilt the store in Next.js and Tailwind CSS on an Express and MongoDB API. The admin covers products, categories, image uploads, articles, reviews and orders, all in one place.",
+    "outcome": "Live at bedzyfurniture.uk. The team updates products and content themselves and processes orders through an automated workflow.",
+    "features": [
+      "Product filtering and sorting by size, material and price",
+      "Categories and subcategories",
+      "Built-in product image uploads",
+      "Order tracking in the customer dashboard",
+      "Review moderation",
+      "Article and blog publishing"
+    ],
+    "tech": ["Next Js", "Node Js", "Express", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "student-life",
+    "name": "Student Life",
+    "role": "Frontend Developer",
+    "category": "Client Website",
+    "description": "3D graduation cap configurator with live colour, text and logo customisation",
+    "problem": "Students wanted to design their own school caps, but static images made it hard to picture the finished result before ordering.",
+    "approach": "Built the configurator page in Next.js with Three.js and Styled Components. Users rotate and zoom a 3D cap model and see colour, text and logo changes instantly. The rest of the site was built by a separate WordPress team, so I worked with them to fit the page into it.",
+    "outcome": "A real-time 3D configurator embedded in the Student Life site, letting students preview their cap exactly as it will look.",
+    "features": [
+      "Interactive 3D cap with rotate and zoom",
+      "Live colour, text and logo changes",
+      "Design options tailored to school branding",
+      "Responsive configurator interface",
+      "Integrated with the existing WordPress site"
+    ],
+    "tech": ["Next Js", "Three.js", "Styled Components"]
+  },
+  {
+    "slug": "devpack",
+    "name": "DevPack",
+    "role": "Creator",
+    "category": "Chrome Extension",
+    "description": "Chrome extension with 700+ curated web development and design resources",
+    "problem": "Developers lose time hunting for component libraries, icon packs and design tools across bookmarks and old tabs.",
+    "approach": "Built a lightweight sidebar extension with plain HTML, CSS and JavaScript. Resources are sorted into categories with search, favourites and a personal collection users can add to by right-clicking any page.",
+    "outcome": "Published on the Chrome Web Store and open source on GitHub, with new resources added over time.",
+    "features": [
+      "700+ resources in organised categories",
+      "Instant search",
+      "Favourites section",
+      "Personal collection via right-click",
+      "Regular resource updates"
+    ],
+    "tech": ["JavaScript", "HTML", "CSS"]
+  },
+  {
+    "slug": "azrmattress-uk",
+    "name": "AzrMattress UK",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Mattress store for a UK retailer, with automatic order emails",
+    "problem": "The client wanted to sell mattresses across the UK and keep customers informed after purchase, without sending every confirmation and update by hand.",
+    "approach": "Built a mobile-first Next.js and Tailwind CSS store on a Node.js backend with MongoDB. UploadThing handles product images, and Resend sends order confirmations and updates automatically. Features were shaped in regular check-ins with the client.",
+    "outcome": "Live at azrmattress.uk, taking orders online with customer emails sent automatically at each step.",
+    "features": [
+      "Mobile-first product catalog",
+      "Secure checkout",
+      "Automatic order confirmation and update emails",
+      "Product image uploads with UploadThing",
+      "Built to grow with traffic and inventory"
+    ],
+    "tech": ["Next Js", "Node Js", "MongoDB", "Tailwind Css", "UploadThing", "Resend"]
+  },
+  {
+    "slug": "quick-apply-ai",
+    "name": "Quick Apply AI",
+    "role": "Full-Stack Developer",
+    "category": "Chrome Extension",
+    "description": "Chrome extension that fills job applications from your resume using AI",
+    "problem": "Job seekers type the same details into dozens of application forms. It is slow and repetitive, and it takes time away from writing better applications.",
+    "approach": "Built a Chrome extension that uses OpenAI to read resume data and fill application forms. A companion website handles accounts and subscriptions, with a Node.js and Express API, MongoDB and Stripe billing across four plans.",
+    "outcome": "A working extension and subscription site, with four paid plans that each include a 7-day free trial.",
+    "features": [
+      "AI form filling from resume data",
+      "Four subscription plans",
+      "7-day free trial on every plan",
+      "Stripe payments",
+      "Lightweight Chrome extension",
+      "Account management website"
+    ],
+    "tech": ["JavaScript", "Node Js", "Express", "MongoDB", "OpenAI", "Stripe"]
+  },
+  {
+    "slug": "udesign",
+    "name": "UDesign",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Custom clothing store where users design hoodies and shirts with AI",
+    "problem": "Custom apparel sites usually stop at uploading an image. The client wanted customers to create original designs and place them on garments themselves.",
+    "approach": "Built a canvas editor with React Konva inside a Next.js app, using Prisma with MongoDB for data. Customers upload artwork or generate it with AI using purchased tokens, then order the finished piece with a card payment.",
+    "outcome": "A complete design-to-checkout flow where customers create, preview and buy personalised clothing in one place.",
+    "features": [
+      "Interactive design canvas for shirts and hoodies",
+      "AI design generation",
+      "Token system for AI generations",
+      "Upload your own artwork",
+      "Card payments at checkout",
+      "Responsive interface"
+    ],
+    "tech": ["Next Js", "Prisma", "MongoDB", "Tailwind Css", "React Konva"]
+  },
+  {
+    "slug": "gorie-furniture",
+    "name": "Gorie Furniture",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Furniture store for a UK company, with an admin dashboard for products, reviews and blogs",
+    "problem": "Gorie Furniture needed an online store with a back office the team could actually use day to day: approving reviews, updating products and posting content.",
+    "approach": "Built the store with Next.js, shadcn/ui and Tailwind CSS, with Framer Motion for subtle animation. The Node.js backend uses MongoDB Atlas, Resend for transactional email and UploadThing for product images.",
+    "outcome": "A full store and admin dashboard where the team manages orders, products, articles and reviews in one place.",
+    "features": [
+      "Product browsing and checkout",
+      "Admin management for products and orders",
+      "Review approval and moderation",
+      "Blog and article publishing",
+      "Transactional emails with Resend",
+      "Image uploads with UploadThing"
+    ],
+    "tech": ["Next Js", "Node Js", "MongoDB", "Tailwind Css", "shadcn/ui", "Framer Motion", "Resend", "UploadThing"]
+  },
+  {
+    "slug": "-janie-furniture",
+    "name": "Janie Furniture",
+    "role": "Full-Stack Developer",
+    "category": "Client Store",
+    "description": "Home furnishings store with an admin panel for listings and orders",
+    "problem": "Janie Furniture sells a wide range of home furnishings and needed a store where staff can keep listings current and follow every order through to delivery.",
+    "approach": "Built a Next.js storefront using shadcn/ui and Tailwind CSS with Framer Motion transitions, on a Node.js and MongoDB Atlas backend. Resend handles order emails and UploadThing handles image uploads.",
+    "outcome": "A complete store where customers buy and review products, and staff update listings and manage orders from the admin panel.",
+    "features": [
+      "Wide catalog of home furnishings",
+      "Product listing management",
+      "Order tracking and processing",
+      "Customer accounts and reviews",
+      "Order emails with Resend",
+      "Smooth page transitions"
+    ],
+    "tech": ["Next Js", "Node Js", "MongoDB", "Tailwind Css", "shadcn/ui", "Framer Motion", "Resend", "UploadThing"]
+  },
+  {
+    "slug": "shangri-la-petition",
+    "name": "Shangri-La Petition",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Community petition dashboard with voting and committee review",
+    "problem": "Residents of Shangri-La had no structured way to raise issues and show how much support they had, and committees had no clear process for responding.",
+    "approach": "Built the dashboard with Next.js and NextUI, NextAuth for sign-in, and a Node.js, Express and MongoDB backend. Petitions that reach a vote threshold move to committee review, where members approve, reject or comment.",
+    "outcome": "A working civic platform where anyone can start or vote on a petition and follow it through a transparent review process.",
+    "features": [
+      "Create petitions with details and categories",
+      "Vote for or against with live counts",
+      "Committee review once a vote threshold is reached",
+      "Comments from residents and committee members",
+      "Role-based access with NextAuth",
+      "Tracking of active, approved and rejected petitions"
+    ],
+    "tech": ["Next Js", "NextAuth", "Node Js", "Express", "MongoDB", "NextUI"]
+  },
+  {
+    "slug": "hct-cubesat-1",
+    "name": "HCT CubeSat-1",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Satellite monitoring dashboard for live images and temperature data",
+    "problem": "The CubeSat team needed one place to view incoming satellite images, check their metadata and follow temperature readings, instead of digging through raw data files.",
+    "approach": "Built a Next.js dashboard with NextAuth for access control and a Node.js and Express API that stores images and readings in MongoDB. Interactive charts show temperature trends and other satellite metrics.",
+    "outcome": "A live dashboard where the team views satellite images as they arrive and analyses temperature trends through charts.",
+    "features": [
+      "Live satellite image feed with metadata",
+      "Temperature monitoring with trend charts",
+      "Historical data views",
+      "Role-based access with NextAuth",
+      "Clear, structured dashboard layout"
+    ],
+    "tech": ["Next Js", "NextAuth", "Node Js", "Express", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "fast-link",
+    "name": "Fast Link",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Employee management dashboard for tasks, attendance and performance",
+    "problem": "The business tracked tasks, working hours and performance in separate places, which made it hard to see who was doing what and when.",
+    "approach": "Built an invite-only dashboard with Next.js, NextUI and NextAuth on a Node.js, Express and MongoDB backend. Admins assign tasks, employees check in and out, and progress is measured over chosen time frames.",
+    "outcome": "One dashboard covering attendance, task progress and employee performance, with separate views for admins and staff.",
+    "features": [
+      "Invite-based employee registration",
+      "Task assignment and tracking",
+      "Check-in and check-out time tracking",
+      "Performance reports by time frame",
+      "Separate admin and employee views"
+    ],
+    "tech": ["Next Js", "NextUI", "NextAuth", "Node Js", "Express", "MongoDB"]
+  },
+  {
+    "slug": "pingme",
+    "name": "PingMe",
+    "role": "Full-Stack Developer",
+    "category": "Open Source",
+    "description": "Real-time chat app with built-in AI conversations",
+    "problem": "I wanted to build a chat app that goes beyond basic messaging, combining instant person-to-person chat with an AI you can talk to in the same place.",
+    "approach": "Built the client in React with Tailwind CSS and Chakra UI, and a Node.js, Express and MongoDB backend. Socket.io handles live messages and online status, and the Google Gemini API powers the AI chats.",
+    "outcome": "A full chat app with live messaging, presence indicators and AI conversations. The source is public on GitHub.",
+    "features": [
+      "Instant messaging with Socket.io",
+      "AI chat powered by Google Gemini",
+      "User search and profiles",
+      "Online and offline status",
+      "Block, archive and delete chats",
+      "Stored message history"
+    ],
+    "tech": ["React Js", "Tailwind Css", "Chakra UI", "Node Js", "Express", "MongoDB", "Socket", "Gemini API"]
+  },
+  {
+    "slug": "budget-buddy",
+    "name": "Budget Buddy",
+    "role": "Full-Stack Developer",
+    "category": "Personal Project",
+    "description": "Budget tracker for income, expenses and savings, with PDF reports",
+    "problem": "I wanted a simple way to track my own spending and savings. Most apps I tried were either too complicated or locked basic features behind a paywall.",
+    "approach": "Built the app with Next.js and Tailwind CSS, Clerk for sign-in and MongoDB Atlas for storage. The dashboard summarises spending visually, and any period can be exported as a PDF report.",
+    "outcome": "I use it to track my own finances, and it is live and open source for anyone else who wants it.",
+    "features": [
+      "Income and expense tracking",
+      "Savings goals",
+      "Visual spending dashboard",
+      "PDF report export",
+      "Secure sign-in with Clerk"
+    ],
+    "tech": ["Next Js", "Tailwind Css", "Clerk", "MongoDB"]
+  },
+  {
+    "slug": "travel-thrills",
+    "name": "Travel Thrills",
+    "role": "Full-Stack Developer",
+    "category": "Personal Project",
+    "description": "Travel website with an AI trip planner for personal itineraries",
+    "problem": "Planning a trip usually means jumping between blogs, maps and booking sites to piece together an itinerary.",
+    "approach": "Built a Next.js and Tailwind CSS site with an AI trip planner. Users enter their preferences and get a day-by-day itinerary with suggested stays, attractions and activities that they can adjust.",
+    "outcome": "Live and open source, combining destination guides and AI-generated itineraries on one site.",
+    "features": [
+      "AI-generated itineraries",
+      "Suggestions for stays, attractions and activities",
+      "Destination guides",
+      "Editable trip schedules",
+      "Responsive layout"
+    ],
+    "tech": ["Next Js", "Tailwind Css", "AI"]
+  },
+  {
+    "slug": "careersync",
+    "name": "CareerSync",
+    "role": "Full-Stack Developer",
+    "category": "Personal Project",
+    "description": "Job board with filtered search and in-app applications",
+    "problem": "Job seekers often have to scroll through irrelevant listings and then leave the site to apply. I wanted search and applying to happen in one place.",
+    "approach": "Built the platform in Next.js and Tailwind CSS with NextAuth accounts and MongoDB Atlas. Filters for location, industry and experience level narrow results, and users apply directly from the listing.",
+    "outcome": "Live and open source, with account creation, filtered search and one-click applications working end to end.",
+    "features": [
+      "Secure accounts with NextAuth",
+      "Filters by location, industry and experience",
+      "Apply directly from listings",
+      "Responsive design"
+    ],
+    "tech": ["Next Js", "NextAuth", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "omniblog",
+    "name": "OmniBlog",
+    "role": "Full-Stack Developer",
+    "category": "Personal Project",
+    "description": "Blogging platform with an admin dashboard and light and dark themes",
+    "problem": "I wanted to build a complete blog from scratch: a pleasant reading experience for visitors and a simple way for the admin to publish posts.",
+    "approach": "Built it with Next.js, Tailwind CSS and SCSS, using MongoDB Atlas for posts and JWT for admin login. UploadThing handles cover images, and next-themes adds light and dark modes.",
+    "outcome": "Live and open source, with readers browsing posts by category and the admin creating, editing and deleting posts from the dashboard.",
+    "features": [
+      "Posts organised by category",
+      "Admin dashboard for writing and editing",
+      "JWT-secured admin login",
+      "Image uploads with UploadThing",
+      "Light and dark modes"
+    ],
+    "tech": ["Next Js", "Tailwind Css", "MongoDB", "SCSS", "UploadThing"]
+  },
+  {
+    "slug": "json-blog-api",
+    "name": "JSON Blog API",
+    "role": "Full-Stack Developer",
+    "category": "Open Source",
+    "description": "Free public REST API that serves sample blog data for practice and testing",
+    "problem": "Developers learning APIs, or building a frontend before the backend exists, need realistic data to work with. Writing mock data by hand takes time.",
+    "approach": "Built a REST API backed by MongoDB, with a documentation site in Next.js, TypeScript and Aceternity UI. Endpoints return all posts, a single post by ID, or posts matching a keyword.",
+    "outcome": "Live and free to use, with documented endpoints that developers use for learning, demos and tests.",
+    "features": [
+      "Fetch all posts",
+      "Fetch a single post by ID",
+      "Keyword search",
+      "Realistic posts with titles, authors and timestamps",
+      "Documentation site"
+    ],
+    "tech": ["Next Js", "TypeScript", "MongoDB", "Tailwind Css"]
+  },
+  {
+    "slug": "northstar",
+    "name": "NorthStar",
+    "role": "Frontend Developer",
+    "category": "Internship Project",
+    "description": "E-commerce frontend built with Next.js and Redux Toolkit",
+    "problem": "During my internship at Devontix Solution, the team needed a fast, responsive storefront with a cart that stays consistent as users move around the site.",
+    "approach": "Built the frontend with Next.js and TypeScript, using Redux Toolkit for cart and product state, Styled Components for reusable styles and AOS for scroll animations.",
+    "outcome": "A complete storefront frontend delivered as part of the internship. The source is public on GitHub.",
+    "features": [
+      "Category navigation and product listings",
+      "Cart managed with Redux Toolkit",
+      "Scroll animations with AOS",
+      "Reusable Styled Components",
+      "Responsive layout"
+    ],
+    "tech": ["Next Js", "TypeScript", "Redux", "Styled Components"]
+  },
+  {
+    "slug": "thinkpad",
+    "name": "ThinkPad",
+    "role": "Full-Stack Developer",
+    "category": "Personal Project",
+    "description": "Note-taking app with user accounts, search and categories",
+    "problem": "I wanted to understand server-rendered apps and authentication properly, so I built a note-taking app from the ground up.",
+    "approach": "Built a Node.js app with EJS templates, MongoDB for storage and Passport.js for login and sessions. Notes support full create, read, update and delete, plus search and categories.",
+    "outcome": "A working notes app with private accounts. The source is public on GitHub.",
+    "features": [
+      "Login and sessions with Passport.js",
+      "Create, edit and delete notes",
+      "Note search",
+      "Categories for organising notes",
+      "Server-rendered pages with EJS"
+    ],
+    "tech": ["Node Js", "MongoDB", "EJS", "CSS"]
+  },
+  {
+    "slug": "the-ink-mosaic",
+    "name": "The Ink Mosaic",
+    "role": "Frontend Developer",
+    "category": "Personal Project",
+    "description": "Tattoo studio website with an animated portfolio gallery",
+    "problem": "Tattoo studios win clients through their artwork, so the site had to put the work front and centre and make it easy to get in touch.",
+    "approach": "Built with semantic HTML, CSS and JavaScript, using GSAP for page animations. The gallery is sorted by style, and the contact page includes form validation and a Google Maps location.",
+    "outcome": "A complete studio website that shows off the artwork and lets visitors book a consultation. The source is public on GitHub.",
+    "features": [
+      "Animated landing page with GSAP",
+      "Tattoo gallery sorted by style",
+      "About section for the studio and artists",
+      "Contact form with validation",
+      "Google Maps location"
+    ],
+    "tech": ["JavaScript", "HTML", "CSS", "GSAP"]
+  },
+  {
+    "slug": "power-fitness",
+    "name": "Power Fitness",
+    "role": "Full-Stack Developer",
+    "category": "Personal Project",
+    "description": "Gym website with session booking, a champions showcase and a location map",
+    "problem": "Gyms often have websites that look good but don't help anyone sign up. The aim was a site that inspires visitors and lets them book a session right away.",
+    "approach": "Built the frontend with React and Tailwind CSS on a Node.js and Express API with MongoDB. Champion profiles, bookings and contact messages are stored in the database and updated through REST endpoints.",
+    "outcome": "A complete gym website with online booking and editable champion profiles. The source is public on GitHub.",
+    "features": [
+      "Session booking stored in the database",
+      "Champion profiles with achievements",
+      "Google Maps location page",
+      "Contact form with validation",
+      "About page for the gym's story and values"
+    ],
+    "tech": ["React Js", "Next Js", "Tailwind Css", "Node Js", "Express", "MongoDB"]
+  },
+  {
+    "slug": "mountain-climbing-adventures",
+    "name": "Mountain Climbing Adventures",
+    "role": "Frontend Developer",
+    "category": "Personal Project",
+    "description": "Climbing tour website with tour filters and booking requests",
+    "problem": "Adventure agencies need visitors to compare tours quickly by price, difficulty and itinerary before they commit to booking.",
+    "approach": "Built the site from scratch in React and CSS, with a tours page that filters by key details and a contact form for booking requests.",
+    "outcome": "A responsive tour site, and an early project that sharpened my React skills. The source is public on GitHub.",
+    "features": [
+      "Tour listings with price, difficulty and itinerary",
+      "Tour filters",
+      "Booking request form",
+      "About page for the agency",
+      "Responsive layout"
+    ],
+    "tech": ["React Js", "CSS"]
+  },
+  {
+    "slug": "v1-portfolio",
+    "name": "V1 Portfolio",
+    "role": "Frontend Developer",
+    "category": "Personal Project",
+    "description": "My first portfolio site, built with React and SCSS",
+    "problem": "Starting out, I needed somewhere to show my projects and skills to employers.",
+    "approach": "Built a minimal React site with reusable components and modular SCSS using mixins and partials. Each project lists its tech stack and the challenges I worked through.",
+    "outcome": "This portfolio helped me land my first developer job.",
+    "features": [
+      "Project gallery with links and tech details",
+      "Skills overview",
+      "Contact form",
+      "Responsive design"
+    ],
+    "tech": ["React Js", "SCSS"]
+  },
+  {
+    "slug": "bay-area-dj-calendar",
+    "name": "Bay Area DJ Calendar",
+    "role": "Full-Stack Developer",
+    "category": "Client Platform",
+    "description": "Event calendar for DJ shows across San Francisco, East Bay and South Bay",
+    "problem": "DJ events around the Bay Area were spread across social media and ticket sites, so fans had no single place to see what was on.",
+    "approach": "Built a server-rendered Next.js app with TypeScript and Tailwind CSS on a Node.js API with MongoDB. Organisers submit events through a form, an admin approves them, and approved events appear in month and week calendar views.",
+    "outcome": "Live at bayareadjcalendar.com, giving fans one curated calendar for DJ events with links to buy tickets.",
+    "features": [
+      "Event submission form",
+      "Admin approval workflow",
+      "Month and week calendar views",
+      "Event pages with time, location and details",
+      "External ticket links",
+      "Responsive design"
+    ],
+    "tech": ["Next Js", "TypeScript", "Node Js", "MongoDB", "Tailwind Css"]
+  }
+]

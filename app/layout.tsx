@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from 'next/font/google';
 import "./globals.css";
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -118,9 +119,8 @@ export default function RootLayout({
             {children}
           </div>
         </div>
-   
+        <Script defer data-domain="saifurrehman.info" src="https://plausible.io/js/script.js" strategy="afterInteractive" />
       </body>
-           <script defer data-domain="saifurrehman.info" src="https://plausible.io/js/script.js"></script>
     </html>
   );
 }

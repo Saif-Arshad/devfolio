@@ -7,9 +7,11 @@ type InputTagsProps = {
     value: string[];
     placeholder?: string;
     onChange: (updatedTags: string[]) => void;
+    // Allow commas inside an entry (e.g. full sentences) instead of using them as a separator.
+    allowCommas?: boolean;
 };
 
-function InputTags({ value, onChange, placeholder }: InputTagsProps) {
+function InputTags({ value, onChange, placeholder, allowCommas }: InputTagsProps) {
     const [pendingDataPoint, setPendingDataPoint] = useState("");
 
     const addPendingDataPoint = () => {
@@ -31,7 +33,7 @@ function InputTags({ value, onChange, placeholder }: InputTagsProps) {
                     value={pendingDataPoint}
                     onChange={(e) => setPendingDataPoint(e.target.value)}
                     onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === "," ) {
+                        if (e.key === "Enter" || (e.key === "," && !allowCommas)) {
                             e.preventDefault();
                             addPendingDataPoint();
                         }

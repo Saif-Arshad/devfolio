@@ -1,193 +1,192 @@
 "use client"
 
 import { useEffect, useState } from "react";
-
-import Link from 'next/link';
-import LetsTalk from '../buttons/LetsTalk';
-import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from "framer-motion";
-
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
-    DrawerContent, DrawerFooter,
-    DrawerClose,
-    DrawerHeader, Drawer, DrawerTrigger
-} from '../ui/drawer';
-import Image from 'next/image';
-import { BriefcaseBusiness, FileUser, Globe, Home, Menu, MessageCircleHeart, NotebookPen, UserRound } from 'lucide-react';
+    ArrowUpRight,
+    BriefcaseBusiness,
+    FileUser,
+    Home,
+    Menu,
+    NotebookPen,
+    UserRound,
+    X,
+} from "lucide-react";
+
+import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "../ui/drawer";
+
+const links = [
+    { title: "Home", link: "/", icon: Home },
+    { title: "About", link: "/about-us", icon: UserRound },
+    { title: "Work", link: "/work", icon: BriefcaseBusiness },
+    { title: "Articles", link: "/articles", icon: NotebookPen },
+    { title: "Resume", link: "/resume", icon: FileUser },
+];
+
+const isActive = (path: string, link: string) =>
+    link === "/" ? path === "/" : path === link || path.startsWith(`${link}/`);
 
 const ResponsiveNavbar = () => {
+    const currentPath = usePathname() ?? "/";
+    const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
 
-    const currentPath = usePathname();
-    const [sticky, setSticky] = useState(false);
-
+    // Slide away while scrolling down; come back as soon as the user scrolls up.
     useEffect(() => {
-      const handleScroll = () => {
-        setSticky(window.scrollY >= 80);
-      };
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
+        let lastY = window.scrollY;
+        const onScroll = () => {
+            const y = window.scrollY;
+            setScrolled(y > 24);
+            if (y < 100) setHidden(false);
+            else if (Math.abs(y - lastY) > 5) setHidden(y > lastY);
+            lastY = y;
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
     }, []);
-    const links = [
-        { title: "Home", link: "/", icon: <Home className='h-5 w-5' /> },
-        { title: "About", link: "/about-us", icon: < UserRound className='h-5 w-5' /> },
-        { title: "My Previous Work", link: "/work", icon: <BriefcaseBusiness className='h-5 w-5' /> },
-        // { title: "What I Do", link: "/services", icon: <Globe className='h-5 w-5' /> },
-        { title: "Articles", link: "/articles", icon: <NotebookPen className='h-5 w-5' /> },
-    ];
+
+    const activeLink = links.find((l) => isActive(currentPath, l.link))?.link ?? null;
 
     return (
-        <div className=" w-full z-[10000] relative flex items-center justify-center">
-
-        <header className="sm:fixed top-3 z-50 w-full flex items-center justify-center">
-        <div className=" w-full flex items-center justify-center">
-          <nav
-            className={`flex items-center  justify-center flex-col transition-all duration-300 ${
-              sticky
-                ? "mx-4 rounded-xl shadow-lg sm:bg-neutral-800 backdrop-blur-md md:w-fit w-full sm:w-[80%]   "
-                : "w-full"
+        <header
+            className={`fixed inset-x-0 top-0 z-[10000] w-full transition-[transform,background-color,box-shadow] duration-300 ${
+                hidden ? "-translate-y-full" : "translate-y-0"
+            } ${
+                scrolled
+                    ? "bg-neutral-950/80 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+                    : "bg-transparent"
             }`}
-          >
-            {/* Animated Row */}
-            <motion.div
-              className="container w-full mx-auto sm:px-6 px-2 py-3 flex items-center flex-wrap"
-              layout
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              style={{
-                justifyContent: sticky ? "center" : "space-between",
-                gap: sticky ? "62px" : "32px",
-              }}
+        >
+            <nav
+                aria-label="Main"
+                className={`flex w-full items-center justify-between gap-6 px-5 transition-[padding] duration-300 sm:px-10 ${
+                    scrolled ? "py-3" : "py-5"
+                }`}
             >
-              {/* Logo */}
-              <motion.div layout>
-                <Link href="/" className="flex items-center gap-2 shrink-0">
-                  <img
-                      src={"/images/logo.png"}
-                    alt={"logho"}
-                    className="h-14  w-auto object-contain"
-                  />
-                </Link>
-              </motion.div>
-  
-              {/* Nav */}
-              <motion.nav className="hidden md:flex gap-4 items-center" layout>
-                <ul className="flex items-center gap-6">
-                {links.map((item, index) => (
-                   <Link href={item.link} key={index}>
-                                    <li className={` cursor-pointer capitalize ${currentPath == item.link ? "text-primaryColor" : "text-white hover:text-primaryColor hover:scale-x-110 transition-all"}`}>
-                                        {item.title}
-                                    </li>
-                                </Link>
-                ))}
-                </ul>
-              </motion.nav>
-  
-              {/* CTA */}
-              <motion.div className="gap-3 flex items-center " layout>
-                <div className={` flex items-center gap-3`}>
-
-              <LetsTalk />
-              </div>
-
-                 <div className="md:hidden">
-
-         <Drawer direction="left" >
-             <DrawerTrigger >
-                 <Menu size={35} className="text-white z-50" />
-             </DrawerTrigger>
-             <DrawerContent className='min-w-[300px]  h-full bg-black'>
-                 <DrawerHeader>
-                     <Image
-                        src="/images/icon.jpg"
-                        alt="Author Avatar"
-                        height={100}
-                        width={100}
-                        className="w-14 h-14 rounded-full object-cover"
+                {/* Brand */}
+                <Link href="/" aria-label="Home" className="flex shrink-0 items-center">
+                    <img
+                        src="/images/logo.png"
+                        alt="Saif Ur Rehman"
+                        className="h-[38px] w-auto object-contain sm:h-12 transition-opacity duration-200 hover:opacity-80"
                     />
-                </DrawerHeader>
+                </Link>
 
-                <div className='flex h-full mt-12 items-start flex-col ml-5 gap-6'>
-                    {links.map((item: any, index: number) => (
-                        <Link href={item.link} key={index}>
-                            <DrawerClose >
+                <div className="flex items-center gap-8 lg:gap-12">
+                    {/* Desktop links */}
+                    <ul className="hidden items-center gap-5 md:flex lg:gap-7">
+                        {links.map(({ title, link }) => {
+                            const active = link === activeLink;
+                            return (
+                                <li key={link}>
+                                    <Link
+                                        href={link}
+                                        aria-current={active ? "page" : undefined}
+                                        className={`text-[17px] font-medium transition-colors duration-200 ${
+                                            active ? "text-white" : "text-neutral-300 hover:text-white"
+                                        }`}
+                                    >
+                                        {title}
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
 
-                                <span className={`capitalize ${currentPath == item.link ? "text-primaryColor" : "text-white hover:text-primaryColor hover:scale-x-110  transition-all"} text-xl flex items-center `}>
-                                    <span className="mr-2">{item.icon}</span>
-                                    {item.title}
-                                </span>
-                            </DrawerClose>
-                        </Link>
-                    ))}
-                    <Link href="/resume" >
-                        <DrawerClose >
-                            <span className={`capitalize ${currentPath == "/resume" ? "text-primaryColor" : "text-white hover:text-primaryColor hover:scale-x-110  transition-all"} text-xl flex items-center gap-2 `}>
-                                <FileUser className='h-5 w-5' />
-                                My Resume
-                            </span>
-                        </DrawerClose>
+                {/* Actions */}
+                <div className="flex items-center gap-2">
+                    <Link
+                        href="/contact-us"
+                        className="group hidden items-center gap-3 rounded-full bg-white py-[5px] pl-5 pr-[5px] text-[17px] font-medium text-neutral-950 transition-colors duration-200 hover:bg-neutral-200 sm:flex"
+                    >
+                        Let&apos;s talk
+                        <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-neutral-950 text-white transition-transform duration-300 group-hover:rotate-45">
+                            <ArrowUpRight className="h-[19px] w-[19px]" />
+                        </span>
                     </Link>
-                    <Link href="/contact-us" >
-                        <DrawerClose >
-                            <span className={`capitalize ${currentPath == "/contact-us" ? "text-primaryColor" : "text-white hover:text-primaryColor hover:scale-x-110  transition-all"} text-xl flex items-center gap-2 `}>
-                                <MessageCircleHeart className='h-5 w-5' />
-                                Let's Talk
-                            </span>
-                        </DrawerClose>
-                    </Link>
-                   
 
+                    {/* Mobile menu */}
+                    <Drawer direction="left">
+                        <DrawerTrigger
+                            aria-label="Open menu"
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white transition-colors hover:bg-white/10 md:hidden"
+                        >
+                            <Menu className="h-5 w-5" />
+                        </DrawerTrigger>
 
+                        <DrawerContent className="h-full min-w-[300px] max-w-[85vw] border-r border-white/10 bg-neutral-950">
+                            <div className="flex h-full flex-col p-5">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <Image
+                                            src="/images/icon.jpg"
+                                            alt="Saif Ur Rehman"
+                                            height={44}
+                                            width={44}
+                                            className="h-11 w-11 rounded-full object-cover ring-2 ring-primaryColor/40"
+                                        />
+                                        <div className="leading-tight">
+                                            <DrawerTitle className="text-sm font-semibold text-white">
+                                                Saif Ur Rehman
+                                            </DrawerTitle>
+                                            <p className="text-xs text-neutral-400">
+                                                Available for work
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <DrawerClose
+                                        aria-label="Close menu"
+                                        className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+                                    >
+                                        <X className="h-5 w-5" />
+                                    </DrawerClose>
+                                </div>
+
+                                <ul className="mt-10 flex flex-col gap-1">
+                                    {links.map(({ title, link, icon: Icon }) => {
+                                        const active = link === activeLink;
+                                        return (
+                                            <li key={link}>
+                                                <DrawerClose asChild>
+                                                    <Link
+                                                        href={link}
+                                                        aria-current={active ? "page" : undefined}
+                                                        className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
+                                                            active
+                                                                ? "bg-white/[0.07] text-white"
+                                                                : "text-neutral-400 hover:bg-white/[0.04] hover:text-white"
+                                                        }`}
+                                                    >
+                                                        <Icon
+                                                            className={`h-5 w-5 ${active ? "text-primaryColor" : ""}`}
+                                                        />
+                                                        {title}
+                                                    </Link>
+                                                </DrawerClose>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+
+                                <DrawerClose asChild>
+                                    <Link
+                                        href="/contact-us"
+                                        className="mt-auto flex items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-base font-medium text-neutral-950 transition hover:bg-neutral-200"
+                                    >
+                                        Let&apos;s talk
+                                        <ArrowUpRight className="h-5 w-5" />
+                                    </Link>
+                                </DrawerClose>
+                            </div>
+                        </DrawerContent>
+                    </Drawer>
                 </div>
-
-
-            </DrawerContent>
-        </Drawer>
-    </div>
-              </motion.div>
-  
-              {/* Mobile menu toggle */}
-              {/* <button
-                aria-label="Toggle menu"
-                className="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
-              >
-                <motion.div
-                  animate={{ rotate: open ? 90 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                 
-                </motion.div>
-              </button> */}
-            </motion.div>
-  
-         
-          </nav>
-        </div>
-      </header>
-      </div>
-
-        // <nav className="w-full bg-black relative shadow-lg z-50 flex items-center justify-between p-4">
-        //     <Link href={"/"}>
-        //         <Image
-        //             src={"/images/logo.png"}
-        //             alt="Saif Ur Rehman"
-        //             height={50}
-        //             width={50}
-        //         />
-               
-        //     </Link>
-
-        //     <ul className="hidden md:flex space-x-7 items-center z-50">
-        //         {links.map((item: any, index: number) => (
-        //             <Link href={item.link} key={index}>
-        //                 <li className={`capitalize ${currentPath == item.link ? "text-primaryColor" : "text-white hover:text-primaryColor hover:scale-x-110 transition-all"}`}>
-        //                     {item.title}
-        //                 </li>
-        //             </Link>
-        //         ))}
-        //         <LetsTalk />
-        //     </ul>
-       
-
-        // </nav>
+                </div>
+            </nav>
+        </header>
     );
 };
 

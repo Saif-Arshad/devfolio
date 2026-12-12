@@ -8,7 +8,7 @@ const aboutFAQs = [
     id: 1,
     question: "Experience",
     answer:
-      "3+ years building scalable web applications with React, Next.js, Node.js, and TypeScript. I've shipped production-ready solutions across various industries.",
+      "4+ years building scalable web applications with React, Next.js, Node.js, and TypeScript. I've shipped production-ready solutions across various industries.",
   },
   {
     id: 2,

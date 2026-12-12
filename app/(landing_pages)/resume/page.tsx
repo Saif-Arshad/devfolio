@@ -1,65 +1,8 @@
 import { FileUser } from 'lucide-react';
 import React from 'react'
+import { EXPERIENCES } from '@/app/_lib/experience';
 function page() {
-    const experiences = [
-        {
-            title: "AI Backend Developer",
-            company: "DevConst",
-            description: [
-                "Designed and developed scalable backend services in Node.js and Express to support AI-powered application workflows.",
-                "Integrated MongoDB for managing structured and unstructured data used in AI features, prompts, and model responses.",
-                "Built and optimized REST APIs for consuming and orchestrating third-party AI services (LLMs, vision APIs, and automation tools)."
-            ],
-            date: "07/2025 – Present",
-            location: "Islamabad, Pakistan"
-        },
-        {
-            title: "MERN Developer",
-            company: "Fuziondev",
-            description: [
-                "Built and maintained multiple full-stack web applications using React, Next.js, Node.js, and MongoDB.",
-                "Optimized Next.js apps for performance, SEO, and scalability, improving load times and user experience.",
-                "Implemented TypeScript across frontend and backend for better maintainability and type safety.",
-                "Developed serverless APIs using AWS Lambda and API Gateway."
-            ],
-            date: "11/2024 – 06/2025",
-            location: "Faisalabad, Pakistan"
-        },
-        {
-            title: "MERN Developer",
-            company: "Devshine",
-            description: [
-                "Developed RESTful backend services and integrated MongoDB for data persistence.",
-                "Delivered features on time by actively participating in Agile ceremonies.",
-                "Enhanced API reliability and frontend-backend data synchronization."
-            ],
-            date: "06/2024 – 10/2024",
-            location: "Faisalabad, Pakistan"
-        },
-        {
-            title: "MERN Stack Developer",
-            company: "Devontix Solutions",
-            description: [
-                "Contributed to the development of a large-scale Saudi Stadium web platform.",
-                "Built an admin dashboard focused on usability and operational efficiency.",
-                "Improved workflow automation, reducing manual admin tasks."
-            ],
-            date: "12/2023 – 05/2024",
-            location: "Faisalabad, Pakistan"
-        },
-        {
-            title: "MERN Stack Intern",
-            company: "Weversity",
-            description: [
-                "Maintained and optimized the Weversity.org platform.",
-                "Assisted senior engineers in implementing new features and performance improvements.",
-                "Mentored junior students on web development best practices.",
-                "Gained hands-on experience with production-level MERN applications."
-            ],
-            date: "03/2022 – 06/2022",
-            location: "Faisalabad, Pakistan"
-        }
-    ];
+    const experiences = EXPERIENCES;
 
 
     return (
@@ -86,7 +29,7 @@ function page() {
                         <hr className="my-4 bg-neutral-500" />
                         <div>
                             <h3 className="text-lg text-primaryColor font-semibold mb-2">Profile</h3>
-                            <p className="text-sm leading-relaxed">Full Stack Software Engineer with 3+ years of experience building scalable, high-performance web applications using React, Next.js, Node.js, MongoDB, and TypeScript. Experienced in Agile environments, RESTful API design, cloud-based deployments, and modern UI frameworks. Strong focus on clean architecture, performance optimization, and delivering production-ready solutions aligned with business goals.</p>
+                            <p className="text-sm leading-relaxed">Full Stack Software Engineer with 4+ years of experience building scalable, high-performance web applications using React, Next.js, Node.js, MongoDB, and TypeScript. Experienced in Agile environments, RESTful API design, cloud-based deployments, and modern UI frameworks. Strong focus on clean architecture, performance optimization, and delivering production-ready solutions aligned with business goals.</p>
                         </div>
                         <div className="mt-4">
                             <h3 className="text-lg font-semibold text-primaryColor mb-2">Experience</h3>

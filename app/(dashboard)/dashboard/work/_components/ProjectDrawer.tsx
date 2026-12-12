@@ -9,20 +9,26 @@ import {
     DrawerTitle,
     DrawerTrigger,
 } from "../../../../_components/ui/drawer";
-import "react-quill/dist/quill.snow.css";
 import { Input } from "../../../../_components/ui/input";
 import { createClient } from "@/utils/supabase/client";
 import { uploadImage } from "../../../../_lib/upload-file";
 import { useRouter } from "next/navigation";
 import InputTags from "../../articles/_components/InputTags";
 import { FaTrash } from "react-icons/fa";
-import dynamic from "next/dynamic";
-const RichTextEditor = dynamic(() => import('../../articles/_components/editor'), {
-    ssr: false,
-});
+
+// Clear the cached project pages so changes show up right away.
+const refreshProjectCache = () =>
+    fetch("/api/revalidate-projects", { method: "POST" }).catch(() => {});
+
+const textareaClass =
+    "w-full min-h-[110px] rounded-xl bg-neutral-700 px-5 py-3 text-base md:text-sm placeholder:text-muted-foreground focus:outline-none";
 function ProjectDrawer({ button, project }: any) {
-    const [content, setContent] = useState("");
-    const [isClient, setIsClient] = useState(false);
+    const [role, setRole] = useState("");
+    const [category, setCategory] = useState("");
+    const [problem, setProblem] = useState("");
+    const [approach, setApproach] = useState("");
+    const [outcome, setOutcome] = useState("");
+    const [features, setFeatures] = useState<string[]>([]);
     const [tags, setTags] = useState<string[]>([]);
     const [tech, setTech] = useState<string[]>([]);
     const [name, setName] = useState("");
@@ -42,7 +48,12 @@ function ProjectDrawer({ button, project }: any) {
 
     useEffect(() => {
         if (project) {
-            setContent(project.content);
+            setRole(project.role || "");
+            setCategory(project.category || "");
+            setProblem(project.problem || "");
+            setApproach(project.approach || "");
+            setOutcome(project.outcome || "");
+            setFeatures(project.features || []);
             setName(project.name);
             setSlug(project.slug);
             setDescription(project.description);
@@ -57,15 +68,11 @@ function ProjectDrawer({ button, project }: any) {
     }, [project]);
 
     useEffect(() => {
-        if (name) {
+        if (name && !isEdit) {
             const slug = name.split(" ").join("-").toLowerCase();
             setSlug(slug);
         }
-    }, [name]);
-
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
+    }, [name, isEdit]);
 
     const handleImageUpload = (event: any) => {
         const files = Array.from(event.target.files);
@@ -80,7 +87,7 @@ function ProjectDrawer({ button, project }: any) {
     };
 
     const handleSubmit = async () => {
-        if (!name || !content || !tags.length || !tech.length || !description) {
+        if (!name || !description || !role || !problem || !approach || !outcome || !tech.length) {
             setErrorMessage("Please fill in all the fields.");
             return;
         }
@@ -104,9 +111,14 @@ function ProjectDrawer({ button, project }: any) {
             }
             await Promise.all(uploadedImages.map((file) => uploadImage(file).then((res) => { if (res) galleryState.push(res); })))
             const data = {
-                name,
+                name: name.trim(),
                 tags,
-                content,
+                role,
+                category: category || null,
+                problem,
+                approach,
+                outcome,
+                features,
                 slug,
                 tech,
                 description,
@@ -129,9 +141,15 @@ function ProjectDrawer({ button, project }: any) {
                 setSuccessMessage("Project created successfully!");
             }
 
+            await refreshProjectCache();
             setBannerImage(null);
             setUploadedImages([]);
-            setContent("");
+            setRole("");
+            setCategory("");
+            setProblem("");
+            setApproach("");
+            setOutcome("");
+            setFeatures([]);
             setName("");
             setSlug("");
             setDescription("");
@@ -274,26 +292,55 @@ function ProjectDrawer({ button, project }: any) {
 
                     <InputTags value={tags} onChange={(updatedTags) => setTags(updatedTags)} />
 
-                    <div className="grid grid-cols-1 gap-3 w-full">
-
+                    <div className="grid grid-cols-2 gap-3 w-full">
                         <Input
                             type="text"
-                            className="w-full"
-                            value={description}
-                            placeholder="Description"
-                            onChange={(e) => setDescription(e.target.value)}
+                            placeholder="Role (e.g. Full-Stack Developer)"
+                            value={role}
+                            onChange={(e) => setRole(e.target.value)}
                         />
-
+                        <Input
+                            type="text"
+                            placeholder="Category (e.g. Client Website)"
+                            value={category}
+                            onChange={(e) => setCategory(e.target.value)}
+                        />
                     </div>
+                    <Input
+                        type="text"
+                        value={description}
+                        placeholder="One-line summary"
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
+                    <textarea
+                        className={textareaClass}
+                        placeholder="Problem: what did the client or users need?"
+                        value={problem}
+                        onChange={(e) => setProblem(e.target.value)}
+                    />
+                    <textarea
+                        className={textareaClass}
+                        placeholder="Approach: how did you build it?"
+                        value={approach}
+                        onChange={(e) => setApproach(e.target.value)}
+                    />
+                    <textarea
+                        className={textareaClass}
+                        placeholder="Outcome: where did it end up?"
+                        value={outcome}
+                        onChange={(e) => setOutcome(e.target.value)}
+                    />
+                    <InputTags
+                        value={features}
+                        placeholder="Add a key feature"
+                        allowCommas
+                        onChange={(updated) => setFeatures(updated)}
+                    />
                     <InputTags
                         value={tech}
                         placeholder="Enter Tech Used"
                         onChange={(updatedTags) => setTech(updatedTags)}
                     />
-
-                    {isClient && (
-                        <RichTextEditor value={content} setValue={setContent} />
-                    )}
 
                     <div className="flex justify-end gap-3 mt-14 w-full">
                         <DrawerClose>

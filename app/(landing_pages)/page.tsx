@@ -4,8 +4,8 @@ import FeatureProjects from "@/app/_components/home/feature-projects";
 import LatestPost from "@/app/_components/home/latest-post";
 import Faqs from "@/app/_components/home/Faqs";
 import WhatWeDo from "./about-us/_components/what-we-do";
-import Tools from "@/app/_components/home/Tools";
 import About from "@/app/_components/home/About";
+import Services from "@/app/_components/home/Services";
 
 export default function Home() {
   return (
@@ -15,7 +15,7 @@ export default function Home() {
         <Skills />
       </div>
       <About />
-      <Tools />
+      <Services />
       <FeatureProjects />
       <LatestPost />
       <Faqs />

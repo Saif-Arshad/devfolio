@@ -24,12 +24,15 @@ const Skills = () => {
         setShuffledSkills(shuffledArray);
     }, []);
 
-    const sliders = Array.from({ length: 3 }, (_, index) => {
-        const sliderSkills = [...shuffledSkills].sort(() => Math.random() - 0.5);
+    // Deal the shuffled skills into three rows so each row stays a sensible length.
+    const ROWS = 3;
+    const sliders = Array.from({ length: ROWS }, (_, row) => {
+        const rowSkills = shuffledSkills.filter((_, i) => i % ROWS === row);
         return (
-            <InfiniteLoopSlider key={index} isReverse={index === 1}>
-                {sliderSkills.map(([title, icon], index) => (
-                    <Tag key={index} icon={icon} title={title} />
+            <InfiniteLoopSlider key={row} isReverse={row === 1}>
+                {/* Rendered twice so the loop has no gap when it wraps around. */}
+                {[...rowSkills, ...rowSkills].map(([title, icon], index) => (
+                    <Tag key={`${title}-${index}`} icon={icon} title={title} />
                 ))}
             </InfiniteLoopSlider>
         );

@@ -21,8 +21,6 @@ This is a portfolio website that showcases my work using Next.js. The website is
 - **Fully responsive**: The website adapts to different screen sizes and devices, ensuring a smooth user experience across all platforms.
 - **Multipage layout**: The website consists of multiple pages, each with a specific purpose and content. You can navigate between the pages using the menu bar at the top.
 - **My dashboard**: The website provides a secure and user-friendly dashboard for the admin to manage the projects and articles. The admin can log in, edit, update, or delete the projects as needed.
-- **WakaTime Stats Integration**:Displays coding activity and project insights.
-- **GitHub Contributions**:Highlights GitHub contributions for showcasing activity and involvement.
 
 
 

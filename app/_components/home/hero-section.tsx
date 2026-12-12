@@ -133,7 +133,7 @@ export default function FirstAbout() {
 
 
 
-                    <SocialLinks />
+                    <SocialLinks minimal />
                 </div>
             </div>
 

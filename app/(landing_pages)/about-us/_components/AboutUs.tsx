@@ -41,7 +41,7 @@ function AboutUs() {
                     <span className="text-primaryColor px-1.5">
                       Full Stack Engineer
                     </span>
-                    with 3+ years of experience building scalable, high-performance web applications. I work across the entire stack —
+                    with 4+ years of experience building scalable, high-performance web applications. I work across the entire stack —
                     <span className="text-primaryColor px-1.5">
                       frontend
                     </span>

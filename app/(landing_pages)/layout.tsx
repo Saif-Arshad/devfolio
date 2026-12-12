@@ -5,7 +5,6 @@ import Footer from "../_components/shared/footer";
 import { PageTransition } from "../_lib/changePage";
 import { ShootingStars } from "../_components/ui/shooting-stars";
 import { StarsBackground } from "../_components/ui/stars-background";
-import BackTop from "../_components/buttons/BackTop";
 
 
 
@@ -111,12 +110,8 @@ export default function RootLayout({
       <PageTransition>
         <div className="relative h-full z-0">
           <Header />
-          <div className=" h-full relative sm:pt-24  w-full z-50">
+          <div className="h-full relative pt-24 w-full z-50">
             {children}
-          </div>
-
-          <div className="fixed bottom-4  right-4 z-50">
-            <BackTop />
           </div>
 
           {/* <div className="z-0 relative h-full w-full"> */}

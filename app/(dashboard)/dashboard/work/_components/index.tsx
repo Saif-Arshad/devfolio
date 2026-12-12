@@ -9,6 +9,10 @@ import { createClient } from '@/utils/supabase/client';
 import { Input } from '@/app/_components/ui/input';
 import { STACKS } from '@/app/_lib/stack';
 
+// Clear the cached project pages so changes show up right away.
+const refreshProjectCache = () =>
+    fetch("/api/revalidate-projects", { method: "POST" }).catch(() => {});
+
 function Projects() {
     const [allProjects, setAllProjects] = useState<any>(null);
     const [searchQuery, setSearchQuery] = useState("");
@@ -56,6 +60,7 @@ function Projects() {
                 if (error) {
                     console.error("Error updating article:", error);
                 } else {
+                    refreshProjectCache();
                     fetchProjects(currentPage, searchQuery);
                 }
             });
@@ -77,6 +82,7 @@ function Projects() {
                 const supabase = createClient();
                 const { error } = await supabase.from("projects").delete().eq("id", id);
                 if (error) throw error;
+                await refreshProjectCache();
                 fetchProjects(currentPage, searchQuery);
             } catch (error) {
                 console.error("Error deleting article:", error);
