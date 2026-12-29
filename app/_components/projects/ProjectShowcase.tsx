@@ -4,59 +4,42 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeftIcon, ChevronRightIcon, X } from "@/app/_components/ui/icons";
 
-type FrameProps = {
+// Shape shared by every slide, so the page never jumps between screenshots.
+const STAGE_RATIO = 1900 / 860;
+
+type SlideProps = {
     src: string;
     alt: string;
-    url?: string | null;
-    priority?: boolean;
-    sizes: string;
+    priority: boolean;
+    active: boolean;
     onOpen: () => void;
 };
 
-const hostOf = (url?: string | null) => {
-    if (!url) return null;
-    try {
-        return new URL(url).host.replace(/^www\./, "");
-    } catch {
-        return null;
-    }
-};
-
-// A screenshot shown inside a flat, neo-brutalist browser window.
-export function BrowserFrame({ src, alt, url, priority, sizes, onOpen }: FrameProps) {
-    const host = hostOf(url);
+function Slide({ src, alt, priority, active, onOpen }: SlideProps) {
+    // Fill the stage, unless the screenshot's shape is so different that filling would crop it badly.
+    const [contain, setContain] = useState(false);
 
     return (
         <button
             type="button"
             onClick={onOpen}
+            tabIndex={active ? 0 : -1}
             aria-label={`View larger: ${alt}`}
-            className="group block w-full overflow-hidden rounded-[var(--nb-radius-card)] border-3 border-nb-ink bg-nb-paper text-left shadow-nb transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-nb-primary motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+            className="relative aspect-[1900/860] w-full shrink-0 cursor-zoom-in snap-center snap-always focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-nb-primary"
         >
-            <span className="flex items-center gap-3 border-b-3 border-nb-ink bg-nb-bg px-3 py-2 sm:px-4">
-                <span className="flex shrink-0 gap-1.5" aria-hidden="true">
-                    <span className="h-3 w-3 rounded-full border-2 border-nb-ink bg-nb-pink" />
-                    <span className="h-3 w-3 rounded-full border-2 border-nb-ink bg-nb-peach" />
-                    <span className="h-3 w-3 rounded-full border-2 border-nb-ink bg-nb-lime" />
-                </span>
-                {host && (
-                    <span className="min-w-0 truncate rounded-full border-2 border-nb-ink bg-nb-paper px-3 py-0.5 text-[11px] font-semibold text-nb-ink/80 sm:text-xs">
-                        {host}
-                    </span>
-                )}
-            </span>
-            {/* Natural size: the whole screenshot is always visible, whatever its shape. */}
-            <span className="block w-full overflow-hidden bg-nb-ink">
-                <Image
-                    src={src}
-                    alt={alt}
-                    width={1900}
-                    height={860}
-                    sizes={sizes}
-                    priority={priority}
-                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-            </span>
+            <Image
+                src={src}
+                alt={alt}
+                fill
+                priority={priority}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                onLoad={(e) => {
+                    const { naturalWidth, naturalHeight } = e.currentTarget;
+                    const ratio = naturalWidth / naturalHeight;
+                    setContain(Math.abs(ratio / STAGE_RATIO - 1) > 0.15);
+                }}
+                className={contain ? "object-contain" : "object-cover object-top"}
+            />
         </button>
     );
 }
@@ -153,99 +136,138 @@ function Lightbox({ images, index, name, onClose, onIndex }: LightboxProps) {
     );
 }
 
-// Mat colours cycled behind gallery tiles.
-const MATS = ["bg-nb-mint", "bg-nb-peach", "bg-nb-lavender", "bg-nb-pink", "bg-nb-lime"];
-
 type ShowcaseProps = {
     name: string;
-    url?: string | null;
     banner?: string | null;
     gallery: string[];
-    // Rendered between the hero and the gallery (the case study card).
+    // Rendered below the gallery (the case study card).
     children?: React.ReactNode;
 };
 
-export default function ProjectShowcase({ name, url, banner, gallery, children }: ShowcaseProps) {
-    const images = [banner, ...gallery].filter(Boolean) as string[];
-    const screens = banner ? images.slice(1) : images;
-    const offset = banner ? 1 : 0;
+export default function ProjectShowcase({ name, banner, gallery, children }: ShowcaseProps) {
+    const images = Array.from(new Set([banner, ...gallery].filter(Boolean))) as string[];
+    const count = images.length;
+    const [index, setIndex] = useState(0);
     const [open, setOpen] = useState<number | null>(null);
+    const trackRef = useRef<HTMLDivElement>(null);
+    const thumbsRef = useRef<HTMLDivElement>(null);
     const lastTrigger = useRef<HTMLElement | null>(null);
+
+    const show = useCallback((i: number, smooth = true) => {
+        const track = trackRef.current;
+        if (!track) return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduced ? "smooth" : "instant" });
+    }, []);
+
+    // The scroll position is the source of truth, so swipes, arrows and thumbnails stay in sync.
+    const onScroll = () => {
+        const track = trackRef.current;
+        if (track) setIndex(Math.round(track.scrollLeft / track.clientWidth));
+    };
+
+    // Keep the active thumbnail visible without moving the page itself.
+    useEffect(() => {
+        const list = thumbsRef.current;
+        const thumb = list?.children[index] as HTMLElement | undefined;
+        if (!list || !thumb) return;
+        list.scrollTo({
+            left: thumb.offsetLeft - (list.clientWidth - thumb.clientWidth) / 2,
+            top: thumb.offsetTop - (list.clientHeight - thumb.clientHeight) / 2,
+        });
+    }, [index]);
 
     const openAt = (i: number) => {
         lastTrigger.current = document.activeElement as HTMLElement;
         setOpen(i);
     };
     const close = useCallback(() => {
+        // Leave the gallery on the screenshot that was last viewed.
+        if (open !== null) show(open, false);
         setOpen(null);
-        lastTrigger.current?.focus();
-    }, []);
+        lastTrigger.current?.focus({ preventScroll: true });
+    }, [open, show]);
 
     return (
         <>
-            {banner && (
-                <div className="relative">
-                    <div
-                        aria-hidden="true"
-                        className="absolute -inset-x-2 -bottom-3 top-6 -z-10 rounded-[28px] border-3 border-nb-ink bg-nb-primary sm:-inset-x-4 sm:-bottom-4"
-                    />
-                    <BrowserFrame
-                        src={banner}
-                        alt={`${name} homepage`}
-                        url={url}
-                        priority
-                        sizes="(min-width: 1280px) 1200px, 100vw"
-                        onOpen={() => openAt(0)}
-                    />
-                </div>
-            )}
-
-            <div className={banner ? "mt-12" : ""}>{children}</div>
-
-            {screens.length > 0 && (
-                <section className="mt-14 sm:mt-20" aria-labelledby="screens-heading">
-                    <div className="flex flex-wrap items-end justify-between gap-4">
-                        <div>
-                            <p className="nb-badge bg-nb-lime text-nb-ink">Screens</p>
-                            <h2 id="screens-heading" className="nb-display mt-3 text-3xl md:text-5xl">
-                                Inside the <span className="nb-hl-purple">build</span>
-                            </h2>
+            {count > 0 && (
+                <section aria-label={`${name} screenshots`}>
+                    <div className="flex flex-col gap-3 lg:flex-row lg:gap-5">
+                        <div className="min-w-0 flex-1 overflow-hidden rounded-[var(--nb-radius-card)] border-3 border-nb-ink bg-nb-ink">
+                            <div
+                                ref={trackRef}
+                                onScroll={onScroll}
+                                className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                            >
+                                {images.map((src, i) => (
+                                    <Slide
+                                        key={src}
+                                        src={src}
+                                        alt={`${name} screenshot ${i + 1} of ${count}`}
+                                        priority={i === 0}
+                                        active={i === index}
+                                        onOpen={() => openAt(i)}
+                                    />
+                                ))}
+                            </div>
                         </div>
-                        <p className="text-sm font-semibold text-nb-ink/70">
-                            {screens.length} {screens.length === 1 ? "screen" : "screens"} · click to enlarge
-                        </p>
+
+                        {count > 1 && (
+                            // On desktop the list is absolute, so the main image alone sets the row height.
+                            <div className="relative lg:w-36 lg:shrink-0">
+                                <div
+                                    ref={thumbsRef}
+                                    data-lenis-prevent={count > 7 ? "" : undefined}
+                                    className="relative flex gap-2.5 overflow-auto [scrollbar-width:none] lg:absolute lg:inset-0 lg:flex-col [&::-webkit-scrollbar]:hidden"
+                                >
+                                    {images.map((src, i) => (
+                                        <button
+                                            key={src}
+                                            type="button"
+                                            onClick={() => show(i)}
+                                            aria-label={`Show screenshot ${i + 1}`}
+                                            aria-current={i === index}
+                                            className={`relative aspect-[1900/860] w-24 shrink-0 overflow-hidden rounded-lg border-3 transition-[opacity,border-color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nb-primary sm:w-32 lg:w-full ${
+                                                i === index
+                                                    ? "border-nb-primary"
+                                                    : "border-nb-ink/20 opacity-60 hover:border-nb-ink hover:opacity-100"
+                                            }`}
+                                        >
+                                            <Image src={src} alt="" fill sizes="144px" className="object-cover object-top" />
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
-                    <ul className="mt-8 grid items-start gap-6 md:grid-cols-2 md:gap-8">
-                        {screens.map((src, i) => {
-                            // Every third tile spans the full row for rhythm.
-                            const wide = i % 3 === 0;
-                            return (
-                                <li
-                                    key={src}
-                                    className={`rounded-[28px] border-3 border-nb-ink p-3 sm:p-5 ${MATS[i % MATS.length]} ${
-                                        wide ? "md:col-span-2 md:p-8" : ""
-                                    }`}
-                                >
-                                    <div className="mb-3 flex items-center gap-2 sm:mb-4">
-                                        <span className="font-display text-sm font-bold text-nb-ink">
-                                            {String(i + 1).padStart(2, "0")}
-                                        </span>
-                                        <span className="h-[3px] flex-1 rounded-full bg-nb-ink/15" aria-hidden="true" />
-                                    </div>
-                                    <BrowserFrame
-                                        src={src}
-                                        alt={`${name} screen ${i + 1}`}
-                                        url={url}
-                                        sizes={wide ? "(min-width: 1280px) 1150px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-                                                        onOpen={() => openAt(i + offset)}
-                                    />
-                                </li>
-                            );
-                        })}
-                    </ul>
+                    {count > 1 && (
+                        <div className="mt-4 flex items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={() => show((index - 1 + count) % count)}
+                                aria-label="Previous screenshot"
+                                className="nb-icon-btn"
+                            >
+                                <ChevronLeftIcon className="h-4 w-4" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => show((index + 1) % count)}
+                                aria-label="Next screenshot"
+                                className="nb-icon-btn"
+                            >
+                                <ChevronRightIcon className="h-4 w-4" />
+                            </button>
+                            <p className="text-sm font-semibold tabular-nums text-nb-ink/70" aria-live="polite">
+                                {index + 1} / {count}
+                            </p>
+                        </div>
+                    )}
                 </section>
             )}
+
+            <div className={count > 0 ? "mt-8 sm:mt-10" : ""}>{children}</div>
 
             {open !== null && (
                 <Lightbox images={images} index={open} name={name} onClose={close} onIndex={setOpen} />

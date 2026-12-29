@@ -24,7 +24,6 @@ function ProjectDetail({ project }: { project: Project }) {
 
             <ProjectShowcase
                 name={project.name}
-                url={project.live_url}
                 banner={project.banner}
                 gallery={project.gallery || []}
             >
